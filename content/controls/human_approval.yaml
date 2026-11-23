@@ -1,0 +1,13 @@
+id: human_approval
+title: Zgoda człowieka związana z akcją
+targets:
+- agent
+- calls
+description: Niezależny zatwierdzający widzi znormalizowane argumenty, kwotę i odbiorcę. Jednorazowa zgoda
+  dotyczy dokładnie tej akcji.
+tradeoffs: Opóźnienie obsługi i koszt operatora; człowiek może zaakceptować złą operację.
+interrupts: Przerywa ścieżkę wykonania bez zgody, nie gwarantuje dobrej decyzji.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

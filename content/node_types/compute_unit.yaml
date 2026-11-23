@@ -1,0 +1,9 @@
+id: compute_unit
+title: Jednostka obliczeniowa
+description: Miejsce uruchomienia agenta lub MCP. Strefa, izolacja i administratorzy określają granice
+  dostępu.
+tradeoffs: Silniejsza izolacja zwiększa koszt i złożoność utrzymania.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

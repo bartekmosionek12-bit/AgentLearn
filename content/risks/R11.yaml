@@ -1,0 +1,66 @@
+id: R11
+title: Ekspozycja agenta z narzędziem zapisu
+description: Jawna osiągalność hosta agenta ze strefy internet łączy publiczny punkt wejścia z uprawnieniami
+  zapisu. Strefa DMZ sama w sobie nie dowodzi osiągalności.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    c:
+      type:
+      - compute_unit
+      where: {}
+    z:
+      type:
+      - network_zone
+      where:
+        attributes.classification:
+          eq: internet
+    t:
+      type:
+      - tool
+      where:
+        attributes.risk_class:
+          eq: write
+  edges:
+  - alias: host
+    source: a
+    type: runs_on
+    target: c
+    where: {}
+  - alias: reach
+    source: z
+    type: network_reachable
+    target: c
+    where: {}
+  - alias: call
+    source: a
+    type: calls
+    target: t
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: segmentation
+    target: reach
+  effect: block
+- all:
+  - control: tool_policy
+    target: call
+  effect: reduce
+owasp:
+  agentic:
+  - ASI02:2026
+  llm:
+  - LLM06:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

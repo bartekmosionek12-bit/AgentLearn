@@ -1,0 +1,33 @@
+id: R05
+title: Brak tożsamości agenta
+description: Brak własnej tożsamości utrudnia ograniczenie uprawnień, odwołanie dostępu i przypisanie
+  działań konkretnemu agentowi.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where:
+        attributes.identity:
+          eq: null
+  edges: []
+  equal: []
+mitigations:
+- all:
+  - control: agent_identity
+    target: a
+  effect: reduce
+owasp:
+  agentic:
+  - ASI03:2026
+  llm:
+  - LLM06:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

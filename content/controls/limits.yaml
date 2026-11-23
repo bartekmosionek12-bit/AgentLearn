@@ -1,0 +1,13 @@
+id: limits
+title: Limity liczby, kwot i częstotliwości
+targets:
+- agent
+- calls
+description: Gateway egzekwuje budżet czasu i wywołań oraz limity kwot na tożsamość i okres; licznik jest
+  atomowy.
+tradeoffs: Możliwa odmowa przy uzasadnionych szczytach obciążenia.
+interrupts: Ogranicza rozmiar skutków nadużycia, a nie jego przyczynę.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

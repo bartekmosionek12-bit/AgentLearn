@@ -1,0 +1,12 @@
+id: sandbox
+title: Sandbox wykonania kodu
+targets:
+- compute_unit
+description: Kod narzędzia wykonuje się w izolowanym procesie z minimalnym systemem plików, bez sekretów
+  i domyślnie bez sieci.
+tradeoffs: Koszt uruchomienia, ograniczona zgodność bibliotek i konieczność aktualizacji sandboxa.
+interrupts: Ogranicza skutki wykonania kodu; nie usuwa samej możliwości uruchomienia złośliwego kodu.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

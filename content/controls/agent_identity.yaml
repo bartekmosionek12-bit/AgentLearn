@@ -1,0 +1,12 @@
+id: agent_identity
+title: Oddzielna tożsamość i krótki token
+targets:
+- agent
+description: Tożsamość unikalna dla agenta, token o krótkim czasie życia i wąskim audience; brak współdzielenia
+  tokenów.
+tradeoffs: Wydawanie, odnowienie i unieważnianie tokenów.
+interrupts: Zmniejsza ryzyko braku rozliczalności; trzeba także poprawić bazową konfigurację identity.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

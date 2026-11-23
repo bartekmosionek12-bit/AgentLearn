@@ -1,0 +1,42 @@
+id: R07
+title: Niezaufane wejście do pamięci długoterminowej
+description: Agent z pamięcią długoterminową przyjmuje niezaufane wejście. Konserwatywnie zakładamy możliwość
+  utrwalenia tej treści i ponownego użycia jako kontekstu.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where:
+        attributes.memory:
+          eq: long_term
+    s:
+      where: {}
+  edges:
+  - alias: input
+    source: a
+    type: receives_input_from
+    target: s
+    where:
+      trust:
+        eq: untrusted
+  equal: []
+mitigations:
+- all:
+  - control: memory_provenance
+    target: a
+  effect: reduce
+owasp:
+  agentic:
+  - ASI06:2026
+  llm:
+  - LLM04:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

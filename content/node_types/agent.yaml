@@ -1,0 +1,9 @@
+id: agent
+title: Agent
+description: Obiekt opisujący rolę, autonomię, pamięć, model i tożsamość. Nie uruchamia modelu językowego;
+  wejścia i narzędzia są krawędziami.
+tradeoffs: Większa autonomia skraca obsługę, ale zwiększa wagę kontroli poza agentem.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

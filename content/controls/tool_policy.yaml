@@ -1,0 +1,13 @@
+id: tool_policy
+title: Minimalne scope i polityka argumentów
+targets:
+- agent
+- calls
+description: Polityka poza agentem sprawdza uprawnienia i argumenty po pojedynczej normalizacji; wykonawca
+  używa tej samej reprezentacji.
+tradeoffs: Utrzymanie reguł i ryzyko blokowania uzasadnionych operacji.
+interrupts: Zmniejsza możliwość nadużycia narzędzi; nie gwarantuje poprawności biznesowej.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

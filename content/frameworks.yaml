@@ -1,0 +1,36 @@
+verified_on: '2026-11-23'
+agentic:
+  edition: '2026'
+  source: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  ids:
+  - ASI01
+  - ASI02
+  - ASI03
+  - ASI04
+  - ASI05
+  - ASI06
+  - ASI07
+  - ASI08
+  - ASI09
+  - ASI10
+llm:
+  edition: '2025'
+  source: https://genai.owasp.org/llm-top-10/
+  ids:
+  - LLM01
+  - LLM02
+  - LLM03
+  - LLM04
+  - LLM05
+  - LLM06
+  - LLM07
+  - LLM08
+  - LLM09
+  - LLM10
+note: Wersje mapowań są jawnie przypięte. Nie jest to twierdzenie o najnowszej edycji LLM. Mapowania reguł
+  są autorską interpretacją do weryfikacji, nie certyfikacją OWASP.
+mitre_atlas: TODO — poza zakresem Etapu 0; brak niezweryfikowanych identyfikatorów.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

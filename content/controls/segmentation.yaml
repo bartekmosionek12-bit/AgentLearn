@@ -1,0 +1,13 @@
+id: segmentation
+title: Segmentacja sieci
+targets:
+- network_reachable
+- compute_unit
+description: Domyślna odmowa i jawne reguły ruchu między strefami; brak bezpośredniego dostępu z internetu
+  do wykonawcy narzędzi.
+tradeoffs: Zarządzanie zależnościami sieciowymi i utrudniona diagnostyka.
+interrupts: Przerywa modelowaną ścieżkę bezpośredniej ekspozycji z internetu.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

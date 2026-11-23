@@ -1,0 +1,13 @@
+id: guardrails
+title: Guardrails wejścia i wyjścia
+targets:
+- agent
+- receives_input_from
+description: Warstwa heurystyk wykrywa podejrzane instrukcje oraz dane chronione; działa jako dodatkowy
+  sygnał, nie granica uprawnień.
+tradeoffs: Fałszywe alarmy, przeoczenia i opóźnienie.
+interrupts: Zmniejsza ryzyko wejścia niezaufanego; nigdy samodzielnie nie neutralizuje ścieżki.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

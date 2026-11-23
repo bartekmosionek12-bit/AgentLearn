@@ -1,0 +1,41 @@
+id: R09
+title: Delegacja bez ograniczenia zakresu
+description: Delegat może korzystać z własnych uprawnień bez jawnego ograniczenia do zlecenia. Sama obecność
+  odrębnych tożsamości nie ogranicza zakresu zadania.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    b:
+      type:
+      - agent
+      where: {}
+  edges:
+  - alias: delegate
+    source: a
+    type: delegates_to
+    target: b
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: delegation_scope
+    target: delegate
+  effect: reduce
+owasp:
+  agentic:
+  - ASI03:2026
+  - ASI07:2026
+  llm:
+  - LLM06:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

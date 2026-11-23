@@ -1,0 +1,12 @@
+id: supply_chain
+title: Przypięcie i weryfikacja manifestu MCP
+targets:
+- mcp_server
+description: Gateway dopuszcza tylko zatwierdzony digest i podpis manifestu oraz weryfikuje zależności
+  przed uruchomieniem.
+tradeoffs: Proces aktualizacji, klucze podpisujące i obsługa wyjątków.
+interrupts: Ogranicza niekontrolowaną zmianę narzędzi; podpisany komponent może mieć lukę.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

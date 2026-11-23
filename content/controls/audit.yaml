@@ -1,0 +1,13 @@
+id: audit
+title: Audyt wywołań narzędzi
+targets:
+- agent
+- calls
+description: Zewnętrzny dziennik zapisuje tożsamość, nazwę narzędzia, decyzję polityki, zgodę i wynik;
+  redaguje dane wrażliwe.
+tradeoffs: Koszt przechowywania i monitoringu; logi również wymagają ochrony.
+interrupts: Usuwa lukę braku obserwowalności w modelu; nie zapobiega innym ryzykom.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

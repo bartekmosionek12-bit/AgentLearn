@@ -1,0 +1,12 @@
+id: delegation_scope
+title: Ograniczenie delegacji
+targets:
+- delegates_to
+description: Uprawnienia delegata są przecięciem jego uprawnień i podpisanego zakresu zlecenia. Delegacja
+  nie przenosi tokenu rodzica.
+tradeoffs: Złożone rozliczanie i jawny opis dozwolonych operacji.
+interrupts: Ogranicza eskalację przez delegację; nie sprawdza poprawności celu zadania.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

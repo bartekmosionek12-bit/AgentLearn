@@ -1,0 +1,12 @@
+id: egress_proxy
+title: Proxy wychodzące z allowlistą
+targets:
+- agent
+- calls
+description: Ogranicza połączenia do jawnie zatwierdzonych hostów i odbiorców; filtr działa poza agentem.
+tradeoffs: Utrzymanie listy; wyciek do dozwolonego hosta nadal jest możliwy.
+interrupts: Zmniejsza możliwość wyniesienia danych; nie dowodzi braku wycieku.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

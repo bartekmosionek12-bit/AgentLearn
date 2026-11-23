@@ -1,0 +1,40 @@
+id: R03
+title: Sekret dostępny agentowi
+description: Jawna krawędź odczytu sekretu oznacza, że agent może poznać jego wartość. Samo przeniesienie
+  wartości do sejfu bez odebrania odczytu nie wystarcza.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    s:
+      type:
+      - secret
+      where: {}
+  edges:
+  - alias: read
+    source: a
+    type: reads
+    target: s
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: secret_broker
+    target: s
+  effect: block
+owasp:
+  agentic:
+  - ASI03:2026
+  llm:
+  - LLM02:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

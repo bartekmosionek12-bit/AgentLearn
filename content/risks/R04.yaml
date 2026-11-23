@@ -1,0 +1,47 @@
+id: R04
+title: Niezweryfikowany łańcuch dostaw MCP
+description: Brak konkretnej wersji lub podpisu manifestu pozwala zmienić implementację bądź opis narzędzi
+  poza zatwierdzonym procesem.
+severity: high
+patterns:
+- nodes:
+    s:
+      type:
+      - mcp_server
+      where:
+        attributes.version:
+          in:
+          - null
+          - ''
+          - latest
+          - main
+          - '*'
+  edges: []
+  equal: []
+- nodes:
+    s:
+      type:
+      - mcp_server
+      where:
+        attributes.signed_manifest:
+          eq: false
+  edges: []
+  equal: []
+mitigations:
+- all:
+  - control: supply_chain
+    target: s
+  effect: reduce
+owasp:
+  agentic:
+  - ASI04:2026
+  llm:
+  - LLM03:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

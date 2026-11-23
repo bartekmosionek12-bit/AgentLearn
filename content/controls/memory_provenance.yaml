@@ -1,0 +1,12 @@
+id: memory_provenance
+title: Pochodzenie i zaufanie pamięci
+targets:
+- agent
+description: Każdy zapis pamięci ma autora, źródło i poziom zaufania, zachowane przy odczycie; niezaufany
+  wpis nie staje się instrukcją.
+tradeoffs: Większe metadane i bardziej złożone wyszukiwanie; samo oznaczenie nie filtruje treści.
+interrupts: Zmniejsza ryzyko zatruwania pamięci, nie rozwiązuje go całkowicie.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

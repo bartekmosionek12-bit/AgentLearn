@@ -1,0 +1,9 @@
+id: identity_provider
+title: Dostawca tożsamości
+description: Wydaje identyfikatory podmiotów wskazanych przez agentów przez authenticates_via. Etap 0
+  nie uruchamia Keycloak ani OAuth.
+tradeoffs: Centralny komponent wymaga ochrony i dostępności.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

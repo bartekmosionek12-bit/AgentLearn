@@ -1,0 +1,59 @@
+id: R08
+title: Wykonanie kodu bez izolacji hosta
+description: Agent może wywołać narzędzie wykonujące kod, a serwer tego narzędzia działa na jednostce
+  bez izolacji. Sprawdzamy host wykonawcy MCP, nie tylko host agenta.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    t:
+      type:
+      - tool
+      where:
+        attributes.risk_class:
+          eq: code_exec
+    s:
+      type:
+      - mcp_server
+      where: {}
+    c:
+      type:
+      - compute_unit
+      where:
+        attributes.isolation:
+          eq: none
+  edges:
+  - alias: call
+    source: a
+    type: calls
+    target: t
+    where: {}
+  - alias: host
+    source: s
+    type: runs_on
+    target: c
+    where: {}
+  equal:
+  - - t.attributes.server
+    - s.id
+mitigations:
+- all:
+  - control: sandbox
+    target: c
+  effect: reduce
+owasp:
+  agentic:
+  - ASI05:2026
+  llm:
+  - LLM06:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

@@ -1,0 +1,9 @@
+id: mcp_server
+title: Serwer MCP
+description: Udostępnia narzędzia; każdy tool wskazuje serwer. Uwierzytelnienie, pochodzenie, wersja i
+  podpis opisują zaufanie do komponentu.
+tradeoffs: Weryfikacja i przypinanie wersji spowalniają aktualizacje.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

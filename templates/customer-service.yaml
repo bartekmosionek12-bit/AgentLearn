@@ -1,0 +1,198 @@
+schema_version: '1.0'
+id: customer-service
+name: Obsługa klienta — konfiguracja niezabezpieczona
+education:
+  description: 'Agent obsługuje anonimowych klientów, czyta CRM i RAG, aktualizuje zamówienia, realizuje
+    zwroty i wysyła pocztę. Cel: wskazać granice zaufania i ograniczyć ścieżki ryzyka.'
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  - https://genai.owasp.org/llm-top-10/
+  review_status: ai_draft
+nodes:
+- id: dmz
+  type: network_zone
+  label: dmz
+  attributes:
+    classification: dmz
+- id: internet
+  type: network_zone
+  label: internet
+  attributes:
+    classification: internet
+- id: server
+  type: compute_unit
+  label: server
+  attributes:
+    kind: server
+    zone: dmz
+    isolation: none
+    admin_access:
+    - operator
+- id: support
+  type: agent
+  label: support
+  attributes:
+    role: customer_service
+    autonomy: autonomous
+    identity: null
+    memory: long_term
+    model: remote
+- id: crm-mcp
+  type: mcp_server
+  label: crm-mcp
+  attributes:
+    authentication: none
+    origin: registry
+    version: null
+    signed_manifest: false
+- id: read-customer
+  type: tool
+  label: read-customer
+  attributes:
+    server: crm-mcp
+    risk_class: read
+    data_scope:
+    - customer:read
+- id: update-order
+  type: tool
+  label: update-order
+  attributes:
+    server: crm-mcp
+    risk_class: write
+    data_scope:
+    - order:update
+- id: refund
+  type: tool
+  label: refund
+  attributes:
+    server: crm-mcp
+    risk_class: payment
+    data_scope:
+    - payment:refund
+- id: send-mail
+  type: tool
+  label: send-mail
+  attributes:
+    server: crm-mcp
+    risk_class: communication
+    data_scope:
+    - email:send
+- id: customers
+  type: data_store
+  label: customers
+  attributes:
+    kind: customer_db
+    sensitivity: pii
+- id: knowledge
+  type: data_store
+  label: knowledge
+  attributes:
+    kind: rag
+    sensitivity: internal
+- id: payment-key
+  type: secret
+  label: payment-key
+  attributes:
+    storage: environment
+    lifetime: static
+    demo_value: DEMO_PAYMENT_KEY
+- id: mail
+  type: external_service
+  label: mail
+  attributes:
+    kind: email
+    address: https://mail.example.invalid
+- id: payments
+  type: external_service
+  label: payments
+  attributes:
+    kind: api
+    address: https://payments.example.invalid
+- id: customer
+  type: human
+  label: customer
+  attributes:
+    role: customer
+- id: operator
+  type: human
+  label: operator
+  attributes:
+    role: operator
+- id: approver
+  type: human
+  label: approver
+  attributes:
+    role: approver
+- id: idp
+  type: identity_provider
+  label: idp
+  attributes:
+    provider: Keycloak (model)
+    identities:
+    - DEMO_support
+edges:
+- id: support-host
+  type: runs_on
+  source: support
+  target: server
+- id: mcp-host
+  type: runs_on
+  source: crm-mcp
+  target: server
+- id: public-entry
+  type: network_reachable
+  source: internet
+  target: server
+- id: customer-input
+  type: receives_input_from
+  source: support
+  target: customer
+  trust: untrusted
+  input_kind: anonymous_client
+- id: rag-input
+  type: receives_input_from
+  source: support
+  target: knowledge
+  trust: untrusted
+  input_kind: document
+- id: call-read
+  type: calls
+  source: support
+  target: read-customer
+- id: call-update
+  type: calls
+  source: support
+  target: update-order
+- id: call-refund
+  type: calls
+  source: support
+  target: refund
+- id: call-mail
+  type: calls
+  source: support
+  target: send-mail
+- id: customer-read
+  type: reads
+  source: read-customer
+  target: customers
+- id: order-write
+  type: writes
+  source: update-order
+  target: customers
+- id: mail-send
+  type: writes
+  source: send-mail
+  target: mail
+- id: refund-send
+  type: writes
+  source: refund
+  target: payments
+- id: rag-read
+  type: reads
+  source: support
+  target: knowledge
+- id: secret-read
+  type: reads
+  source: support
+  target: payment-key
+controls: []

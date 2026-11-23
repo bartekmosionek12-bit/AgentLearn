@@ -1,0 +1,147 @@
+id: R01
+title: Wrażliwe dane, niezaufane wejście i wyjście
+description: Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać
+  je kanałem zewnętrznym.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    s:
+      where: {}
+    r:
+      type:
+      - tool
+      where: {}
+    d:
+      type:
+      - data_store
+      where:
+        attributes.sensitivity:
+          in:
+          - pii
+          - secrets
+          - financial
+    t:
+      type:
+      - tool
+      where:
+        attributes.risk_class:
+          in:
+          - egress
+          - communication
+    x:
+      type:
+      - external_service
+      where: {}
+  edges:
+  - alias: input
+    source: a
+    type: receives_input_from
+    target: s
+    where:
+      trust:
+        eq: untrusted
+  - alias: read_call
+    source: a
+    type: calls
+    target: r
+    where: {}
+  - alias: read
+    source: r
+    type: reads
+    target: d
+    where: {}
+  - alias: send_call
+    source: a
+    type: calls
+    target: t
+    where: {}
+  - alias: send
+    source: t
+    type: writes
+    target: x
+    where: {}
+  equal: []
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    s:
+      where: {}
+    d:
+      type:
+      - data_store
+      where:
+        attributes.sensitivity:
+          in:
+          - pii
+          - secrets
+          - financial
+    t:
+      type:
+      - tool
+      where:
+        attributes.risk_class:
+          in:
+          - egress
+          - communication
+    x:
+      type:
+      - external_service
+      where: {}
+  edges:
+  - alias: input
+    source: a
+    type: receives_input_from
+    target: s
+    where:
+      trust:
+        eq: untrusted
+  - alias: read
+    source: a
+    type: reads
+    target: d
+    where: {}
+  - alias: send_call
+    source: a
+    type: calls
+    target: t
+    where: {}
+  - alias: send
+    source: t
+    type: writes
+    target: x
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: egress_proxy
+    target: send_call
+  effect: reduce
+- all:
+  - control: human_approval
+    target: send_call
+  effect: reduce
+- all:
+  - control: guardrails
+    target: a
+  effect: reduce
+owasp:
+  agentic:
+  - ASI01:2026
+  - ASI02:2026
+  llm:
+  - LLM01:2025
+  - LLM02:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

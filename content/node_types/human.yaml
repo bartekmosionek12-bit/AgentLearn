@@ -1,0 +1,9 @@
+id: human
+title: Człowiek
+description: Klient, operator lub zatwierdzający. Zaufanie do wejścia opisuje krawędź, a nie sama obecność
+  człowieka.
+tradeoffs: Zatwierdzanie zwiększa czas obsługi i może prowadzić do zmęczenia alarmami.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

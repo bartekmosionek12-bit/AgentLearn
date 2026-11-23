@@ -1,0 +1,66 @@
+id: R02
+title: Niezaufane wejście i operacja wysokiego wpływu
+description: Treść spoza granicy zaufania może wpłynąć na płatność, usunięcie zasobu lub komunikację wykonywaną
+  narzędziem.
+severity: high
+patterns:
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    s:
+      where: {}
+    t:
+      type:
+      - tool
+      where:
+        attributes.risk_class:
+          in:
+          - destructive
+          - payment
+          - communication
+  edges:
+  - alias: input
+    source: a
+    type: receives_input_from
+    target: s
+    where:
+      trust:
+        eq: untrusted
+  - alias: call
+    source: a
+    type: calls
+    target: t
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: human_approval
+    target: call
+  effect: block
+- all:
+  - control: human_approval
+    target: a
+  effect: block
+- all:
+  - control: tool_policy
+    target: call
+  effect: reduce
+- all:
+  - control: limits
+    target: call
+  effect: reduce
+owasp:
+  agentic:
+  - ASI02:2026
+  llm:
+  - LLM06:2025
+  mapping_status: ai_draft
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
+  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft
