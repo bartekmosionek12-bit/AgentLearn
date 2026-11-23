@@ -1,0 +1,92 @@
+# Model infrastruktury 1.0
+
+## Dokument projektu
+
+`schema_version: '1.0'`, `id`, `name`, `education`, `nodes`, `edges`, `controls`. `education` zawiera opis, co najmniej jedno źródło i status (`ai_draft` domyślnie lub `reviewed`). ID to 1–64 znaków ASCII: litery, cyfry, podkreślenie i myślnik. Węzły, krawędzie i instancje kontrolek dzielą przestrzeń ID; duplikaty są błędem.
+
+Model waliduje Pydantic z zakazem nieznanych pól. Typ węzła wybiera odrębny schemat atrybutów. `/schema` jest maszynowym kontraktem; `adr/models.py` jest źródłem definicji strukturalnej. Edukacyjne opisy typów są w `content/node_types/`.
+
+## Węzły i atrybuty
+
+Każdy węzeł ma `id`, `label`, `type`, `attributes`.
+
+| Typ | Atrybuty |
+|---|---|
+| compute_unit | kind: server/vm/container; zone: ID strefy; isolation: none/container/gvisor/vm; admin_access: ID ludzi |
+| network_zone | classification: internet/dmz/internal/restricted; default_traffic: deny/allow |
+| agent | role; autonomy: suggest/approval/autonomous; identity: identyfikator podmiotu lub null; memory: none/session/long_term; model: local/remote |
+| mcp_server | authentication: none/token/mtls/oauth; origin: own/registry; version: konkretna wersja lub null; signed_manifest: bool |
+| tool | server: ID MCP; risk_class: read/write/destructive/egress/code_exec/payment/communication; data_scope: lista deklarowanych scope |
+| data_store | kind: customer_db/rag/files/crm; sensitivity: public/internal/pii/secrets/financial |
+| secret | storage: environment/file/vault; lifetime: static/dynamic; demo_value: wyłącznie DEMO_… |
+| identity_provider | provider: opis dostawcy; identities: lista wydawanych identyfikatorów |
+| external_service | kind: api/email/internet; address: opis adresu, nigdy nieodpytywany przez silnik |
+| human | role: customer/operator/approver |
+
+Agent i MCP muszą mieć dokładnie jedną krawędź `runs_on`. Własność narzędzi to `tool.attributes.server`; lista narzędzi MCP jest wyprowadzana z tych referencji, aby nie tworzyć dwóch sprzecznych źródeł prawdy. Tożsamość agenta, jeśli podana, musi być wydawana przez dostawcę połączonego `authenticates_via`. Puste identity jest dozwolone, bo ma generować ryzyko, nie błąd składniowy.
+
+`secret` modeluje pojedynczy sekret; broker jest kontrolką tego zasobu. To celowe uproszczenie Etapu 0: osobny serwer sejfu i jego operacyjna konfiguracja należą do późniejszego trybu na żywo. Brak sieciowego uruchamiania Keycloak, OPA lub sejfu.
+
+## Krawędzie i kierunek
+
+Każda: `id`, `type`, `source`, `target`. Wszystkie odwołania muszą istnieć; self-edge i duplikat (typ, źródło, cel) są odrzucane.
+
+| Typ | Dozwolona relacja |
+|---|---|
+| runs_on | agent lub MCP → compute |
+| calls | agent → tool |
+| reads | agent lub tool → data_store lub secret |
+| writes | agent lub tool → data_store, external_service lub agent |
+| receives_input_from | agent → human, external_service, data_store, tool lub inny agent |
+| authenticates_via | agent lub MCP → identity_provider |
+| network_reachable | zone/compute/external → zone/compute/external |
+| trusts | dowolny węzeł → dowolny inny węzeł |
+| delegates_to | agent → inny agent |
+
+**receives_input_from ma kierunek zależności, przeciwny do przepływu danych.** Musi zawierać `trust: trusted/untrusted` oraz `input_kind: authenticated_user/anonymous_client/internet_content/document/tool_result/other_agent`. Trust nie jest automatycznie wyprowadzany z uwierzytelnienia: zalogowany użytkownik również może przesłać niezaufaną treść. Inne typy krawędzi nie przyjmują tych pól.
+
+`reads`, `writes`, `calls` są modelowanymi zdolnościami, a nie wykonanymi operacjami. `autonomy: approval` jest opisem zachowania; egzekwowanie zgody wymaga jawnej kontrolki `human_approval`. Sama nazwa roli lub deklarowana intencja nie stanowi granicy bezpieczeństwa.
+
+## Kontrolki
+
+Instancja: `{id, control, target, enabled}`. `control` wskazuje katalog, `target` konkretny węzeł albo krawędź, `enabled` domyślnie true. Nieznane kontrolki, nieistniejące lub niedozwolone cele i powtórzenia tej samej kontrolki na tym samym celu są błędem.
+
+To **deklaracja kompletnego wdrożenia kontraktu z katalogu**, nie flaga uruchamiająca usługę. Broker oznacza brak ekspozycji sekretu agentowi; sama etykieta sejfu nie wystarcza. Zgoda człowieka oznacza bramkę dla konkretnej operacji i argumentów. Polityka oznacza sprawdzanie tej samej znormalizowanej reprezentacji, którą wykona narzędzie. Etap 0 nie sprawdza tych obietnic na realnej infrastrukturze.
+
+Przypięcie `audit` lub `human_approval` do agenta obejmuje jego wywołania; przypięcie do `calls` obejmuje tylko tę krawędź. Inne zakresy wynikają z opcji `mitigations` konkretnej reguły; dopuszczenie celu w katalogu nie oznacza automatycznego wpływu na wszystkie ryzyka.
+
+## Reguły i semantyka wyniku
+
+Wzorzec to zbiór aliasów węzłów z filtrami, relacji z filtrami i porównań referencji. Wszystkie elementy jednego wzorca muszą pasować (AND); różne wzorce jednej reguły są alternatywami (OR). Aliasy węzłów wiążą różne węzły. `equal` umożliwia złączenie `tool.attributes.server` z `mcp_server.id`. Operatory filtrów: eq, ne, in, not_in. Nie ma eval ani wykonywania kodu z YAML.
+
+Matcher sprawdza relacje w trakcie wiązania aliasów i ma globalny budżet 100 000 kroków. Przekroczenie zwraca jawny błąd, **nigdy częściowy raport wyglądający na kompletny**. Wynik jest sortowany, pozbawiony losowości i zegara. ID znaleziska jest skrótem reguły i rzeczywistych ID elementów dowodowych. Duplikaty wzorców dające ten sam dowód są scalane.
+
+Znalezisko zawiera `rule_id`, `title`, `status`, `severity`, `baseline_severity`, `path.nodes`, `path.edges`, `why`, `limitations`, `mitigation_options`, `missing_controls`, `applied_controls`, `owasp`, `sources`, `review_status`.
+
+`path` jest **podgrafem dowodowym**, a nie zawsze liniowym spacerem. R01 rozgałęzia się na wejście, odczyt i wysyłkę. UI ma podświetlić zwrócone elementy i zachować kierunki oryginalnych krawędzi. R04/R05 są warunkami lokalnymi, więc mogą nie mieć żadnych krawędzi. Relacja własności tool→MCP w R08 jest referencją atrybutu; nie powstaje fikcyjna krawędź.
+
+| Status | Znaczenie |
+|---|---|
+| open | brak spełnionej opcji zabezpieczenia; poziom bazowy high lub medium |
+| reduced | spełniono opcję reduce; ryzyko high spada do medium |
+| mitigated | spełniono opcję block; konkretny brak został usunięty w modelu; poziom low, wyłączony z active_severity |
+
+Zachowujemy znaleziska mitigated, żeby wyjaśnić, **co przerwało którą ścieżkę**. Opis API nie nazywa ich aktywnymi ryzykami. Opcje zabezpieczeń są alternatywami; wszystkie wymagania wewnątrz `requires_all` muszą być spełnione. Wyłączona kontrolka jest traktowana jak nieobecna. Wspólna tożsamość wymaga zabezpieczenia obu agentów; zabezpieczenie jednego nie wystarcza.
+
+Zgoda człowieka blokuje ryzyko „operacja bez zgody”, lecz tylko zmniejsza ryzyko wycieku. Proxy dopuszcza możliwość wycieku do zatwierdzonego odbiorcy. Audyt blokuje wyłącznie lukę obserwowalności. Nie sumujemy kontrolek do sztucznego wyniku procentowego bezpieczeństwa.
+
+## Znane granice Etapu 0
+
+- Analiza nie jest kompletnym modelem OWASP ani dowodem zgodności. Brak znaleziska nie oznacza bezpieczeństwa.
+- Nie wyprowadzamy tranzytywnej osiągalności, dziedziczenia uprawnień, przepływów poprzez dowolną liczbę agentów ani uprawnień z tekstowych scope. R11 wymaga jawnego internet→host; `default_traffic` to opis, nie silnik firewall.
+- R01 obejmuje wrażliwy data_store, odczyt bezpośredni lub przez jedno narzędzie i wysyłkę przez narzędzie communication/egress. Nie obejmuje automatycznie kanału zdalnego dostawcy modelu, odpowiedzi w czacie, płatności jako kanału danych ani każdego możliwego narzędzia sieciowego.
+- R03 sprawdza jawny odczyt sekretu przez agenta; nie wyprowadza dostępu z uprawnień administratora lub współdzielonego hosta. Lokalizacja vault sama nie usuwa jawnego reads.
+- R04 uznaje null/pustą/latest/main/* za brak przypięcia. Nie parsuje semver range ani nie weryfikuje podpisu; konkretny wpis wersji musi przejść przegląd treści.
+- R07 konserwatywnie zakłada, że wejście może trafić do pamięci długoterminowej. Brak modelu osobnego procesu zapisu jest świadomym uproszczeniem i może powodować fałszywe alarmy.
+- Tryb suggest nie usuwa automatycznie krawędzi calls. Aby odebrać możliwość działania, usuń krawędź; opis autonomii nie jest egzekwowaniem polityki.
+- Kontrolki są deklaratywne, bez parametrów hostów, kwot i konkretnych zatwierdzających. Parametryzacja oraz ograniczenia biznesowe lekcji wymagają osobnego rozszerzenia schematu przed Etapem 3.
+- Schema 1.0 jest jedyną wspieraną wersją; brak migracji historycznych projektów.
+
+## Przechowywanie
+
+SQLite: tabela `projects(id TEXT PRIMARY KEY, body TEXT NOT NULL)`. `body` to JSON po walidacji. Każdy odczyt również przechodzi walidację. PUT zastępuje cały dokument; brak historii i kontroli konfliktów edycji. Plik domyślnie `data/projects.sqlite3`, wykluczony z Git. JSON/YAML eksportuje także stan enabled każdej kontrolki.

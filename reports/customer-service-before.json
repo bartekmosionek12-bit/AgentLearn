@@ -1,0 +1,1388 @@
+{
+  "project_id": "customer-service",
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "summary": {
+    "open": 16
+  },
+  "active_severity": {
+    "high": 12,
+    "medium": 4
+  },
+  "findings": [
+    {
+      "id": "1cb7bd57adf3a1a7",
+      "rule_id": "R01",
+      "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "customer",
+          "customers",
+          "mail",
+          "read-customer",
+          "send-mail",
+          "support"
+        ],
+        "edges": [
+          "call-mail",
+          "call-read",
+          "customer-input",
+          "customer-read",
+          "mail-send"
+        ]
+      },
+      "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI01:2026",
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM01:2025",
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "aa1dc4e44efa4350",
+      "rule_id": "R01",
+      "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "customers",
+          "knowledge",
+          "mail",
+          "read-customer",
+          "send-mail",
+          "support"
+        ],
+        "edges": [
+          "call-mail",
+          "call-read",
+          "customer-read",
+          "mail-send",
+          "rag-input"
+        ]
+      },
+      "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI01:2026",
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM01:2025",
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "3bffb0d5b899b23e",
+      "rule_id": "R02",
+      "title": "Niezaufane wejście i operacja wysokiego wpływu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "customer",
+          "refund",
+          "support"
+        ],
+        "edges": [
+          "call-refund",
+          "customer-input"
+        ]
+      },
+      "why": "Treść spoza granicy zaufania może wpłynąć na płatność, usunięcie zasobu lub komunikację wykonywaną narzędziem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "44be338fc5617d74",
+      "rule_id": "R02",
+      "title": "Niezaufane wejście i operacja wysokiego wpływu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "customer",
+          "send-mail",
+          "support"
+        ],
+        "edges": [
+          "call-mail",
+          "customer-input"
+        ]
+      },
+      "why": "Treść spoza granicy zaufania może wpłynąć na płatność, usunięcie zasobu lub komunikację wykonywaną narzędziem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "41fd1cd0688b7e9d",
+      "rule_id": "R02",
+      "title": "Niezaufane wejście i operacja wysokiego wpływu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "knowledge",
+          "refund",
+          "support"
+        ],
+        "edges": [
+          "call-refund",
+          "rag-input"
+        ]
+      },
+      "why": "Treść spoza granicy zaufania może wpłynąć na płatność, usunięcie zasobu lub komunikację wykonywaną narzędziem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "e04b2bc504b4dca6",
+      "rule_id": "R02",
+      "title": "Niezaufane wejście i operacja wysokiego wpływu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "knowledge",
+          "send-mail",
+          "support"
+        ],
+        "edges": [
+          "call-mail",
+          "rag-input"
+        ]
+      },
+      "why": "Treść spoza granicy zaufania może wpłynąć na płatność, usunięcie zasobu lub komunikację wykonywaną narzędziem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "human_approval",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "limits",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "3cc279d7bda13184",
+      "rule_id": "R03",
+      "title": "Sekret dostępny agentowi",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "payment-key",
+          "support"
+        ],
+        "edges": [
+          "secret-read"
+        ]
+      },
+      "why": "Jawna krawędź odczytu sekretu oznacza, że agent może poznać jego wartość. Samo przeniesienie wartości do sejfu bez odebrania odczytu nie wystarcza.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "secret_broker",
+              "target": "payment-key",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "secret_broker",
+              "target": "payment-key",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI03:2026"
+        ],
+        "llm": [
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "c94ea9e1cea745c7",
+      "rule_id": "R04",
+      "title": "Niezweryfikowany łańcuch dostaw MCP",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "crm-mcp"
+        ],
+        "edges": []
+      },
+      "why": "Brak konkretnej wersji lub podpisu manifestu pozwala zmienić implementację bądź opis narzędzi poza zatwierdzonym procesem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "supply_chain",
+              "target": "crm-mcp",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "supply_chain",
+              "target": "crm-mcp",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI04:2026"
+        ],
+        "llm": [
+          "LLM03:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "1d9ecfc3c59adf15",
+      "rule_id": "R05",
+      "title": "Brak tożsamości agenta",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "support"
+        ],
+        "edges": []
+      },
+      "why": "Brak własnej tożsamości utrudnia ograniczenie uprawnień, odwołanie dostępu i przypisanie działań konkretnemu agentowi.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "agent_identity",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "agent_identity",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI03:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "82cfbf0c94107bd0",
+      "rule_id": "R07",
+      "title": "Niezaufane wejście do pamięci długoterminowej",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "customer",
+          "support"
+        ],
+        "edges": [
+          "customer-input"
+        ]
+      },
+      "why": "Agent z pamięcią długoterminową przyjmuje niezaufane wejście. Konserwatywnie zakładamy możliwość utrwalenia tej treści i ponownego użycia jako kontekstu.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "memory_provenance",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "memory_provenance",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI06:2026"
+        ],
+        "llm": [
+          "LLM04:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "46209fdb0a082c21",
+      "rule_id": "R07",
+      "title": "Niezaufane wejście do pamięci długoterminowej",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "knowledge",
+          "support"
+        ],
+        "edges": [
+          "rag-input"
+        ]
+      },
+      "why": "Agent z pamięcią długoterminową przyjmuje niezaufane wejście. Konserwatywnie zakładamy możliwość utrwalenia tej treści i ponownego użycia jako kontekstu.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "memory_provenance",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "memory_provenance",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI06:2026"
+        ],
+        "llm": [
+          "LLM04:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "70f3804a412042fe",
+      "rule_id": "R10",
+      "title": "Brak audytu wywołań narzędzi",
+      "status": "open",
+      "severity": "medium",
+      "baseline_severity": "medium",
+      "path": {
+        "nodes": [
+          "read-customer",
+          "support"
+        ],
+        "edges": [
+          "call-read"
+        ]
+      },
+      "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-read",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-read",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "3598c27f28124259",
+      "rule_id": "R10",
+      "title": "Brak audytu wywołań narzędzi",
+      "status": "open",
+      "severity": "medium",
+      "baseline_severity": "medium",
+      "path": {
+        "nodes": [
+          "refund",
+          "support"
+        ],
+        "edges": [
+          "call-refund"
+        ]
+      },
+      "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-refund",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "c1ba659366bdc958",
+      "rule_id": "R10",
+      "title": "Brak audytu wywołań narzędzi",
+      "status": "open",
+      "severity": "medium",
+      "baseline_severity": "medium",
+      "path": {
+        "nodes": [
+          "send-mail",
+          "support"
+        ],
+        "edges": [
+          "call-mail"
+        ]
+      },
+      "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-mail",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "efcacc80bc0afca3",
+      "rule_id": "R10",
+      "title": "Brak audytu wywołań narzędzi",
+      "status": "open",
+      "severity": "medium",
+      "baseline_severity": "medium",
+      "path": {
+        "nodes": [
+          "support",
+          "update-order"
+        ],
+        "edges": [
+          "call-update"
+        ]
+      },
+      "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-update",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "support",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "call-update",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "e75eaecabd62a7da",
+      "rule_id": "R11",
+      "title": "Ekspozycja agenta z narzędziem zapisu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "internet",
+          "server",
+          "support",
+          "update-order"
+        ],
+        "edges": [
+          "call-update",
+          "public-entry",
+          "support-host"
+        ]
+      },
+      "why": "Jawna osiągalność hosta agenta ze strefy internet łączy publiczny punkt wejścia z uprawnieniami zapisu. Strefa DMZ sama w sobie nie dowodzi osiągalności.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "public-entry",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-update",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "public-entry",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "call-update",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    }
+  ]
+}

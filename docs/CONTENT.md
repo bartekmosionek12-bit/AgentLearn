@@ -1,0 +1,44 @@
+# Rozszerzanie treści i reguł
+
+Treści są zwykłym YAML UTF-8. `content/risks/*.yaml`, `content/controls/*.yaml`, `content/node_types/*.yaml`, `templates/*.yaml`. Katalog ładuje się przy pierwszym użyciu, jest cache'owany; po edycji uruchom ponownie API/CLI. Nie trzeba zmieniać Pythona, aby dodać opis, kontrolkę lub regułę używającą istniejących typów i operatorów. Nowy rodzaj atrybutu/relacji wymaga rozszerzenia walidowanego modelu.
+
+Każdy opis edukacyjny zawiera `id`, `title`, `description`, `sources`, `review_status`; katalogi mają także `tradeoffs`. Kontrolka ma `interrupts` i `targets`. Reguła dodatkowo: `severity`, `patterns`, `mitigations`, `limitations`, `owasp`. Szablon ma opis w `education`. Nie zmieniaj `ai_draft` na `reviewed` bez rzeczywistego przeglądu merytorycznego.
+
+Przykład minimalnego wzorca — jawny odczyt sekretu:
+
+```yaml
+patterns:
+  - nodes:
+      a:
+        type: [agent]
+      s:
+        type: [secret]
+    edges:
+      - alias: read
+        source: a
+        type: reads
+        target: s
+mitigations:
+  - all:
+      - control: secret_broker
+        target: s
+    effect: block
+```
+
+W `type` węzła można podać kilka typów albo pominąć pole (dowolny typ). `where` jest mapą ścieżek pól do operatorów:
+
+```yaml
+where:
+  attributes.sensitivity:
+    in: [pii, secrets, financial]
+```
+
+Krawędź `receives_input_from` może filtrować `trust: {eq: untrusted}`. `equal: [[t.attributes.server, m.id]]` łączy narzędzie z konkretnym MCP. Alias krawędzi jest równie dobrym `target` kontrolki jak alias węzła. Nie używaj tych samych aliasów dla węzłów i krawędzi.
+
+`effect: reduce` obniża wysokie ryzyko do średniego. `effect: block` wymaga mocnego uzasadnienia: ma neutralizować dokładnie badany brak. Heurystyki, podpis i allowlista nie dowodzą, że komponent lub dozwolony odbiorca są bezpieczni. Nie przypisuj im block bez zmiany definicji badanej ścieżki.
+
+Przy nowej regule dodaj test w `tests/test_engine.py`: konfiguracja wywołująca ryzyko → kontrolka → brak aktywnego ryzyka lub obniżony poziom → wyłączenie kontrolki przywraca wynik. Test `test_every_catalog_rule_has_regression_case` pilnuje pokrycia każdej reguły. Dodaj również przypadek, który nie powinien pasować (brak wymaganej krawędzi lub kontrolka na innym celu).
+
+Mapowania mają wersję w ID, np. `ASI03:2026`, `LLM02:2025`. Źródłem identyfikatorów są oficjalne strony OWASP wskazane w `frameworks.yaml`. Sama poprawność ID nie potwierdza poprawności mapowania konkretnej reguły. Nie kopiuj identyfikatorów MITRE ATLAS z pamięci. Brak weryfikacji oznacz jako TODO, nie zgaduj.
+
+Treści opisów są autorskimi szkicami edukacyjnymi, nie przepisanymi rozdziałami OWASP. Audyt w R10 mapujemy do ryzyka nadużycia narzędzi jako aspekt wykrywalności, nie jako osobną pozycję Top 10. To wymaga oceny człowieka.
