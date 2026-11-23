@@ -1,0 +1,10 @@
+# Optional build-time CA bundle for networks using an enterprise TLS proxy.
+services:
+  api:
+    build:
+      context: .
+      secrets:
+        - build_ca
+secrets:
+  build_ca:
+    file: ${ADR_BUILD_CA:-data/build-ca.pem}
