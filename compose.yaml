@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    # Only the host loopback is published; container binding stays in an isolated network.
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: [python, -m, uvicorn, "adr.api:app", --host, "0.0.0.0", --port, "8000"]
+    environment:
+      ADR_DB: /app/data/projects.sqlite3
+    volumes:
+      - projects:/app/data
+    mem_limit: 512m
+    cpus: 1.0
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+volumes:
+  projects:
+

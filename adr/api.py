@@ -1,0 +1,96 @@
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, PlainTextResponse, Response
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from adr.catalog import ROOT, catalog
+from adr.engine import AnalysisLimit, analyze, markdown
+from adr.io import MAX_BYTES, dumps, load, loads
+from adr import storage
+
+app = FastAPI(title="Agent Defense Range", version="0.1.0")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+
+@app.middleware("http")
+async def local_boundary(request: Request, call_next):
+    origin = request.headers.get("origin")
+    if origin and origin not in {"http://127.0.0.1:8000", "http://localhost:8000"}:
+        return JSONResponse({"detail": "Foreign browser origin rejected"}, status_code=403)
+    if request.headers.get("sec-fetch-site") == "cross-site":
+        return JSONResponse({"detail": "Cross-site request rejected"}, status_code=403)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+async def project_body(request):
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Project exceeds 1 MiB")
+    try:
+        return loads(raw.decode("utf-8-sig"))
+    except (ValueError, UnicodeError) as exc:
+        # Do not reflect input/possible credentials in validation errors.
+        raise HTTPException(422, "Invalid project; validate locally with CLI for details") from exc
+
+
+@app.exception_handler(AnalysisLimit)
+async def analysis_limit(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=422)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "mode": "deterministic-model"}
+
+
+@app.get("/catalog")
+def get_catalog():
+    return catalog()
+
+
+@app.get("/schema")
+def schema():
+    from adr.models import Project
+    return Project.model_json_schema()
+
+
+@app.get("/templates/{name}")
+def template(name: Literal["customer-service", "customer-service-hardened"]):
+    return load(ROOT / "templates" / f"{name}.yaml")
+
+
+@app.get("/projects")
+def projects():
+    return storage.list_projects()
+
+
+@app.put("/projects/{project_id}")
+async def save_project(project_id: str, request: Request):
+    project = await project_body(request)
+    if project.id != project_id:
+        raise HTTPException(422, "Path ID and project ID differ")
+    storage.save(project)
+    return {"id": project.id, "saved": True}
+
+
+@app.get("/projects/{project_id}")
+def read_project(project_id: str, format: Literal["json", "yaml"] = "json"):
+    project = storage.read(project_id)
+    if project is None:
+        raise HTTPException(404, "Project not found")
+    return Response(dumps(project, format), media_type="application/json" if format == "json"
+                    else "application/yaml")
+
+
+@app.post("/analyze")
+async def analyze_project(request: Request, format: Literal["json", "markdown"] = "json"):
+    project = await project_body(request)
+    # Bounded CPU work in worker thread, keeping the event loop responsive.
+    from starlette.concurrency import run_in_threadpool
+    result = await run_in_threadpool(analyze, project)
+    return PlainTextResponse(markdown(result), media_type="text/markdown") if format == "markdown" else result
