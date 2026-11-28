@@ -1,9 +1,12 @@
 id: network_zone
 title: Strefa sieci
-description: Grupuje hosty według zaufania. Ruch przedstawiają skierowane krawędzie network_reachable;
-  brak krawędzi nie jest dowodem blokady w realnej sieci.
+description: Grupuje hosty według zaufania. Ruch przedstawiają skierowane krawędzie
+  network_reachable; brak krawędzi nie jest dowodem blokady w realnej sieci.
 tradeoffs: Segmentacja wymaga utrzymywania reguł i diagnostyki.
 sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - https://genai.owasp.org/llm-top-10/
 review_status: ai_draft
+defaults:
+  classification: internal
+  default_traffic: deny

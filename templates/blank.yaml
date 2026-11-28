@@ -1,0 +1,11 @@
+schema_version: '1.0'
+id: nowy-projekt
+name: Moja infrastruktura
+education:
+  description: Własny projekt infrastruktury do ćwiczenia granic zaufania i zabezpieczeń. Dodaj elementy, opisz ich właściwości i połącz je zgodnie z dozwolonymi relacjami.
+  sources: [https://genai.owasp.org/top-10-for-agentic-applications-2026/]
+  review_status: ai_draft
+nodes: []
+edges: []
+controls: []
+layout: {}

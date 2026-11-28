@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 @lru_cache
 def catalog():
     result = {}
-    for group in ("controls", "risks", "node_types"):
+    for group in ("controls", "risks", "node_types", "edge_types"):
         items = {}
         for path in sorted((ROOT / "content" / group).glob("*.yaml")):
             item = yaml.safe_load(path.read_text(encoding="utf-8"))

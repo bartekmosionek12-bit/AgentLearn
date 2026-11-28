@@ -1,9 +1,13 @@
 id: tool
 title: Narzędzie
-description: Zdolność typu read/write/destructive/egress/code_exec/payment/communication. Krawędzie reads/writes
-  opisują rzeczywisty zakres zasobów.
+description: Zdolność typu read/write/destructive/egress/code_exec/payment/communication.
+  Krawędzie reads/writes opisują rzeczywisty zakres zasobów.
 tradeoffs: Szeroki zakres ułatwia integrację, lecz zwiększa możliwe skutki pomyłki.
 sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - https://genai.owasp.org/llm-top-10/
 review_status: ai_draft
+defaults:
+  server: ''
+  risk_class: read
+  data_scope: []

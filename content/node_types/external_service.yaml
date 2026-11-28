@@ -1,8 +1,12 @@
 id: external_service
 title: Usługa zewnętrzna
-description: Model odbiorcy wiadomości, API lub internetu. Adres to opis; analiza nie łączy się z nim.
+description: Model odbiorcy wiadomości, API lub internetu. Adres to opis; analiza
+  nie łączy się z nim.
 tradeoffs: Ograniczenie odbiorców może utrudnić obsługę klientów.
 sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - https://genai.owasp.org/llm-top-10/
 review_status: ai_draft
+defaults:
+  kind: api
+  address: https://example.invalid

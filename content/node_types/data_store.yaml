@@ -1,9 +1,12 @@
 id: data_store
 title: Źródło danych
-description: Baza, pliki, CRM lub wiedza RAG z jawną klasyfikacją wrażliwości. Odczyt nie oznacza prawa
-  do wysyłki.
+description: Baza, pliki, CRM lub wiedza RAG z jawną klasyfikacją wrażliwości. Odczyt
+  nie oznacza prawa do wysyłki.
 tradeoffs: Klasyfikacja wymaga utrzymania i nie opisuje wszystkich pojedynczych rekordów.
 sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - https://genai.owasp.org/llm-top-10/
 review_status: ai_draft
+defaults:
+  kind: rag
+  sensitivity: internal

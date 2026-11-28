@@ -1,0 +1,17 @@
+id: network_reachable
+title: Może dotrzeć do
+source_types:
+- network_zone
+- compute_unit
+- external_service
+target_types:
+- network_zone
+- compute_unit
+- external_service
+description: Jawna, skierowana możliwość ruchu sieciowego. Silnik nie wyprowadza tranzytywnej
+  osiągalności.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

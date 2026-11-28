@@ -1,0 +1,15 @@
+id: writes
+title: Zapisuje / wysyła
+source_types:
+- agent
+- tool
+target_types:
+- data_store
+- external_service
+- agent
+description: Źródło relacji może zmieniać zasób lub wysyłać dane do odbiorcy.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

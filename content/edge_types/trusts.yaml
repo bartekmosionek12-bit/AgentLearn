@@ -1,0 +1,13 @@
+id: trusts
+title: Ufa
+source_types:
+- '*'
+target_types:
+- '*'
+description: Deklaracja zaufania pomiędzy elementami. Sama deklaracja nie egzekwuje
+  zabezpieczeń.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

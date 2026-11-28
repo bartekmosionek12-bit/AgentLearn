@@ -1,7 +1,9 @@
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from adr.catalog import ROOT, catalog
@@ -16,7 +18,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost
 @app.middleware("http")
 async def local_boundary(request: Request, call_next):
     origin = request.headers.get("origin")
-    if origin and origin not in {"http://127.0.0.1:8000", "http://localhost:8000"}:
+    if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
         return JSONResponse({"detail": "Foreign browser origin rejected"}, status_code=403)
     if request.headers.get("sec-fetch-site") == "cross-site":
         return JSONResponse({"detail": "Cross-site request rejected"}, status_code=403)
@@ -33,6 +35,10 @@ async def project_body(request):
             raise HTTPException(413, "Project exceeds 1 MiB")
     try:
         return loads(raw.decode("utf-8-sig"))
+    except ValidationError as exc:
+        errors = [{"path": ".".join(str(p) for p in e["loc"]), "message": e["msg"]}
+                  for e in exc.errors(include_input=False, include_url=False)]
+        raise HTTPException(422, errors) from exc
     except (ValueError, UnicodeError) as exc:
         # Do not reflect input/possible credentials in validation errors.
         raise HTTPException(422, "Invalid project; validate locally with CLI for details") from exc
@@ -53,6 +59,12 @@ def get_catalog():
     return catalog()
 
 
+@app.post("/validate")
+async def validate_project(request: Request):
+    """Validate JSON/YAML without persistence; used for draft import and explicit validation."""
+    return await project_body(request)
+
+
 @app.get("/schema")
 def schema():
     from adr.models import Project
@@ -60,7 +72,7 @@ def schema():
 
 
 @app.get("/templates/{name}")
-def template(name: Literal["customer-service", "customer-service-hardened"]):
+def template(name: Literal["customer-service", "customer-service-hardened", "blank"]):
     return load(ROOT / "templates" / f"{name}.yaml")
 
 
@@ -94,3 +106,14 @@ async def analyze_project(request: Request, format: Literal["json", "markdown"] 
     from starlette.concurrency import run_in_threadpool
     result = await run_in_threadpool(analyze, project)
     return PlainTextResponse(markdown(result), media_type="text/markdown") if format == "markdown" else result
+
+
+FRONTEND = ROOT / "frontend" / "dist"
+app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
+
+
+@app.get("/", include_in_schema=False)
+def editor():
+    if not (FRONTEND / "index.html").exists():
+        raise HTTPException(503, "Build the editor first: cd frontend && npm ci && npm run build")
+    return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})

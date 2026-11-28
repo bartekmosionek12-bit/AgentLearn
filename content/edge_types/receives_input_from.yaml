@@ -1,0 +1,17 @@
+id: receives_input_from
+title: Przyjmuje wejście od
+source_types:
+- agent
+target_types:
+- human
+- external_service
+- data_store
+- tool
+- agent
+description: Strzałka wskazuje od agenta do źródła wejścia. Dane płyną w przeciwną
+  stronę. Uwierzytelnienie nie oznacza zaufania do treści.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

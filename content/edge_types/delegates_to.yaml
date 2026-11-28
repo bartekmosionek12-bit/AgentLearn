@@ -1,0 +1,13 @@
+id: delegates_to
+title: Deleguje do
+source_types:
+- agent
+target_types:
+- agent
+description: Agent może przekazać zadanie innemu agentowi; zakres uprawnień wymaga
+  osobnej kontroli.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

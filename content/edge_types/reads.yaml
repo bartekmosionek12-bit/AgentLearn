@@ -1,0 +1,14 @@
+id: reads
+title: Odczytuje
+source_types:
+- agent
+- tool
+target_types:
+- data_store
+- secret
+description: Źródło relacji może odczytać zasób wskazany jako cel.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

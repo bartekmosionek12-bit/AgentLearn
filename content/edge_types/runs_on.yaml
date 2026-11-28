@@ -1,0 +1,13 @@
+id: runs_on
+title: Uruchomiony na
+source_types:
+- agent
+- mcp_server
+target_types:
+- compute_unit
+description: Proces agenta lub serwera MCP działa na wskazanej jednostce obliczeniowej.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft

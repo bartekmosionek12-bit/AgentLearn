@@ -150,6 +150,11 @@ class Attachment(Strict):
     enabled: bool = True
 
 
+class Position(Strict):
+    x: float = Field(allow_inf_nan=False, ge=-100000, le=100000)
+    y: float = Field(allow_inf_nan=False, ge=-100000, le=100000)
+
+
 class Project(Strict):
     schema_version: Literal["1.0"] = "1.0"
     id: Id
@@ -158,33 +163,26 @@ class Project(Strict):
     nodes: list[Node] = Field(max_length=100)
     edges: list[Edge] = Field(max_length=300)
     controls: list[Attachment] = Field(default_factory=list, max_length=300)
+    layout: dict[Id, Position] = Field(default_factory=dict, max_length=100)
 
     @model_validator(mode="after")
     def validate_graph(self):
         from adr.catalog import catalog
 
         nodes = {n.id: n for n in self.nodes}
+        if not self.layout.keys() <= nodes.keys():
+            raise ValueError("Layout must reference existing nodes")
         edges = {e.id: e for e in self.edges}
         ids = [x.id for x in [*self.nodes, *self.edges, *self.controls]]
         if len(ids) != len(set(ids)):
             raise ValueError("IDs must be globally unique")
 
         def require(ref, types):
-            if ref not in nodes or nodes[ref].type not in types:
+            if ref not in nodes or ("*" not in types and nodes[ref].type not in types):
                 raise ValueError(f"Invalid reference {ref}; expected {types}")
 
-        allowed = {
-            "runs_on": ({"agent", "mcp_server"}, {"compute_unit"}),
-            "calls": ({"agent"}, {"tool"}),
-            "reads": ({"agent", "tool"}, {"data_store", "secret"}),
-            "writes": ({"agent", "tool"}, {"data_store", "external_service", "agent"}),
-            "receives_input_from": ({"agent"}, {"human", "external_service", "data_store", "tool", "agent"}),
-            "authenticates_via": ({"agent", "mcp_server"}, {"identity_provider"}),
-            "network_reachable": ({"network_zone", "compute_unit", "external_service"},
-                                  {"network_zone", "compute_unit", "external_service"}),
-            "trusts": (set(n.type for n in self.nodes), set(n.type for n in self.nodes)),
-            "delegates_to": ({"agent"}, {"agent"}),
-        }
+        allowed = {key: (value["source_types"], value["target_types"])
+                   for key, value in catalog()["edge_types"].items()}
         triples = set()
         for e in self.edges:
             require(e.source, allowed[e.type][0])

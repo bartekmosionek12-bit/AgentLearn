@@ -1,0 +1,12 @@
+id: calls
+title: Wywołuje
+source_types:
+- agent
+target_types:
+- tool
+description: Agent ma zdolność wywołania konkretnego narzędzia.
+tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
+  granic.
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft
