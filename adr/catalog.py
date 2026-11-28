@@ -19,4 +19,5 @@ def catalog():
                 raise ValueError(f"Missing educational metadata: {path}")
             items[item["id"]] = item
         result[group] = items
+    result["frameworks"] = yaml.safe_load((ROOT / "content" / "frameworks.yaml").read_text(encoding="utf-8"))
     return result

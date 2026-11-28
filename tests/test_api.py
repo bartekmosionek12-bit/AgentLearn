@@ -51,7 +51,15 @@ def test_schema_and_catalog(client):
     assert "Project" == client.get("/schema").json()["title"]
     cat = client.get("/catalog").json()
     assert len(cat["risks"]) == 11
-    for group in cat.values():
+    assert cat["frameworks"]["review_status"] == "ai_draft"
+    assert cat["frameworks"]["sources"]
+    for framework in ("agentic", "llm"):
+        metadata = cat["frameworks"][framework]
+        assert len(metadata["ids"]) == 10
+        for rule in cat["risks"].values():
+            assert all(mapping in {f"{id}:{metadata['edition']}" for id in metadata["ids"]}
+                       for mapping in rule["owasp"][framework])
+    for group in (cat[key] for key in ("risks", "controls", "node_types", "edge_types")):
         for item in group.values():
             assert item["sources"] and item["review_status"] == "ai_draft"
 
