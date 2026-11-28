@@ -44,3 +44,11 @@ Przy nowej regule dodaj test w `tests/test_engine.py`: konfiguracja wywołująca
 Mapowania mają wersję w ID, np. `ASI03:2026`, `LLM02:2025`. Źródłem identyfikatorów są oficjalne strony OWASP wskazane w `frameworks.yaml`. Sama poprawność ID nie potwierdza poprawności mapowania konkretnej reguły. Nie kopiuj identyfikatorów MITRE ATLAS z pamięci. Brak weryfikacji oznacz jako TODO, nie zgaduj.
 
 Treści opisów są autorskimi szkicami edukacyjnymi, nie przepisanymi rozdziałami OWASP. Audyt w R10 mapujemy do ryzyka nadużycia narzędzi jako aspekt wykrywalności, nie jako osobną pozycję Top 10. To wymaga oceny człowieka.
+
+## Lekcje
+
+`content/lessons/*.yaml` zawiera uporządkowane lekcje: `id`, `version`, `title`, `difficulty`, `objective`, listę `requirements`, wskazówkę `hint`, omówienie `debrief`, `alternatives`, `autonomous_workflow`, `sources`, `review_status` oraz pełny projekt `project`. Dodanie lekcji wykorzystującej obecny model nie wymaga nowego kodu UI. Po zmianie kryteriów lub szablonu zwiększ `version`, aby stare zaliczenie nie było przedstawiane jako zaliczenie nowego zadania.
+
+Wymagania tekstowe muszą odpowiadać kontrolom z `adr/lessons.py`: zachowanie bazowych elementów, relacji i pól biznesowych oraz opcjonalnie brak aktywnej bramki człowieka. Nie wpisuj wymagań kwotowych, terminów ani parametrów, których silnik nie weryfikuje. Nowy rodzaj warunku wymaga rozszerzenia oceny i testów. Schemat projektów pozostaje w wersji 1.0.
+
+Każda lekcja powinna startować z co najmniej jednym wysokim ryzykiem i mieć sprawdzone rozwiązanie, które zachowuje funkcje oraz redukuje wysokie ryzyka do zera. Dodaj test pustego grafu, prób usunięcia wymaganej funkcji i poprawnego wariantu alternatywnego. Referencyjne warianty pięciu lekcji znajdują się w `tests/test_lessons.py`; nie stanowią jedynej akceptowanej odpowiedzi.

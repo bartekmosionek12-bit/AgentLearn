@@ -1,8 +1,8 @@
-# agent-defense-range — Etapy 0–2
+# agent-defense-range — Etapy 0–3
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Program nie uruchamia modeli, narzędzi MCP ani scenariuszy ataku. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
-Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo**. Etap 2 dodaje panel ryzyk, podświetlanie dowodów, stosowanie zabezpieczeń, tryb „Co jeśli” i macierz OWASP. **Etap 3 (ścieżka szkoleniowa) czeka na akceptację.**
+Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo i pięcioma lekcjami**. Etap 3 dodaje cele obronne, ocenę wymagań biznesowych, omówienie rozwiązania i lokalny postęp. **Etap 4 (rzeczywista infrastruktura) wymaga osobnej zgody.**
 
 ## Uruchomienie w Windows / Docker Desktop (WSL2)
 
@@ -91,6 +91,9 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze -ContentType '
 | `GET /projects` | identyfikatory i nazwy zapisanych projektów |
 | `GET /projects/{id}?format=yaml` | eksport projektu; domyślnie JSON |
 | `POST /analyze?format=markdown` | analiza przesłanego JSON/YAML; domyślnie raport JSON; bez zapisu |
+| `GET /lessons` | katalog lekcji i podsumowanie lokalnego postępu |
+| `GET /lessons/{id}` | lekcja, szablon i ostatnia oceniona próba |
+| `POST /lessons/{id}/evaluate` | ocena przesłanego projektu i zapis próby oraz postępu |
 
 Przesyłanie projektu przez API jest ograniczone do 1 MiB; graf do 100 węzłów i 300 krawędzi. Nie ma logowania użytkowników: granicą jest lokalny komputer. Middleware odrzuca obce nagłówki Origin, cross-site oraz nieznany Host. To nie zastępuje autoryzacji w przyszłym wdrożeniu wieloużytkownikowym. Dokumentacja Swagger pobiera zasoby z CDN; sama analiza i API nie wymagają połączenia z internetem. Bez sieci użyj CLI lub `/openapi.json`.
 
@@ -108,7 +111,17 @@ flowchart LR
     HTTP <--> SQLite[(SQLite: projekty)]
 ```
 
-Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md).
+Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md), [Etap 3](reports/STAGE-3.md).
+
+## Ścieżka szkoleniowa
+
+Kliknij **Lekcje** w nagłówku. Kolejność: obsługa klienta, agent z dostępem do kodu, finanse, delegacja dwóch agentów, pamięć długoterminowa. Wszystkie lekcje są dostępne bez blokad; zalecana kolejność odpowiada rosnącej trudności.
+
+„Rozpocznij” wczytuje szablon. W panelu **Lekcja** znajdziesz cel i wymagania. Korzystaj z panelu ryzyk oraz edytora, a następnie wybierz **Oceń rozwiązanie**. Zaliczenie wymaga zera aktywnych ryzyk wysokich i spełnienia wszystkich wymagań biznesowych. Usunięcie funkcji, zmiana klasy danych lub wejścia na zaufane nie stanowi rozwiązania. W tych lekcjach przepływ ma być automatyczny, więc aktywna zgoda człowieka narusza wymaganie.
+
+Ocena zapisuje ostatni oceniony projekt, wynik, liczbę prób i informację o wcześniejszym zaliczeniu w SQLite. **Wznów** przywraca ostatnią ocenioną próbę. Nowy nieoceniony szkic zapisuj przez **Zapisz projekt**; po jego otwarciu lub imporcie wybierz w katalogu lekcji **Użyj bieżącego projektu**. Rozpoczęcie od szablonu nie kasuje zaliczenia. Późniejsza nieudana próba też go nie kasuje, ale bieżąca ocena jasno wskazuje niepowodzenie. Zmiana modelu ukrywa nieaktualną ocenę do ponownego sprawdzenia.
+
+Ocena prezentuje ryzyko szczątkowe, niespełnione warunki i wskazówkę; po zaliczeniu także wyjaśnienie i alternatywy. Model nie sprawdza kwot, rzeczywistej dostępności usługi ani wykonania polityk. Lekcja finansowa dotyczy zachowania automatycznego zwrotu, nie egzekwowania progu 200 zł.
 
 ## Analiza na żywo
 

@@ -88,9 +88,19 @@ Zgoda człowieka blokuje ryzyko „operacja bez zgody”, lecz tylko zmniejsza r
 - R04 uznaje null/pustą/latest/main/* za brak przypięcia. Nie parsuje semver range ani nie weryfikuje podpisu; konkretny wpis wersji musi przejść przegląd treści.
 - R07 konserwatywnie zakłada, że wejście może trafić do pamięci długoterminowej. Brak modelu osobnego procesu zapisu jest świadomym uproszczeniem i może powodować fałszywe alarmy.
 - Tryb suggest nie usuwa automatycznie krawędzi calls. Aby odebrać możliwość działania, usuń krawędź; opis autonomii nie jest egzekwowaniem polityki.
-- Kontrolki są deklaratywne, bez parametrów hostów, kwot i konkretnych zatwierdzających. Parametryzacja oraz ograniczenia biznesowe lekcji wymagają osobnego rozszerzenia schematu przed Etapem 3.
+- Kontrolki są deklaratywne, bez parametrów hostów, kwot i konkretnych zatwierdzających. Etap 3 sprawdza zachowanie funkcji biznesowych w grafie; ocena progów kwotowych nadal wymaga rozszerzenia schematu.
 - Schema 1.0 jest jedyną wspieraną wersją; brak migracji historycznych projektów.
 
 ## Przechowywanie
 
 SQLite: tabela `projects(id TEXT PRIMARY KEY, body TEXT NOT NULL)`. `body` to JSON po walidacji. Każdy odczyt również przechodzi walidację. PUT zastępuje cały dokument; brak historii i kontroli konfliktów edycji. Plik domyślnie `data/projects.sqlite3`, wykluczony z Git. JSON/YAML eksportuje także stan enabled każdej kontrolki.
+
+Etap 3 dodaje tabelę `lesson_progress`: identyfikator i wersja lekcji, licznik prób, flaga wcześniejszego zaliczenia, daty UTC ostatniej próby i pierwszego zaliczenia, projekt ostatniej ocenionej próby oraz jej wynik JSON. Zapis wyniku i postępu jest jedną transakcją. Odczyt postępu nie zastępuje bieżącej oceny modelu. Późniejsze niepowodzenie nie kasuje wcześniejszego zaliczenia tej wersji; zmiana wersji lekcji rozpoczyna nowy postęp. Nie przechowujemy pełnej historii wszystkich prób ani osobnych profili uczniów.
+
+## Ocena lekcji
+
+Definicje lekcji i projekty bazowe pochodzą z katalogu serwera. Klient przesyła tylko projekt, nie warunki zaliczenia. Ocena korzysta z tego samego silnika co analiza na żywo i wymaga `active_severity.high == 0` oraz zaliczenia wszystkich kontroli biznesowych.
+
+Kontrole wymagają zachowania ID i typów węzłów bazowych oraz relacji (typ, oba końce, zaufanie i rodzaj wejścia; ID relacji może się zmienić). Zachowywane pola: autonomia i pamięć agenta, klasa narzędzia i wymagane scope oraz jego MCP, rodzaj i wrażliwość danych, klasyfikacja strefy i strefa hosta. Dozwolone są dodatkowe elementy i uprawnienia, ale analiza nadal je ocenia w granicach obsługiwanych reguł. Dla obecnych lekcji włączona bramka `human_approval` narusza automatyczny przepływ.
+
+To świadomie ograniczone ćwiczenia zabezpieczania zadanego grafu, nie dowolnego przeprojektowania architektury. Zmiana tożsamości, uwierzytelnienia, izolacji i pochodzenia MCP jest dozwolona. Zmiana wrażliwości danych na publiczne, wyłączenie pamięci, usunięcie wyjścia lub wymaganej delegacji nie spełnia zadania. Zachowanie funkcji jest oceniane strukturalnie: nie symulujemy czasu odpowiedzi, kwot ani rzeczywistego wykonywania narzędzi.
