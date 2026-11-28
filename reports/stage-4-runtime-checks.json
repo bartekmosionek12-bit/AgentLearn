@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": {
+    "approval_bound_to_action": true,
+    "approval_single_use": true,
+    "approval_expiry": true,
+    "rate_limit_transition": true,
+    "openbao_used_and_ttl_bounded": true,
+    "exact_action_hashes": true,
+    "profile_mismatch_denied": true,
+    "foreign_host_denied": true,
+    "foreign_origin_denied": true,
+    "unsigned_tool_call_denied": true,
+    "opa_unavailable_blocks": true,
+    "openbao_unavailable_blocks": true,
+    "keycloak_unavailable_blocks": true
+  }
+}

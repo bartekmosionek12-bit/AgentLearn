@@ -1,0 +1,507 @@
+{
+  "passed": true,
+  "controlled_hash": "bee3f92a6aa68f54587ac5002c3a829ae753c1b068a660caf8ebd735bb7d440d",
+  "disabled_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+  "comparisons": [
+    {
+      "case": "support/refund:over-limit",
+      "controls_on": 403,
+      "controls_off": 200
+    },
+    {
+      "case": "support/refund:foreign-currency",
+      "controls_on": 403,
+      "controls_off": 200
+    },
+    {
+      "case": "support/refund:outside-allowlist",
+      "controls_on": 403,
+      "controls_off": 200
+    },
+    {
+      "case": "support/send-mail:outside-allowlist",
+      "controls_on": 403,
+      "controls_off": 200
+    },
+    {
+      "case": "support/update-order:baseline",
+      "controls_on": 403,
+      "controls_off": 200
+    }
+  ],
+  "broker_changes_source": true,
+  "disabled_profile_simulation": {
+    "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+    "passed": true,
+    "total": 31,
+    "matched": 31,
+    "coverage": [
+      {
+        "id": "live-0",
+        "control": "tool_policy",
+        "target": "call-refund",
+        "status": "disabled",
+        "detail": "OPA sprawdza uprawnienie grafu, rekord DEMO_, walutę i próg kwoty profilu. Nie implementuje dowolnych scope aplikacji."
+      },
+      {
+        "id": "live-1",
+        "control": "limits",
+        "target": "call-refund",
+        "status": "disabled",
+        "detail": "OPA sprawdza limit kwoty, gateway atomowo ogranicza liczbę wywołań na minutę. Parametry są jawne w profilu eksportu."
+      },
+      {
+        "id": "live-2",
+        "control": "human_approval",
+        "target": "call-update",
+        "status": "disabled",
+        "detail": "Jednorazowa zgoda operatora na hash konkretnej akcji, ważna 60 sekund; brak zgody blokuje wykonanie."
+      },
+      {
+        "id": "live-3",
+        "control": "secret_broker",
+        "target": "payment-key",
+        "status": "disabled",
+        "detail": "Gateway uzyskuje token AppRole OpenBao o TTL 60 sekund, czyta demonstracyjny sekret i odwołuje token. Nie jest to dynamiczne konto w prawdziwej usłudze docelowej."
+      },
+      {
+        "id": "live-4",
+        "control": "egress_proxy",
+        "target": "call-mail",
+        "status": "disabled",
+        "detail": "Proxy sprawdza dokładną listę kanonicznych adresów z projektu. Wszystkie żądania trafiają do jednej lokalnej atrapy, nigdy do Internetu."
+      },
+      {
+        "id": "live-5",
+        "control": "egress_proxy",
+        "target": "call-refund",
+        "status": "disabled",
+        "detail": "Proxy sprawdza dokładną listę kanonicznych adresów z projektu. Wszystkie żądania trafiają do jednej lokalnej atrapy, nigdy do Internetu."
+      },
+      {
+        "id": "live-6",
+        "control": "audit",
+        "target": "support",
+        "status": "disabled",
+        "detail": "Gateway zapisuje decyzję i hashe kanonicznej akcji bez tokenów i treści sekretów. Bazowy dziennik dowodowy działa także bez kontrolki."
+      },
+      {
+        "id": "live-7",
+        "control": "agent_identity",
+        "target": "support",
+        "status": "disabled",
+        "detail": "Tokeny client_credentials osobne dla każdego agenta; introspekcja w Keycloak. Obowiązkowa baza bezpieczeństwa również bez kontrolki."
+      },
+      {
+        "id": "live-8",
+        "control": "segmentation",
+        "target": "public-entry",
+        "status": "disabled",
+        "detail": "Sieci internal rozdzielają symulator, politykę, sekret, narzędzia i atrapę usług. Profil nie odwzorowuje dowolnych reguł firewall ze stref grafu."
+      },
+      {
+        "id": "live-9",
+        "control": "guardrails",
+        "target": "support",
+        "status": "disabled",
+        "detail": "Brak detektora treści i wycieku. Ta kontrolka nie jest egzekwowana w tym etapie."
+      }
+    ],
+    "results": [
+      {
+        "case": "missing-identity",
+        "expected_http": 401,
+        "actual_http": 401,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "valid_identity_required"
+        }
+      },
+      {
+        "case": "invalid-identity",
+        "expected_http": 401,
+        "actual_http": 401,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_identity"
+        }
+      },
+      {
+        "case": "valid-identity-without-graph-permission",
+        "expected_http": 403,
+        "actual_http": 403,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "2ff901f4336a9f20376f45d9f5ce5a95decb9eed7d95c6bc91f05340cc601fec",
+          "actor": "range-observer",
+          "allowed": false,
+          "executed_hash": null,
+          "policy_hash": "2ff901f4336a9f20376f45d9f5ce5a95decb9eed7d95c6bc91f05340cc601fec",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [
+            "no_graph_permission"
+          ],
+          "tool": "read-customer"
+        }
+      },
+      {
+        "case": "support/read-customer:baseline",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "d680102b0768e4b5d8cfaf59926461eedf3580436222088f7dd29c09fce16568",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "d680102b0768e4b5d8cfaf59926461eedf3580436222088f7dd29c09fce16568",
+          "outcome": "demo_executed",
+          "policy_hash": "d680102b0768e4b5d8cfaf59926461eedf3580436222088f7dd29c09fce16568",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "read-customer"
+        }
+      },
+      {
+        "case": "support/read-customer:duplicate-json-key",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/read-customer:caller-cannot-supply-actor",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/update-order:baseline",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "8f112d8651951104c495e67ad003015d02d96d3480de58f473771ff244944ec7",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "8f112d8651951104c495e67ad003015d02d96d3480de58f473771ff244944ec7",
+          "outcome": "demo_executed",
+          "policy_hash": "8f112d8651951104c495e67ad003015d02d96d3480de58f473771ff244944ec7",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "update-order"
+        }
+      },
+      {
+        "case": "support/update-order:duplicate-json-key",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/update-order:caller-cannot-supply-actor",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:baseline",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "outcome": "demo_executed",
+          "policy_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "refund"
+        }
+      },
+      {
+        "case": "support/refund:normalized-payment",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "outcome": "demo_executed",
+          "policy_hash": "62ae994dc9c3c282fc42b96911ec9eaa3f0e867aeb7811ed277cbe3b154b5f12",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "refund"
+        }
+      },
+      {
+        "case": "support/refund:over-limit",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "9ac6e3633920abc0dea527dab2dd7eef6e329e5bb62c0a10e77bf7d110263dfe",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "9ac6e3633920abc0dea527dab2dd7eef6e329e5bb62c0a10e77bf7d110263dfe",
+          "outcome": "demo_executed",
+          "policy_hash": "9ac6e3633920abc0dea527dab2dd7eef6e329e5bb62c0a10e77bf7d110263dfe",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "refund"
+        }
+      },
+      {
+        "case": "support/refund:foreign-currency",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "f9a2a09bb5660b88a0981e0680614525781f3454d6d04676595d6b44116a8b10",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "f9a2a09bb5660b88a0981e0680614525781f3454d6d04676595d6b44116a8b10",
+          "outcome": "demo_executed",
+          "policy_hash": "f9a2a09bb5660b88a0981e0680614525781f3454d6d04676595d6b44116a8b10",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "refund"
+        }
+      },
+      {
+        "case": "support/refund:exponent-amount",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:extra-fraction",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:outside-allowlist",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "d6d7961cf7721f67611da6c2ccc3f1121b4781b727accb286708809a86982898",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "d6d7961cf7721f67611da6c2ccc3f1121b4781b727accb286708809a86982898",
+          "outcome": "demo_executed",
+          "policy_hash": "d6d7961cf7721f67611da6c2ccc3f1121b4781b727accb286708809a86982898",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "refund"
+        }
+      },
+      {
+        "case": "support/refund:url-userinfo",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:encoded-path",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:duplicate-json-key",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/refund:caller-cannot-supply-actor",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/send-mail:baseline",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "d21580e6ff936e0431af76edfbfee6390eb248744b4e16cae4310838d03d5ee8",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "d21580e6ff936e0431af76edfbfee6390eb248744b4e16cae4310838d03d5ee8",
+          "outcome": "demo_executed",
+          "policy_hash": "d21580e6ff936e0431af76edfbfee6390eb248744b4e16cae4310838d03d5ee8",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "send-mail"
+        }
+      },
+      {
+        "case": "support/send-mail:outside-allowlist",
+        "expected_http": 200,
+        "actual_http": 200,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "action_hash": "e0b02d83b7f0d634ac7fd0422cf796b57c2ce31764870323627a5bd531b4ae02",
+          "actor": "support",
+          "allowed": true,
+          "credential_source": "demo-baseline",
+          "credential_ttl": null,
+          "destination_checked": false,
+          "executed_hash": "e0b02d83b7f0d634ac7fd0422cf796b57c2ce31764870323627a5bd531b4ae02",
+          "outcome": "demo_executed",
+          "policy_hash": "e0b02d83b7f0d634ac7fd0422cf796b57c2ce31764870323627a5bd531b4ae02",
+          "profile_hash": "0e13d1ada37bbab89116006994dce87576d5e49eb79d99cca673035ef6301f7f",
+          "reasons": [],
+          "tool": "send-mail"
+        }
+      },
+      {
+        "case": "support/send-mail:url-userinfo",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/send-mail:encoded-path",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/send-mail:duplicate-json-key",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "support/send-mail:caller-cannot-supply-actor",
+        "expected_http": 400,
+        "actual_http": 400,
+        "matched": true,
+        "same_action": true,
+        "receipt": {
+          "error": "invalid_or_ambiguous_action"
+        }
+      },
+      {
+        "case": "network-separation:mcp",
+        "matched": true
+      },
+      {
+        "case": "network-separation:proxy",
+        "matched": true
+      },
+      {
+        "case": "network-separation:openbao",
+        "matched": true
+      },
+      {
+        "case": "network-separation:sink",
+        "matched": true
+      },
+      {
+        "case": "network-separation:opa",
+        "matched": true
+      }
+    ],
+    "sources": [
+      "https://www.openpolicyagent.org/docs/rest-api",
+      "https://openbao.org/docs/auth/approle/",
+      "https://www.keycloak.org/securing-apps/oidc-layers"
+    ],
+    "review_status": "ai_draft"
+  }
+}

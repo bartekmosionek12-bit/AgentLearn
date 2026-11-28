@@ -1,8 +1,8 @@
-# agent-defense-range — Etapy 0–3
+# agent-defense-range — Etapy 0–4
 
-Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Program nie uruchamia modeli, narzędzi MCP ani scenariuszy ataku. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
+Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
-Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo i pięcioma lekcjami**. Etap 3 dodaje cele obronne, ocenę wymagań biznesowych, omówienie rozwiązania i lokalny postęp. **Etap 4 (rzeczywista infrastruktura) wymaga osobnej zgody.**
+Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo i pięcioma lekcjami**. Etap 3 dodaje cele obronne, ocenę wymagań biznesowych, omówienie rozwiązania i lokalny postęp. Etap 4 dodaje eksport Compose, Keycloak, OPA, OpenBao, proxy i symulator kontraktu akcji. **Etap 5 (skanowanie, SBOM i podpisy) nie został rozpoczęty.**
 
 ## Uruchomienie w Windows / Docker Desktop (WSL2)
 
@@ -85,8 +85,10 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze -ContentType '
 | `GET /health` | stan procesu |
 | `GET /schema` | pełny JSON Schema projektu |
 | `POST /validate` | waliduje JSON/YAML bez zapisu; zwraca projekt lub lokalizacje błędów |
+| `POST /live/plan` | manifest profilu wykonawczego dla projektu |
+| `POST /live/export` | ZIP Compose i atrap; bez uruchamiania Dockera |
 | `GET /catalog` | ryzyka, kontrolki, typy węzłów z opisami |
-| `GET /templates/{name}` | `blank`, `customer-service` lub `customer-service-hardened` |
+| `GET /templates/{name}` | `blank`, `customer-service`, `customer-service-hardened` lub `live-demo` |
 | `PUT /projects/{id}` | tworzy lub zastępuje projekt JSON/YAML; ID musi zgadzać się z treścią |
 | `GET /projects` | identyfikatory i nazwy zapisanych projektów |
 | `GET /projects/{id}?format=yaml` | eksport projektu; domyślnie JSON |
@@ -111,7 +113,11 @@ flowchart LR
     HTTP <--> SQLite[(SQLite: projekty)]
 ```
 
-Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md), [Etap 3](reports/STAGE-3.md).
+Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md), [Etap 3](reports/STAGE-3.md), [Etap 4](reports/STAGE-4.md).
+
+## Tryb wykonania
+
+Wybierz **Otwórz → Laboratorium wykonania → Tryb na żywo**. Pobierz i rozpakuj ZIP, następnie uruchom w nim `docker compose up --build -d --wait` oraz `docker compose --profile tools run --rm simulator`. Podgląd decyzji: <http://127.0.0.1:8010/>. [Instrukcja, architektura i ograniczenia profilu](docs/LIVE.md).
 
 ## Ścieżka szkoleniowa
 

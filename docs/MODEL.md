@@ -104,3 +104,8 @@ Definicje lekcji i projekty bazowe pochodzą z katalogu serwera. Klient przesył
 Kontrole wymagają zachowania ID i typów węzłów bazowych oraz relacji (typ, oba końce, zaufanie i rodzaj wejścia; ID relacji może się zmienić). Zachowywane pola: autonomia i pamięć agenta, klasa narzędzia i wymagane scope oraz jego MCP, rodzaj i wrażliwość danych, klasyfikacja strefy i strefa hosta. Dozwolone są dodatkowe elementy i uprawnienia, ale analiza nadal je ocenia w granicach obsługiwanych reguł. Dla obecnych lekcji włączona bramka `human_approval` narusza automatyczny przepływ.
 
 To świadomie ograniczone ćwiczenia zabezpieczania zadanego grafu, nie dowolnego przeprojektowania architektury. Zmiana tożsamości, uwierzytelnienia, izolacji i pochodzenia MCP jest dozwolona. Zmiana wrażliwości danych na publiczne, wyłączenie pamięci, usunięcie wyjścia lub wymaganej delegacji nie spełnia zadania. Zachowanie funkcji jest oceniane strukturalnie: nie symulujemy czasu odpowiedzi, kwot ani rzeczywistego wykonywania narzędzi.
+
+
+## Eksport wykonawczy
+
+Etap 4 nie zmienia schematu Project 1.0. Tworzy osobny, jawnie ograniczony profil opisany w [LIVE.md](LIVE.md). Params kwoty/waluty i limitów należą do profilu, nie do deklaratywnych kontrolek. Manifest zachowuje analizę modelu i stan każdego przypięcia (implemented/disabled/not_implemented). Fingerprint obejmuje projekt, profil, przypięte obrazy i kod kontraktu, polityki oraz wykonania. Zmiana układu lub nazwy również tworzy nowy snapshot. Endpoint eksportu nie uruchamia kontenerów.

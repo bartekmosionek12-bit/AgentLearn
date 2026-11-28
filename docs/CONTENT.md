@@ -52,3 +52,8 @@ Treści opisów są autorskimi szkicami edukacyjnymi, nie przepisanymi rozdział
 Wymagania tekstowe muszą odpowiadać kontrolom z `adr/lessons.py`: zachowanie bazowych elementów, relacji i pól biznesowych oraz opcjonalnie brak aktywnej bramki człowieka. Nie wpisuj wymagań kwotowych, terminów ani parametrów, których silnik nie weryfikuje. Nowy rodzaj warunku wymaga rozszerzenia oceny i testów. Schemat projektów pozostaje w wersji 1.0.
 
 Każda lekcja powinna startować z co najmniej jednym wysokim ryzykiem i mieć sprawdzone rozwiązanie, które zachowuje funkcje oraz redukuje wysokie ryzyka do zera. Dodaj test pustego grafu, prób usunięcia wymaganej funkcji i poprawnego wariantu alternatywnego. Referencyjne warianty pięciu lekcji znajdują się w `tests/test_lessons.py`; nie stanowią jedynej akceptowanej odpowiedzi.
+
+
+## Profil wykonania
+
+`content/live-profile.yaml` opisuje parametry i zakres kontrolek. `content/live-scenarios.yaml` definiuje przypadki testowe, klasy narzędzi, modyfikacje argumentów i oczekiwaną kategorię decyzji. Treści mają sources i review_status. Eksporter kopiuje te dane do manifestu oraz JSON symulatora. Nowe klasy kontraktu lub mechanizmy egzekwowania wymagają kodu w live_runtime i testów; nie wystarczy zmienić opis unsupported na implemented. Zmiana profilu lub implementacji zmienia fingerprint wiążący zgodę, politykę i dowody.
