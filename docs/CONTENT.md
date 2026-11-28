@@ -2,6 +2,8 @@
 
 Treści są zwykłym YAML UTF-8. `content/risks/*.yaml`, `content/controls/*.yaml`, `content/node_types/*.yaml`, `templates/*.yaml`. Katalog ładuje się przy pierwszym użyciu, jest cache'owany; po edycji uruchom ponownie API/CLI. Nie trzeba zmieniać Pythona, aby dodać opis, kontrolkę lub regułę używającą istniejących typów i operatorów. Nowy rodzaj atrybutu/relacji wymaga rozszerzenia walidowanego modelu.
 
+Od Etapu 1 `content/edge_types/*.yaml` opisuje relacje, ich kierunek i dozwolone typy końców. Pole `defaults` w node_types zawiera wartości startowe formularza. Opisy i listy kontrolek w UI pochodzą z katalogu; struktura formularzy pochodzi z JSON Schema. Zmiana treści w obrazie Docker wymaga ponownego build, ponieważ katalog jest kopiowany do obrazu, a nie montowany z hosta.
+
 Każdy opis edukacyjny zawiera `id`, `title`, `description`, `sources`, `review_status`; katalogi mają także `tradeoffs`. Kontrolka ma `interrupts` i `targets`. Reguła dodatkowo: `severity`, `patterns`, `mitigations`, `limitations`, `owasp`. Szablon ma opis w `education`. Nie zmieniaj `ai_draft` na `reviewed` bez rzeczywistego przeglądu merytorycznego.
 
 Przykład minimalnego wzorca — jawny odczyt sekretu:

@@ -1,8 +1,8 @@
-# agent-defense-range — Etap 0
+# agent-defense-range — Etapy 0–1
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Program nie uruchamia modeli, narzędzi MCP ani scenariuszy ataku. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
-Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite. **Etap 1 (edytor graficzny) czeka na akceptację.** Swagger to dokumentacja API, nie edytor infrastruktury.
+Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow**. Etap 1 dodaje paletę węzłów, połączenia, formularze atrybutów, kontrolki z wyjaśnieniami i zapis układu grafu. **Etap 2 (analiza na żywo) czeka na akceptację.**
 
 ## Uruchomienie w Windows / Docker Desktop (WSL2)
 
@@ -12,7 +12,7 @@ Wymagania: działający Docker Desktop w trybie kontenerów Linux i Docker Compo
 docker compose up --build
 ```
 
-Po zbudowaniu obrazu kolejne starty: `docker compose up`. API: <http://127.0.0.1:8000>, dokumentacja: <http://127.0.0.1:8000/docs>, zdrowie: <http://127.0.0.1:8000/health>.
+Po zbudowaniu obrazu kolejne starty: `docker compose up`. Edytor: <http://127.0.0.1:8000>, dokumentacja API: <http://127.0.0.1:8000/docs>, zdrowie: <http://127.0.0.1:8000/health>. Frontend jest budowany w osobnym etapie Docker; uruchomiony kontener zawiera wyłącznie Python i statyczne zasoby, bez serwera Node i bez dodatkowych portów.
 
 Jeśli sieć używa proxy TLS i budowanie zgłasza `CERTIFICATE_VERIFY_FAILED`, można przekazać już zaufane publiczne certyfikaty Windows jako sekret BuildKit (bez wyłączania weryfikacji TLS i bez umieszczania certyfikatów w obrazie):
 
@@ -31,6 +31,28 @@ Jeden kontener, limit 512 MiB RAM, 1 CPU, użytkownik bez uprawnień root, tylko
 ## Uruchomienie lokalne i analiza bez serwera
 
 Python 3.12 oraz uv; wersje bibliotek i zależności pośrednich są w `uv.lock`, produkcyjny eksport z hashami w `requirements.lock`.
+
+Dla lokalnego edytora (poza Dockerem) potrzebny jest także Node ≥22.12 i npm. Przed startem uvicorn zbuduj frontend:
+
+```powershell
+cd frontend
+npm ci
+npm run build
+cd ..
+```
+
+CLI nie wymaga Node ani zbudowanego frontendu. Po zmianach w JSX/CSS ponów `npm run build`; opcjonalnie `npm run dev` uruchamia Vite na 127.0.0.1:5173, z proxy do API na 127.0.0.1:8000. Tryb Docker serwuje wszystko z jednego originu. Przypięte wersje frontendu i zależności pośrednich zapisano w `frontend/package-lock.json`.
+
+## Korzystanie z edytora
+
+1. Kliknij element w palecie lub przeciągnij go na planszę. Możesz też wczytać szablon customer-service.
+2. W panelu właściwości ustaw atrybuty. Compute wymaga strefy, tool wymaga MCP, a agent i MCP wymagają hosta (`Uruchomiony na`).
+3. Wybierz relację pod planszą. Przeciągnij prawy uchwyt źródła do lewego uchwytu celu lub użyj formularza `Połącz węzły`. Strzałka `Przyjmuje wejście od` prowadzi od agenta do źródła treści.
+4. Zaznacz węzeł lub krawędź i przypnij kontrolkę. `Dlaczego` pokazuje opis, chronioną ścieżkę, kompromisy, źródła i status szkicu.
+5. `Sprawdź graf` weryfikuje model; `Zapisz projekt` zapisuje go wraz z pozycjami w SQLite. Błędy walidacji nie usuwają edytowanego szkicu.
+6. `Otwórz` wczytuje zapisany projekt. Import przyjmuje JSON/YAML; eksport daje zwalidowany JSON. `Cofnij` odtwarza do 25 ostatnich zmian.
+
+Zmiany pozostają w pamięci strony do zapisu. Edytor ostrzega przed zastąpieniem niezapisanego projektu i przed nadpisaniem istniejącego ID; nie ma autosave ani synchronizacji między kartami. Usunięcie węzła usuwa jego krawędzie i kontrolki; pozostałe referencje wymagające poprawienia ujawni walidacja. Nie używaj rzeczywistych sekretów ani danych osobowych.
 
 ```powershell
 uv sync --locked
@@ -62,8 +84,9 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze -ContentType '
 |---|---|
 | `GET /health` | stan procesu |
 | `GET /schema` | pełny JSON Schema projektu |
+| `POST /validate` | waliduje JSON/YAML bez zapisu; zwraca projekt lub lokalizacje błędów |
 | `GET /catalog` | ryzyka, kontrolki, typy węzłów z opisami |
-| `GET /templates/{name}` | `customer-service` lub `customer-service-hardened` |
+| `GET /templates/{name}` | `blank`, `customer-service` lub `customer-service-hardened` |
 | `PUT /projects/{id}` | tworzy lub zastępuje projekt JSON/YAML; ID musi zgadzać się z treścią |
 | `GET /projects` | identyfikatory i nazwy zapisanych projektów |
 | `GET /projects/{id}?format=yaml` | eksport projektu; domyślnie JSON |
@@ -77,14 +100,15 @@ Przesyłanie projektu przez API jest ograniczone do 1 MiB; graf do 100 węzłów
 flowchart LR
     File[Projekt JSON lub YAML] --> Validation[Pydantic i walidacja grafu]
     CLI[CLI] --> Validation
-    HTTP[FastAPI na loopback] --> Validation
+    UI[React i React Flow] --> HTTP[FastAPI na loopback]
+    HTTP --> Validation
     Validation --> Engine[Deterministyczny matcher grafu]
     Catalog[Katalog YAML: wzorce i treści] --> Engine
     Engine --> Report[JSON i Markdown: dowody i kontrolki]
     HTTP <--> SQLite[(SQLite: projekty)]
 ```
 
-Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raport etapu i ograniczenia: [reports/STAGE-0.md](reports/STAGE-0.md).
+Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md).
 
 ## Testy
 
@@ -95,7 +119,21 @@ uv sync --locked
 docker compose config --quiet
 ```
 
-Testy obejmują każdą regułę przed i po zabezpieczeniu, wyłączanie kontrolek, zakres ich działania, walidację grafu, stabilność wyniku, JSON/YAML, CLI i pełny przepływ API ze SQLite w katalogu tymczasowym. Testy Playwright edytora należą do Etapu 1 — na tym etapie edytor nie istnieje.
+Testy obejmują każdą regułę przed i po zabezpieczeniu, wyłączanie kontrolek, zakres ich działania, walidację grafu i układu, stabilność wyniku, JSON/YAML, CLI i pełny przepływ API ze SQLite w katalogu tymczasowym.
+
+Testy edytora (Chromium/Playwright):
+
+```powershell
+cd frontend
+npm ci
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright sam uruchamia osobne API na `127.0.0.1:8011` i korzysta z `data/playwright.sqlite3`, nie z bazy używanej przez Docker. Nie uruchamiaj własnego serwera na tym porcie. Można wskazać istniejące zgodne Chromium przez `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Raport HTML jest w ignorowanym `frontend/playwright-report/`; zrzuty scenariuszy w `reports/screenshots/`.
+
+Jeśli na Windows zapis archiwum śladu zawiesza proces, uruchom `npm run test:e2e -- --trace off`. Weryfikacja Etapu 1 korzystała z tej opcji; szczegóły środowiska są w raporcie etapu.
 
 ## Treści i źródła
 

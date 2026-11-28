@@ -4,6 +4,8 @@
 
 `schema_version: '1.0'`, `id`, `name`, `education`, `nodes`, `edges`, `controls`. `education` zawiera opis, co najmniej jedno źródło i status (`ai_draft` domyślnie lub `reviewed`). ID to 1–64 znaków ASCII: litery, cyfry, podkreślenie i myślnik. Węzły, krawędzie i instancje kontrolek dzielą przestrzeń ID; duplikaty są błędem.
 
+Etap 1 dodaje opcjonalne `layout`, np. `layout: {support: {x: 250, y: 150}}`. Klucze muszą wskazywać istniejące węzły; x/y muszą być skończonymi liczbami z zakresu ±100 000. Brak pola jest interpretowany jako `{}`, więc projekty Etapu 0 nadal działają bez migracji. Matcher ignoruje layout: przesunięcie węzła nie zmienia ryzyka ani ID znaleziska. Viewport i zaznaczenie nie są częścią dokumentu; po otwarciu widok dopasowuje się do grafu.
+
 Model waliduje Pydantic z zakazem nieznanych pól. Typ węzła wybiera odrębny schemat atrybutów. `/schema` jest maszynowym kontraktem; `adr/models.py` jest źródłem definicji strukturalnej. Edukacyjne opisy typów są w `content/node_types/`.
 
 ## Węzły i atrybuty
@@ -44,6 +46,8 @@ Każda: `id`, `type`, `source`, `target`. Wszystkie odwołania muszą istnieć; 
 | delegates_to | agent → inny agent |
 
 **receives_input_from ma kierunek zależności, przeciwny do przepływu danych.** Musi zawierać `trust: trusted/untrusted` oraz `input_kind: authenticated_user/anonymous_client/internet_content/document/tool_result/other_agent`. Trust nie jest automatycznie wyprowadzany z uwierzytelnienia: zalogowany użytkownik również może przesłać niezaufaną treść. Inne typy krawędzi nie przyjmują tych pól.
+
+Dozwolone pary typów są zapisane w `content/edge_types/*.yaml` i używane wspólnie przez walidator i frontend. `*` w source_types/target_types oznacza dowolny typ (dla trusts). Węzły mają w katalogu `defaults` — edytowalne wartości startowe; formularze atrybutów wynikają z `/schema`. UI nie blokuje tworzenia niekompletnego szkicu, ale zapis i eksport przechodzą tę samą walidację backendu co CLI.
 
 `reads`, `writes`, `calls` są modelowanymi zdolnościami, a nie wykonanymi operacjami. `autonomy: approval` jest opisem zachowania; egzekwowanie zgody wymaga jawnej kontrolki `human_approval`. Sama nazwa roli lub deklarowana intencja nie stanowi granicy bezpieczeństwa.
 
