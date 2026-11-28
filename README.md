@@ -1,8 +1,8 @@
-# agent-defense-range — Etapy 0–1
+# agent-defense-range — Etapy 0–2
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Program nie uruchamia modeli, narzędzi MCP ani scenariuszy ataku. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
-Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow**. Etap 1 dodaje paletę węzłów, połączenia, formularze atrybutów, kontrolki z wyjaśnieniami i zapis układu grafu. **Etap 2 (analiza na żywo) czeka na akceptację.**
+Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo**. Etap 2 dodaje panel ryzyk, podświetlanie dowodów, stosowanie zabezpieczeń, tryb „Co jeśli” i macierz OWASP. **Etap 3 (ścieżka szkoleniowa) czeka na akceptację.**
 
 ## Uruchomienie w Windows / Docker Desktop (WSL2)
 
@@ -108,7 +108,17 @@ flowchart LR
     HTTP <--> SQLite[(SQLite: projekty)]
 ```
 
-Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md).
+Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md).
+
+## Analiza na żywo
+
+Otwórz zakładkę **Ryzyka** w prawym panelu. Analiza rusza po 300 ms bez zmian modelu; samo przesuwanie węzłów nie wymaga przeliczania. Niepoprawny graf lub błąd API ukrywa poprzedni wynik. Można ponowić nieudaną analizę.
+
+Kliknięcie znaleziska podświetla jego węzły i relacje oraz pokazuje opis, ograniczenia, źródła i mapowania OWASP. „Zastosuj opcję” przypina lub włącza wszystkie wymagane kontrolki danej opcji, bez tworzenia duplikatów. Opcje są alternatywami; warunki wewnątrz jednej opcji muszą być spełnione łącznie.
+
+**Co jeśli** pozwala wyłączyć i ponownie włączyć każdą przypiętą kontrolkę. Zmienia model bez usuwania kontrolki; stan utrwala „Zapisz projekt”. Przełączniki są również we właściwościach elementów.
+
+Macierz **OWASP** obejmuje przypięte edycje Agentic 2026 i LLM 2025. „Pokryte” oznacza neutralizację wszystkich znalezionych ryzyk danej kategorii, „Częściowo” — obniżenie lub neutralizację części, „Brak” — wszystkie otwarte. „Nie oceniono” oznacza brak dopasowanych znalezisk. To pokrycie wyników modelu, nie certyfikacja ani pełna ocena kategorii OWASP. Kolumny liczbowe pokazują liczbę reguł w katalogu i znalezisk w projekcie.
 
 ## Testy
 
