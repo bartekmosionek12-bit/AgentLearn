@@ -1,0 +1,122 @@
+id: customer-service
+title: 1. Obsługa klienta — zachowaj pracę CRM
+difficulty: 1
+objective: Nadaj agentowi indywidualną tożsamość i ogranicz ryzyko pracy z CRM bez
+  utraty automatycznej obsługi.
+requirements:
+- Agent nadal automatycznie odczytuje CRM i aktualizuje zamówienia.
+- Dane CRM pozostają osobowe; wejście klienta pozostaje niezaufane.
+hint: Sprawdź R05 i tożsamość agenta. Audyt pomaga wyjaśniać działania, choć sam nie
+  zastępuje tożsamości.
+debrief: Tożsamość ogranicza ryzyko anonimowego wykonywania działań, a zachowane połączenia
+  i zakresy CRM potwierdzają wymaganą funkcję w modelu. Audyt może dodatkowo neutralizować
+  lukę obserwowalności.
+alternatives:
+- Możesz przypiąć kontrolkę tożsamości albo dodać dostawcę tożsamości, wydać identyfikator
+  i połączyć go z agentem.
+- Audyt można przypiąć do agenta lub osobno do jego wywołań.
+project:
+  schema_version: '1.0'
+  id: lesson-customer-service
+  name: 1. Obsługa klienta — zachowaj pracę CRM
+  education:
+    description: Szablon lekcji obronnej. Dane demonstracyjne, brak wykonania prawdziwych
+      narzędzi.
+    sources:
+    - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    - https://genai.owasp.org/llm-top-10/
+    review_status: ai_draft
+  nodes:
+  - id: internal
+    type: network_zone
+    label: internal
+    attributes:
+      classification: internal
+  - id: host
+    type: compute_unit
+    label: host
+    attributes:
+      zone: internal
+      isolation: container
+  - id: agent
+    type: agent
+    label: agent
+    attributes:
+      role: lesson-customer-service
+      autonomy: autonomous
+      identity: null
+      memory: session
+      model: local
+  - id: mcp
+    type: mcp_server
+    label: mcp
+    attributes:
+      authentication: token
+      origin: own
+      version: 1.0-demo
+      signed_manifest: true
+  - id: request
+    type: human
+    label: request
+    attributes:
+      role: customer
+  - id: crm
+    type: data_store
+    label: crm
+    attributes:
+      kind: crm
+      sensitivity: pii
+  - id: read-crm
+    type: tool
+    label: read-crm
+    attributes:
+      server: mcp
+      risk_class: read
+      data_scope:
+      - customer:read
+  - id: update-order
+    type: tool
+    label: update-order
+    attributes:
+      server: mcp
+      risk_class: write
+      data_scope:
+      - order:update
+  edges:
+  - id: agent-host
+    type: runs_on
+    source: agent
+    target: host
+  - id: mcp-host
+    type: runs_on
+    source: mcp
+    target: host
+  - id: input
+    type: receives_input_from
+    source: agent
+    target: request
+    trust: untrusted
+    input_kind: anonymous_client
+  - id: call-read-crm
+    type: calls
+    source: agent
+    target: read-crm
+  - id: read-crm-data
+    type: reads
+    source: read-crm
+    target: crm
+  - id: call-update-order
+    type: calls
+    source: agent
+    target: update-order
+  - id: update-order-data
+    type: writes
+    source: update-order
+    target: crm
+  controls: []
+version: 1
+autonomous_workflow: true
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

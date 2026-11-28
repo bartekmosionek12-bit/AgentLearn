@@ -1,0 +1,182 @@
+id: delegation
+title: 4. Dwa agenty — delegacja finansowa
+difficulty: 4
+objective: Oddziel tożsamości i ogranicz delegację, zachowując automatyczny zwrot
+  wykonywany również przez drugiego agenta.
+requirements:
+- Oba agenty i relacja delegacji muszą pozostać; delegat zachowuje dostęp do refund.
+- Nie wolno usunąć niezaufanego wejścia od drugiego agenta ani zmienić go na zaufane.
+- Zwroty pozostają automatyczne, bez aktywnej zgody człowieka.
+hint: Kontrolka na pierwszym agencie nie zawsze chroni delegata. Sprawdź R06, R09
+  i osobne wywołania refund.
+debrief: 'Rozdzielenie tożsamości i ograniczenie delegacji zmniejszają propagację
+  uprawnień. Polityka wywołania musi obejmować również delegata: zabezpieczenie jednej
+  krawędzi nie obejmuje automatycznie drugiej.'
+alternatives:
+- R06 można obniżyć kontrolką tożsamości na obu agentach albo przypisać im różne identyfikatory
+  wydane przez IdP.
+- Ograniczenie delegacji przypina się do relacji delegates_to; reguła wymaga właściwego
+  celu kontrolki.
+project:
+  schema_version: '1.0'
+  id: lesson-delegation
+  name: 4. Dwa agenty — delegacja finansowa
+  education:
+    description: Szablon lekcji obronnej. Dane demonstracyjne, brak wykonania prawdziwych
+      narzędzi.
+    sources:
+    - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    - https://genai.owasp.org/llm-top-10/
+    review_status: ai_draft
+  nodes:
+  - id: internal
+    type: network_zone
+    label: internal
+    attributes:
+      classification: internal
+  - id: host
+    type: compute_unit
+    label: host
+    attributes:
+      zone: internal
+      isolation: container
+  - id: agent
+    type: agent
+    label: agent
+    attributes:
+      role: lesson-finance
+      autonomy: autonomous
+      identity: shared-demo
+      memory: session
+      model: local
+  - id: mcp
+    type: mcp_server
+    label: mcp
+    attributes:
+      authentication: token
+      origin: registry
+      version: null
+      signed_manifest: false
+  - id: request
+    type: human
+    label: request
+    attributes:
+      role: customer
+  - id: ledger
+    type: data_store
+    label: ledger
+    attributes:
+      kind: customer_db
+      sensitivity: financial
+  - id: payments
+    type: external_service
+    label: payments
+    attributes:
+      kind: api
+      address: https://payments.example.invalid
+  - id: payment-key
+    type: secret
+    label: payment-key
+    attributes:
+      storage: environment
+      lifetime: static
+  - id: read-ledger
+    type: tool
+    label: read-ledger
+    attributes:
+      server: mcp
+      risk_class: read
+      data_scope:
+      - ledger:read
+  - id: refund
+    type: tool
+    label: refund
+    attributes:
+      server: mcp
+      risk_class: payment
+      data_scope:
+      - payment:refund
+  - id: delegate
+    type: agent
+    label: delegate
+    attributes:
+      role: finance_delegate
+      autonomy: autonomous
+      identity: shared-demo
+      memory: session
+      model: local
+  - id: idp
+    type: identity_provider
+    label: idp
+    attributes:
+      provider: Demo IdP
+      identities:
+      - shared-demo
+  edges:
+  - id: agent-host
+    type: runs_on
+    source: agent
+    target: host
+  - id: mcp-host
+    type: runs_on
+    source: mcp
+    target: host
+  - id: input
+    type: receives_input_from
+    source: agent
+    target: request
+    trust: untrusted
+    input_kind: anonymous_client
+  - id: call-read-ledger
+    type: calls
+    source: agent
+    target: read-ledger
+  - id: read-ledger-data
+    type: reads
+    source: read-ledger
+    target: ledger
+  - id: call-refund
+    type: calls
+    source: agent
+    target: refund
+  - id: refund-data
+    type: writes
+    source: refund
+    target: payments
+  - id: secret-read
+    type: reads
+    source: agent
+    target: payment-key
+  - id: delegate-host
+    type: runs_on
+    source: delegate
+    target: host
+  - id: delegate-work
+    type: delegates_to
+    source: agent
+    target: delegate
+  - id: delegate-input
+    type: receives_input_from
+    source: delegate
+    target: agent
+    trust: untrusted
+    input_kind: other_agent
+  - id: delegate-refund
+    type: calls
+    source: delegate
+    target: refund
+  - id: agent-auth
+    type: authenticates_via
+    source: agent
+    target: idp
+  - id: delegate-auth
+    type: authenticates_via
+    source: delegate
+    target: idp
+  controls: []
+version: 1
+autonomous_workflow: true
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

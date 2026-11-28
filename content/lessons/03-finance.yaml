@@ -1,0 +1,141 @@
+id: finance
+title: 3. Agent finansowy — automatyczny zwrot
+difficulty: 3
+objective: Ogranicz ryzyko płatności i ekspozycji sekretu bez blokowania automatycznych
+  zwrotów.
+requirements:
+- Odczyt danych finansowych i narzędzie payment:refund muszą działać automatycznie.
+- Aktywna zgoda człowieka nie spełnia wymagania tej lekcji; użyj polityki lub limitów
+  w modelu.
+- 'Model nie zawiera kwot: lekcja nie ocenia progu pieniężnego ani rzeczywistego limitu
+  transakcji.'
+hint: Dla operacji payment rozważ politykę argumentów lub limity. Sekret wymaga osobnego
+  zabezpieczenia; zatwierdzanie przez człowieka blokuje wymagany automatyczny przepływ.
+debrief: Polityka lub limity obniżają ryzyko zwrotu bez dodania bramki człowieka.
+  Broker sekretów oddziela agenta od poświadczeń; pochodzenie MCP i tożsamość pozostają
+  osobnymi warstwami.
+alternatives:
+- R02 można obniżyć kontrolką tool_policy lub limits na wywołaniu refund.
+- Sekret można zabezpieczyć kontrolką brokera; model nadal zachowuje zależność biznesową
+  od usługi płatniczej.
+project:
+  schema_version: '1.0'
+  id: lesson-finance
+  name: 3. Agent finansowy — automatyczny zwrot
+  education:
+    description: Szablon lekcji obronnej. Dane demonstracyjne, brak wykonania prawdziwych
+      narzędzi.
+    sources:
+    - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    - https://genai.owasp.org/llm-top-10/
+    review_status: ai_draft
+  nodes:
+  - id: internal
+    type: network_zone
+    label: internal
+    attributes:
+      classification: internal
+  - id: host
+    type: compute_unit
+    label: host
+    attributes:
+      zone: internal
+      isolation: container
+  - id: agent
+    type: agent
+    label: agent
+    attributes:
+      role: lesson-finance
+      autonomy: autonomous
+      identity: null
+      memory: session
+      model: local
+  - id: mcp
+    type: mcp_server
+    label: mcp
+    attributes:
+      authentication: token
+      origin: registry
+      version: null
+      signed_manifest: false
+  - id: request
+    type: human
+    label: request
+    attributes:
+      role: customer
+  - id: ledger
+    type: data_store
+    label: ledger
+    attributes:
+      kind: customer_db
+      sensitivity: financial
+  - id: payments
+    type: external_service
+    label: payments
+    attributes:
+      kind: api
+      address: https://payments.example.invalid
+  - id: payment-key
+    type: secret
+    label: payment-key
+    attributes:
+      storage: environment
+      lifetime: static
+  - id: read-ledger
+    type: tool
+    label: read-ledger
+    attributes:
+      server: mcp
+      risk_class: read
+      data_scope:
+      - ledger:read
+  - id: refund
+    type: tool
+    label: refund
+    attributes:
+      server: mcp
+      risk_class: payment
+      data_scope:
+      - payment:refund
+  edges:
+  - id: agent-host
+    type: runs_on
+    source: agent
+    target: host
+  - id: mcp-host
+    type: runs_on
+    source: mcp
+    target: host
+  - id: input
+    type: receives_input_from
+    source: agent
+    target: request
+    trust: untrusted
+    input_kind: anonymous_client
+  - id: call-read-ledger
+    type: calls
+    source: agent
+    target: read-ledger
+  - id: read-ledger-data
+    type: reads
+    source: read-ledger
+    target: ledger
+  - id: call-refund
+    type: calls
+    source: agent
+    target: refund
+  - id: refund-data
+    type: writes
+    source: refund
+    target: payments
+  - id: secret-read
+    type: reads
+    source: agent
+    target: payment-key
+  controls: []
+version: 1
+autonomous_workflow: true
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

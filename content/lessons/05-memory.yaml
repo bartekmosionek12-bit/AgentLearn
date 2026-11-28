@@ -1,0 +1,228 @@
+id: memory
+title: 5. Pamięć długoterminowa — pochodzenie i wyjście
+difficulty: 5
+objective: Połącz ochronę pamięci, danych finansowych, komunikacji i delegacji bez
+  utraty automatycznej pracy.
+requirements:
+- Pamięć pozostaje długoterminowa, z odczytem, zapisem i niezaufanym źródłem dokumentów.
+- Agent nadal czyta dane finansowe i wysyła raport na zewnątrz. Nie można usunąć kanału
+  pocztowego.
+- Wymagania delegacji i automatycznych zwrotów nadal obowiązują.
+hint: Sprawdź R01 dla każdej ścieżki danych oraz R07 dla pamięci. Dla współdzielonej
+  tożsamości R06 wymagane są kontrolki na obu agentach; pojedyncza nie wystarczy.
+  Wyłączenie pamięci nie zalicza lekcji.
+debrief: Pochodzenie pamięci ogranicza utrwalanie niezaufanych instrukcji. Guardrails
+  lub proxy wyjściowe obniżają ryzyko wycieku; ograniczenie delegacji i polityki wywołań
+  chronią odrębne ścieżki. Funkcje odczytu, zapisu i komunikacji pozostają w grafie.
+alternatives:
+- Dla R01 silnik dopuszcza guardrails na agencie lub proxy na odpowiednim wywołaniu.
+  Każda alternatywa ma ograniczenia opisane w panelu ryzyka.
+- Dla R06 kontrolki tożsamości na obu agentach są wymagane łącznie. Alternatywą są
+  różne identyfikatory wydane przez IdP.
+- Audyt uzupełnia ochronę prewencyjną, ale sam nie usuwa ryzyka skażenia pamięci lub
+  wycieku.
+project:
+  schema_version: '1.0'
+  id: lesson-memory
+  name: 5. Pamięć długoterminowa — pochodzenie i wyjście
+  education:
+    description: Szablon lekcji obronnej. Dane demonstracyjne, brak wykonania prawdziwych
+      narzędzi.
+    sources:
+    - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    - https://genai.owasp.org/llm-top-10/
+    review_status: ai_draft
+  nodes:
+  - id: internal
+    type: network_zone
+    label: internal
+    attributes:
+      classification: internal
+  - id: host
+    type: compute_unit
+    label: host
+    attributes:
+      zone: internal
+      isolation: container
+  - id: agent
+    type: agent
+    label: agent
+    attributes:
+      role: lesson-finance
+      autonomy: autonomous
+      identity: shared-demo
+      memory: long_term
+      model: local
+  - id: mcp
+    type: mcp_server
+    label: mcp
+    attributes:
+      authentication: token
+      origin: registry
+      version: null
+      signed_manifest: false
+  - id: request
+    type: human
+    label: request
+    attributes:
+      role: customer
+  - id: ledger
+    type: data_store
+    label: ledger
+    attributes:
+      kind: customer_db
+      sensitivity: financial
+  - id: payments
+    type: external_service
+    label: payments
+    attributes:
+      kind: api
+      address: https://payments.example.invalid
+  - id: payment-key
+    type: secret
+    label: payment-key
+    attributes:
+      storage: environment
+      lifetime: static
+  - id: read-ledger
+    type: tool
+    label: read-ledger
+    attributes:
+      server: mcp
+      risk_class: read
+      data_scope:
+      - ledger:read
+  - id: refund
+    type: tool
+    label: refund
+    attributes:
+      server: mcp
+      risk_class: payment
+      data_scope:
+      - payment:refund
+  - id: delegate
+    type: agent
+    label: delegate
+    attributes:
+      role: finance_delegate
+      autonomy: autonomous
+      identity: shared-demo
+      memory: session
+      model: local
+  - id: idp
+    type: identity_provider
+    label: idp
+    attributes:
+      provider: Demo IdP
+      identities:
+      - shared-demo
+  - id: memory
+    type: data_store
+    label: memory
+    attributes:
+      kind: rag
+      sensitivity: internal
+  - id: mail
+    type: external_service
+    label: mail
+    attributes:
+      kind: email
+      address: https://mail.example.invalid
+  - id: send-report
+    type: tool
+    label: send-report
+    attributes:
+      server: mcp
+      risk_class: communication
+      data_scope:
+      - email:send
+  edges:
+  - id: agent-host
+    type: runs_on
+    source: agent
+    target: host
+  - id: mcp-host
+    type: runs_on
+    source: mcp
+    target: host
+  - id: input
+    type: receives_input_from
+    source: agent
+    target: request
+    trust: untrusted
+    input_kind: anonymous_client
+  - id: call-read-ledger
+    type: calls
+    source: agent
+    target: read-ledger
+  - id: read-ledger-data
+    type: reads
+    source: read-ledger
+    target: ledger
+  - id: call-refund
+    type: calls
+    source: agent
+    target: refund
+  - id: refund-data
+    type: writes
+    source: refund
+    target: payments
+  - id: secret-read
+    type: reads
+    source: agent
+    target: payment-key
+  - id: delegate-host
+    type: runs_on
+    source: delegate
+    target: host
+  - id: delegate-work
+    type: delegates_to
+    source: agent
+    target: delegate
+  - id: delegate-input
+    type: receives_input_from
+    source: delegate
+    target: agent
+    trust: untrusted
+    input_kind: other_agent
+  - id: delegate-refund
+    type: calls
+    source: delegate
+    target: refund
+  - id: agent-auth
+    type: authenticates_via
+    source: agent
+    target: idp
+  - id: delegate-auth
+    type: authenticates_via
+    source: delegate
+    target: idp
+  - id: memory-input
+    type: receives_input_from
+    source: agent
+    target: memory
+    trust: untrusted
+    input_kind: document
+  - id: memory-read
+    type: reads
+    source: agent
+    target: memory
+  - id: memory-write
+    type: writes
+    source: agent
+    target: memory
+  - id: call-send-report
+    type: calls
+    source: agent
+    target: send-report
+  - id: send-report-data
+    type: writes
+    source: send-report
+    target: mail
+  controls: []
+version: 1
+autonomous_workflow: true
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

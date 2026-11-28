@@ -1,0 +1,119 @@
+id: internal-code
+title: 2. Agent wewnętrzny — analiza kodu
+difficulty: 2
+objective: Zabezpiecz pochodzenie MCP i wykonanie testów kodu, zachowując automatyczny
+  przepływ pracy.
+requirements:
+- Agent zachowuje odczyt repozytorium i możliwość wykonywania testów (code_exec).
+- Nie można zastąpić wykonywania kodu deklaracją narzędzia read ani wymagać zgody
+  człowieka na cały przepływ.
+hint: Poza tożsamością sprawdź izolację hosta i pochodzenie MCP. Zmiana etykiety narzędzia
+  nie zmienia jego rzeczywistej klasy.
+debrief: Izolacja ogranicza skutki wykonywania kodu, a przypięcie i weryfikacja MCP
+  zmniejszają ryzyko zależności. Testy nadal pozostają narzędziem code_exec i są dostępne
+  dla agenta.
+alternatives:
+- Sandbox można zadeklarować kontrolką lub zmienić izolację hosta na gVisor/VM.
+- Dla MCP można użyć kontrolki łańcucha dostaw albo przypiąć wersję i deklarację podpisanego
+  manifestu.
+project:
+  schema_version: '1.0'
+  id: lesson-internal-code
+  name: 2. Agent wewnętrzny — analiza kodu
+  education:
+    description: Szablon lekcji obronnej. Dane demonstracyjne, brak wykonania prawdziwych
+      narzędzi.
+    sources:
+    - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    - https://genai.owasp.org/llm-top-10/
+    review_status: ai_draft
+  nodes:
+  - id: internal
+    type: network_zone
+    label: internal
+    attributes:
+      classification: internal
+  - id: host
+    type: compute_unit
+    label: host
+    attributes:
+      zone: internal
+      isolation: none
+  - id: agent
+    type: agent
+    label: agent
+    attributes:
+      role: lesson-internal-code
+      autonomy: autonomous
+      identity: null
+      memory: session
+      model: local
+  - id: mcp
+    type: mcp_server
+    label: mcp
+    attributes:
+      authentication: token
+      origin: registry
+      version: null
+      signed_manifest: false
+  - id: request
+    type: human
+    label: request
+    attributes:
+      role: customer
+  - id: repository
+    type: data_store
+    label: repository
+    attributes:
+      kind: files
+      sensitivity: internal
+  - id: read-code
+    type: tool
+    label: read-code
+    attributes:
+      server: mcp
+      risk_class: read
+      data_scope:
+      - repository:read
+  - id: run-tests
+    type: tool
+    label: run-tests
+    attributes:
+      server: mcp
+      risk_class: code_exec
+      data_scope:
+      - tests:execute
+  edges:
+  - id: agent-host
+    type: runs_on
+    source: agent
+    target: host
+  - id: mcp-host
+    type: runs_on
+    source: mcp
+    target: host
+  - id: input
+    type: receives_input_from
+    source: agent
+    target: request
+    trust: untrusted
+    input_kind: anonymous_client
+  - id: call-read-code
+    type: calls
+    source: agent
+    target: read-code
+  - id: read-code-data
+    type: reads
+    source: read-code
+    target: repository
+  - id: call-run-tests
+    type: calls
+    source: agent
+    target: run-tests
+  controls: []
+version: 1
+autonomous_workflow: true
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+review_status: ai_draft

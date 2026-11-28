@@ -10,6 +10,7 @@ from adr.catalog import ROOT, catalog
 from adr.engine import AnalysisLimit, analyze, markdown
 from adr.io import MAX_BYTES, dumps, load, loads
 from adr import storage
+from adr.lessons import lessons, evaluate
 
 app = FastAPI(title="Agent Defense Range", version="0.1.0")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
@@ -106,6 +107,44 @@ async def analyze_project(request: Request, format: Literal["json", "markdown"] 
     from starlette.concurrency import run_in_threadpool
     result = await run_in_threadpool(analyze, project)
     return PlainTextResponse(markdown(result), media_type="text/markdown") if format == "markdown" else result
+
+
+def get_lesson(lesson_id):
+    lesson = lessons().get(lesson_id)
+    if lesson is None:
+        raise HTTPException(404, "Lesson not found")
+    return lesson
+
+
+@app.get("/lessons")
+def lesson_list():
+    progress = {p["id"]: p for p in storage.lesson_progress()}
+    return [{**{k: v for k, v in lesson.items() if k != "project"},
+             "progress": {k: v for k, v in progress.get(lesson["id"], {}).items()
+                          if k not in {"project", "result"}}
+             if progress.get(lesson["id"], {}).get("version") == lesson["version"] else None}
+            for lesson in lessons().values()]
+
+
+@app.get("/lessons/{lesson_id}")
+def lesson_detail(lesson_id: str):
+    lesson = get_lesson(lesson_id)
+    progress = storage.lesson_progress(lesson_id)
+    return {"lesson": lesson, "progress": progress[0] if progress and progress[0]["version"] == lesson["version"] else None}
+
+
+@app.post("/lessons/{lesson_id}/evaluate")
+async def lesson_evaluate(lesson_id: str, request: Request):
+    get_lesson(lesson_id)
+    project = await project_body(request)
+    from starlette.concurrency import run_in_threadpool
+
+    def grade_and_save():
+        result = evaluate(lesson_id, project)
+        storage.save_attempt(lesson_id, project, result)
+        return result
+
+    return await run_in_threadpool(grade_and_save)
 
 
 FRONTEND = ROOT / "frontend" / "dist"
