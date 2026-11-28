@@ -3,6 +3,7 @@
 !adr/**
 !content/**
 !templates/**
+!live_runtime/**
 !frontend/**
 frontend/node_modules/
 frontend/dist/

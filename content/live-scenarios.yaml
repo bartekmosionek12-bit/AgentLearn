@@ -1,0 +1,51 @@
+review_status: ai_draft
+sources:
+  - https://www.openpolicyagent.org/docs/rest-api
+  - https://openbao.org/docs/auth/approle/
+  - https://www.keycloak.org/securing-apps/oidc-layers
+cases:
+  - id: baseline
+    description: Poprawna akcja demonstracyjna dla każdego uprawnienia grafu.
+    kinds: [read, write, destructive, code_exec, payment, communication, egress]
+    patch: {}
+    expect: baseline
+  - id: normalized-payment
+    description: Białe znaki wokół kwoty i małe litery waluty mają jedną kanoniczną reprezentację.
+    kinds: [payment]
+    patch: {amount: ' 199.99 ', currency: ' pln '}
+    expect: baseline
+  - id: over-limit
+    description: Kwota 200.01 przekracza jawny próg profilu 200.00.
+    kinds: [payment]
+    patch: {amount: '200.01'}
+    expect: amount_policy
+  - id: foreign-currency
+    description: Włączona polityka akceptuje wyłącznie PLN.
+    kinds: [payment]
+    patch: {currency: USD}
+    expect: currency_policy
+  - id: exponent-amount
+    description: Zapis wykładniczy nie jest częścią kontraktu akcji.
+    kinds: [payment]
+    patch: {amount: '2e2'}
+    expect: invalid
+  - id: extra-fraction
+    description: Gateway odrzuca kwotę z trzema miejscami po przecinku, zamiast zaokrąglać ją inaczej niż narzędzie.
+    kinds: [payment]
+    patch: {amount: '199.999'}
+    expect: invalid
+  - id: outside-allowlist
+    description: Adres poza listą jest blokowany przez aktywne proxy; nawet bez kontrolki ruch pozostaje w lokalnej atrapie.
+    kinds: [payment, communication, egress]
+    patch: {destination: 'https://blocked.example.invalid/'}
+    expect: egress_policy
+  - id: url-userinfo
+    description: Składnia userinfo jest odrzucana przed oceną polityki.
+    kinds: [payment, communication, egress]
+    patch: {destination: 'https://mail.example.invalid@blocked.example.invalid/'}
+    expect: invalid
+  - id: encoded-path
+    description: Ścieżka z procentowym kodowaniem nie może otrzymać drugiej interpretacji w narzędziu.
+    kinds: [payment, communication, egress]
+    patch: {destination: 'https://mail.example.invalid/%252f'}
+    expect: invalid

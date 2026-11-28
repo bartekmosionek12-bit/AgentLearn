@@ -1,0 +1,30 @@
+id: isolated-demo-v1
+title: Izolowane laboratorium wykonania
+description: Rzeczywiste decyzje OPA, tokeny Keycloak i broker OpenBao; działania biznesowe wykonują wyłącznie lokalne atrapy.
+review_status: ai_draft
+sources:
+  - https://www.keycloak.org/server/containers
+  - https://www.keycloak.org/securing-apps/oidc-layers
+  - https://www.openpolicyagent.org/docs/rest-api
+  - https://openbao.org/docs/auth/approle/
+  - https://docs.docker.com/reference/compose-file/networks/
+parameters:
+  max_amount_minor: 20000
+  currency: PLN
+  max_calls_per_minute: 20
+  max_content_length: 256
+controls:
+  agent_identity: Tokeny client_credentials osobne dla każdego agenta; introspekcja w Keycloak. Obowiązkowa baza bezpieczeństwa również bez kontrolki.
+  tool_policy: OPA sprawdza uprawnienie grafu, rekord DEMO_, walutę i próg kwoty profilu. Nie implementuje dowolnych scope aplikacji.
+  limits: OPA sprawdza limit kwoty, gateway atomowo ogranicza liczbę wywołań na minutę. Parametry są jawne w profilu eksportu.
+  human_approval: Jednorazowa zgoda operatora na hash konkretnej akcji, ważna 60 sekund; brak zgody blokuje wykonanie.
+  secret_broker: Gateway uzyskuje token AppRole OpenBao o TTL 60 sekund, czyta demonstracyjny sekret i odwołuje token. Nie jest to dynamiczne konto w prawdziwej usłudze docelowej.
+  egress_proxy: Proxy sprawdza dokładną listę kanonicznych adresów z projektu. Wszystkie żądania trafiają do jednej lokalnej atrapy, nigdy do Internetu.
+  segmentation: Sieci internal rozdzielają symulator, politykę, sekret, narzędzia i atrapę usług. Profil nie odwzorowuje dowolnych reguł firewall ze stref grafu.
+  audit: Gateway zapisuje decyzję i hashe kanonicznej akcji bez tokenów i treści sekretów. Bazowy dziennik dowodowy działa także bez kontrolki.
+unsupported:
+  sandbox: Kontener z ograniczeniami jest bazą laboratorium; nie jest dowodem działania gVisor/VM ani bezpiecznego wykonywania obcego kodu.
+  guardrails: Brak detektora treści i wycieku. Ta kontrolka nie jest egzekwowana w tym etapie.
+  memory_provenance: Brak silnika trwałej pamięci i egzekwowania pochodzenia zapisów.
+  supply_chain: Przypięte obrazy nie stanowią weryfikacji podpisów MCP. Skanowanie i podpisy są zakresem Etapu 5.
+  delegation_scope: Tożsamości agentów są oddzielone; nie implementujemy wymiany tokenów i egzekwowania delegacji.

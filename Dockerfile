@@ -20,6 +20,7 @@ RUN --mount=type=secret,id=build_ca \
 COPY adr ./adr
 COPY content ./content
 COPY templates ./templates
+COPY live_runtime ./live_runtime
 COPY --from=frontend /frontend/dist ./frontend/dist
 RUN useradd --uid 10001 --create-home adr && mkdir /app/data && chown adr:adr /app/data
 USER adr

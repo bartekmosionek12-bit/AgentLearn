@@ -73,7 +73,7 @@ def schema():
 
 
 @app.get("/templates/{name}")
-def template(name: Literal["customer-service", "customer-service-hardened", "blank"]):
+def template(name: Literal["customer-service", "customer-service-hardened", "blank", "live-demo"]):
     return load(ROOT / "templates" / f"{name}.yaml")
 
 
@@ -145,6 +145,28 @@ async def lesson_evaluate(lesson_id: str, request: Request):
         return result
 
     return await run_in_threadpool(grade_and_save)
+
+
+@app.post("/live/plan")
+async def live_plan(request: Request):
+    from adr.live import plan
+    project = await project_body(request)
+    try:
+        return plan(project)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/live/export")
+async def live_export(request: Request):
+    from adr.live import bundle
+    project = await project_body(request)
+    try:
+        data = bundle(project)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return Response(data, media_type="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{project.id}-live.zip"'})
 
 
 FRONTEND = ROOT / "frontend" / "dist"

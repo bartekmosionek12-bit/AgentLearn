@@ -9,13 +9,22 @@ from adr.io import dumps, load
 
 def main():
     parser = argparse.ArgumentParser(description="Agent Defense Range — lokalna analiza grafu")
-    parser.add_argument("command", choices=["analyze", "validate", "convert"])
+    parser.add_argument("command", choices=["analyze", "validate", "convert", "live-export"])
     parser.add_argument("project", type=Path)
     parser.add_argument("--format", choices=["json", "markdown", "yaml"], default="json")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
         project = load(args.project)
+        if args.command == "live-export":
+            from adr.live import bundle
+            if args.output is None:
+                raise ValueError("live-export requires --output archive.zip")
+            data = bundle(project)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_bytes(data)
+            print(f"Exported local demo bundle: {args.output}")
+            return 0
         if args.command == "validate":
             output = f"OK: {project.id}; {len(project.nodes)} nodes; {len(project.edges)} edges"
         elif args.command == "convert":
