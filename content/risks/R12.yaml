@@ -1,0 +1,35 @@
+id: R12
+title: Szeroka rola IAM konta usługi
+description: Zaimportowane konto ma rolę owner/editor lub wybraną szeroką rolę administracyjną.
+  To sygnał do przeglądu zakresu, nie pełne wyliczenie efektywnych uprawnień.
+severity: high
+patterns:
+- nodes:
+    i:
+      type:
+      - identity
+      where:
+        attributes.roles:
+          contains_any:
+          - roles/owner
+          - roles/editor
+          - roles/storage.objectAdmin
+          - roles/datastore.owner
+  edges: []
+  equal: []
+mitigations:
+- all:
+  - control: iam_least_privilege
+    target: i
+  effect: reduce
+owasp:
+  agentic: []
+  llm: []
+  mapping_status: ai_draft
+limitations: Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani
+  pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.
+tradeoffs: Zmiana konfiguracji może ograniczyć potrzebne funkcje; wymaga testów aplikacji.
+sources:
+- https://cloud.google.com/iam/docs/roles-overview
+- https://cloud.google.com/run/docs/securing/ingress
+review_status: ai_draft

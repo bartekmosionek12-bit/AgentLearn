@@ -24,7 +24,7 @@ def test_main_flow_template_save_reload_analyze_export(client):
     assert client.get("/projects").json() == [{"id": project["id"], "name": project["name"]}]
     report = client.post("/analyze", json=reloaded)
     assert report.status_code == 200
-    assert len(report.json()["findings"]) == 16
+    assert len(report.json()["findings"]) == 17
     md = client.post("/analyze?format=markdown", json=reloaded)
     assert "szkic - do weryfikacji" in md.text and "R01" in md.text
     yaml = client.get("/projects/customer-service?format=yaml")
@@ -50,7 +50,7 @@ def test_errors_and_local_boundary(client, demo):
 def test_schema_and_catalog(client):
     assert "Project" == client.get("/schema").json()["title"]
     cat = client.get("/catalog").json()
-    assert len(cat["risks"]) == 11
+    assert len(cat["risks"]) == 14
     assert cat["frameworks"]["review_status"] == "ai_draft"
     assert cat["frameworks"]["sources"]
     for framework in ("agentic", "llm"):

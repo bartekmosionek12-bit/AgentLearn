@@ -1,0 +1,47 @@
+id: R13
+title: Sekret dostępny usłudze z egress
+description: Usługa może odczytać sekret i ma modelowaną drogę wyjścia do internetu.
+  Wartość sekretu nie jest potrzebna do wykrycia tej ścieżki.
+severity: high
+patterns:
+- nodes:
+    c:
+      type:
+      - compute_unit
+      where: {}
+    s:
+      type:
+      - secret
+      where: {}
+    x:
+      type:
+      - external_service
+      where: {}
+  edges:
+  - alias: read
+    source: c
+    type: reads
+    target: s
+    where: {}
+  - alias: out
+    source: c
+    type: network_reachable
+    target: x
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: segmentation
+    target: out
+  effect: reduce
+owasp:
+  agentic: []
+  llm: []
+  mapping_status: ai_draft
+limitations: Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani
+  pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.
+tradeoffs: Zmiana konfiguracji może ograniczyć potrzebne funkcje; wymaga testów aplikacji.
+sources:
+- https://cloud.google.com/iam/docs/roles-overview
+- https://cloud.google.com/run/docs/securing/ingress
+review_status: ai_draft

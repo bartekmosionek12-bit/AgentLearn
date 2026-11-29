@@ -32,10 +32,20 @@ def extend(demo, rule):
             demo["edges"].append({"id": "delegation", "type": "delegates_to", "source": "support", "target": "delegate"})
     if rule == "R08":
         next(n for n in demo["nodes"] if n["id"] == "update-order")["attributes"]["risk_class"] = "code_exec"
+    if rule == "R12":
+        demo["nodes"].append({"id":"iam", "label":"DEMO IAM", "type":"identity",
+                              "attributes":{"principal":"DEMO_SA", "roles":["roles/editor"]}})
+    if rule == "R13":
+        external = next(n["id"] for n in demo["nodes"] if n["type"] == "external_service")
+        demo["edges"] += [{"id":"host-secret", "type":"reads", "source":"server", "target":"payment-key"},
+                          {"id":"host-out", "type":"network_reachable", "source":"server", "target":external}]
     return demo
 
 
 CASES = [
+    ("R12", [("iam_least_privilege", "iam")], "reduced"),
+    ("R13", [("segmentation", "host-out")], "reduced"),
+    ("R14", [("segmentation", "public-entry")], "mitigated"),
     ("R01", [("egress_proxy", "call-mail")], "reduced"),
     ("R02", [("human_approval", "support")], "mitigated"),
     ("R03", [("secret_broker", "payment-key")], "mitigated"),
@@ -139,5 +149,5 @@ def test_four_controls_leave_residual_risk(demo):
     demo["controls"] = [attachment("human_approval", "support"), attachment("audit", "support"),
                         attachment("secret_broker", "payment-key"), attachment("egress_proxy", "call-mail")]
     report = analyze(Project.model_validate(demo))
-    assert report["summary"] == {"mitigated": 9, "open": 5, "reduced": 2}
-    assert report["active_severity"] == {"high": 5, "medium": 2}
+    assert report["summary"] == {"mitigated": 9, "open": 6, "reduced": 2}
+    assert report["active_severity"] == {"high": 6, "medium": 2}

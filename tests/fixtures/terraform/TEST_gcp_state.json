@@ -1,0 +1,322 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.10.5",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "google_service_account.am_agent",
+          "mode": "managed",
+          "type": "google_service_account",
+          "name": "am_agent",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "account_id": "am-agent",
+            "email": "am-agent@am-training-demo.iam.gserviceaccount.com"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_compute_network.am_network",
+          "mode": "managed",
+          "type": "google_compute_network",
+          "name": "am_network",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-network"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_compute_subnetwork.am_subnet",
+          "mode": "managed",
+          "type": "google_compute_subnetwork",
+          "name": "am_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-subnet",
+            "network": "am-network"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_vpc_access_connector.am_connector",
+          "mode": "managed",
+          "type": "google_vpc_access_connector",
+          "name": "am_connector",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-connector",
+            "network": "am-network"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_storage_bucket.am_data",
+          "mode": "managed",
+          "type": "google_storage_bucket",
+          "name": "am_data",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-data",
+            "labels": {
+              "sensitivity": "pii"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_secret_manager_secret.am_secret",
+          "mode": "managed",
+          "type": "google_secret_manager_secret",
+          "name": "am_secret",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "secret_id": "am-secret",
+            "name": "projects/am-training-demo/secrets/am-secret"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_cloud_run_v2_service.am_agent",
+          "mode": "managed",
+          "type": "google_cloud_run_v2_service",
+          "name": "am_agent",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-support",
+            "ingress": "INGRESS_TRAFFIC_ALL",
+            "labels": {
+              "agent_role": "customer_service"
+            },
+            "template": [
+              {
+                "service_account": "am-agent@am-training-demo.iam.gserviceaccount.com",
+                "containers": [
+                  {
+                    "image": "example.invalid/TEST_agent:demo",
+                    "env": [
+                      {
+                        "name": "TEST_PLAIN",
+                        "value": "DEMO_MUST_NOT_APPEAR"
+                      },
+                      {
+                        "name": "TEST_SECRET",
+                        "value_source": [
+                          {
+                            "secret_key_ref": [
+                              {
+                                "secret": "am-secret",
+                                "version": "latest"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_cloud_run_v2_service.am_tools",
+          "mode": "managed",
+          "type": "google_cloud_run_v2_service",
+          "name": "am_tools",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-tools",
+            "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+            "labels": {
+              "mcp_server": "true",
+              "tool_class": "write"
+            },
+            "template": [
+              {
+                "service_account": "am-agent@am-training-demo.iam.gserviceaccount.com",
+                "vpc_access": [
+                  {
+                    "egress": "ALL_TRAFFIC",
+                    "network_interfaces": [
+                      {
+                        "network": "am-network",
+                        "subnetwork": "am-subnet"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "image": "example.invalid/TEST_tools:demo"
+                  }
+                ]
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_project_iam_member.am_editor",
+          "mode": "managed",
+          "type": "google_project_iam_member",
+          "name": "am_editor",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "role": "roles/editor",
+            "member": "serviceAccount:am-agent@am-training-demo.iam.gserviceaccount.com"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_storage_bucket_iam_binding.am_reader",
+          "mode": "managed",
+          "type": "google_storage_bucket_iam_binding",
+          "name": "am_reader",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "bucket": "am-data",
+            "role": "roles/storage.objectViewer",
+            "members": [
+              "serviceAccount:am-agent@am-training-demo.iam.gserviceaccount.com"
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_cloud_run_v2_service_iam_member.am_public",
+          "mode": "managed",
+          "type": "google_cloud_run_v2_service_iam_member",
+          "name": "am_public",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-support",
+            "role": "roles/run.invoker",
+            "member": "allUsers"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_cloud_run_v2_service_iam_member.am_invoke",
+          "mode": "managed",
+          "type": "google_cloud_run_v2_service_iam_member",
+          "name": "am_invoke",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-tools",
+            "role": "roles/run.invoker",
+            "member": "serviceAccount:am-agent@am-training-demo.iam.gserviceaccount.com"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_secret_manager_secret_iam_member.am_read_secret",
+          "mode": "managed",
+          "type": "google_secret_manager_secret_iam_member",
+          "name": "am_read_secret",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "secret_id": "am-secret",
+            "role": "roles/secretmanager.secretAccessor",
+            "member": "serviceAccount:am-agent@am-training-demo.iam.gserviceaccount.com"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_compute_firewall.am_public",
+          "mode": "managed",
+          "type": "google_compute_firewall",
+          "name": "am_public",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-ingress",
+            "network": "am-network",
+            "direction": "INGRESS",
+            "source_ranges": [
+              "0.0.0.0/0"
+            ],
+            "allow": [
+              {
+                "protocol": "tcp",
+                "ports": [
+                  "443"
+                ]
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_secret_manager_secret_version.am_payload",
+          "mode": "managed",
+          "type": "google_secret_manager_secret_version",
+          "name": "am_payload",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "secret_data": "DEMO_SECRET_PAYLOAD_NEVER_COPY",
+            "secret": "am-secret"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "google_unknown_resource.am_future",
+          "mode": "managed",
+          "type": "google_unknown_resource",
+          "name": "am_future",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "values": {
+            "project": "am-training-demo",
+            "name": "am-future",
+            "password": "DEMO_UNKNOWN_NEVER_COPY"
+          },
+          "sensitive_values": {}
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.am_database",
+          "resources": [
+            {
+              "address": "module.am_database.google_firestore_database.am_db",
+              "mode": "managed",
+              "type": "google_firestore_database",
+              "name": "am_db",
+              "provider_name": "registry.terraform.io/hashicorp/google",
+              "values": {
+                "project": "am-training-demo",
+                "name": "am-db",
+                "labels": {
+                  "sensitivity": "financial"
+                }
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    },
+    "outputs": {
+      "TEST_secret": {
+        "value": "DEMO_OUTPUT_NEVER_COPY",
+        "sensitive": true
+      }
+    }
+  }
+}

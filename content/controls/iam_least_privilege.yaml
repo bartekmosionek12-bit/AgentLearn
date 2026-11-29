@@ -1,0 +1,11 @@
+id: iam_least_privilege
+title: Ograniczony zakres IAM
+description: Zastąp role owner/editor i szerokie role administracyjne rolami wymaganymi
+  do zadania. Kontrolka jest deklaracją przeglądu, nie zmianą w GCP.
+interrupts: Ogranicza nadmierne uprawnienia konta usługi.
+tradeoffs: Wymaga inwentaryzacji używanych operacji i utrzymania uprawnień.
+targets:
+- identity
+sources:
+- https://cloud.google.com/iam/docs/roles-overview
+review_status: ai_draft

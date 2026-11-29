@@ -2,8 +2,13 @@ id: calls
 title: Wywołuje
 source_types:
 - agent
+- identity
+- compute_unit
+- mcp_server
 target_types:
 - tool
+- mcp_server
+- compute_unit
 description: Agent ma zdolność wywołania konkretnego narzędzia.
 tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
   granic.

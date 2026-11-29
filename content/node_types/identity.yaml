@@ -1,0 +1,11 @@
+id: identity
+title: Tożsamość usługi
+description: Podmiot IAM, np. konto usługi GCP. Nie jest hostem ani dostawcą tożsamości.
+  Role oznaczają zaimportowane nadania, nie pełną ocenę efektywnych uprawnień.
+tradeoffs: Role warunkowe, dziedziczenie i deny policies wymagają osobnej analizy.
+sources:
+- https://cloud.google.com/iam/docs/service-account-overview
+review_status: ai_draft
+defaults:
+  principal: DEMO_service
+  roles: []

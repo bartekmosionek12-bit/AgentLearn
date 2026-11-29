@@ -3,8 +3,10 @@ title: Uwierzytelnia przez
 source_types:
 - agent
 - mcp_server
+- compute_unit
 target_types:
 - identity_provider
+- identity
 description: Dostawca wydaje tożsamość używaną przez agenta lub serwer.
 tradeoffs: Dodatkowa relacja rozszerza modelowane możliwości i wymaga przeglądu jej
   granic.

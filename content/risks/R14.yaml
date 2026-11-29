@@ -1,0 +1,40 @@
+id: R14
+title: Publiczny ingress usługi
+description: Jawna osiągalność hosta ze strefy internet wymaga przeglądu. Publiczny
+  endpoint nie oznacza anonimowego dostępu; IAM jest osobną warstwą.
+severity: high
+patterns:
+- nodes:
+    c:
+      type:
+      - compute_unit
+      where: {}
+    z:
+      type:
+      - network_zone
+      where:
+        attributes.classification:
+          eq: internet
+  edges:
+  - alias: reach
+    source: z
+    type: network_reachable
+    target: c
+    where: {}
+  equal: []
+mitigations:
+- all:
+  - control: segmentation
+    target: reach
+  effect: block
+owasp:
+  agentic: []
+  llm: []
+  mapping_status: ai_draft
+limitations: Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani
+  pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.
+tradeoffs: Zmiana konfiguracji może ograniczyć potrzebne funkcje; wymaga testów aplikacji.
+sources:
+- https://cloud.google.com/iam/docs/roles-overview
+- https://cloud.google.com/run/docs/securing/ingress
+review_status: ai_draft

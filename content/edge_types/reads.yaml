@@ -3,6 +3,9 @@ title: Odczytuje
 source_types:
 - agent
 - tool
+- identity
+- compute_unit
+- mcp_server
 target_types:
 - data_store
 - secret

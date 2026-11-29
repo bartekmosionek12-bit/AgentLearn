@@ -1,0 +1,18 @@
+version: "1"
+resources:
+  google_cloud_run_v2_service.am_agent:
+    agent_role: customer_service
+    controls: [audit]
+  google_cloud_run_v2_service.am_tools:
+    mcp_server: true
+    tool_class: write
+links:
+  - source: google_cloud_run_v2_service.am_agent#agent
+    target: google_cloud_run_v2_service.am_tools#tool
+    relation: calls
+  - source: google_cloud_run_v2_service.am_tools#tool
+    target: google_storage_bucket.am_data#data
+    relation: reads
+  - source: google_cloud_run_v2_service.am_tools#tool
+    target: google_storage_bucket.am_data#data
+    relation: writes

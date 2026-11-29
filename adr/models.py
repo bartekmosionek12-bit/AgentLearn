@@ -64,6 +64,11 @@ class IdentityProvider(Strict):
     identities: list[Id]
 
 
+class ServiceIdentity(Strict):
+    principal: str = Field(max_length=320)
+    roles: list[str] = Field(default_factory=list, max_length=100)
+
+
 class External(Strict):
     kind: Literal["api", "email", "internet"]
     address: str = "https://example.invalid"
@@ -123,13 +128,18 @@ class ExternalNode(NodeBase):
     attributes: External
 
 
+class ServiceIdentityNode(NodeBase):
+    type: Literal["identity"]
+    attributes: ServiceIdentity
+
+
 class HumanNode(NodeBase):
     type: Literal["human"]
     attributes: Human
 
 
 Node = Annotated[Union[ComputeNode, ZoneNode, AgentNode, MCPNode, ToolNode, DataNode,
-                       SecretNode, IdentityNode, ExternalNode, HumanNode], Field(discriminator="type")]
+                       SecretNode, IdentityNode, ServiceIdentityNode, ExternalNode, HumanNode], Field(discriminator="type")]
 
 
 class Edge(Strict):
@@ -138,6 +148,7 @@ class Edge(Strict):
                   "authenticates_via", "network_reachable", "trusts", "delegates_to"]
     source: Id
     target: Id
+    iam_roles: list[str] = Field(default_factory=list, max_length=100)
     trust: Literal["trusted", "untrusted"] | None = None
     input_kind: Literal["authenticated_user", "anonymous_client", "internet_content", "document",
                         "tool_result", "other_agent"] | None = None
@@ -155,6 +166,15 @@ class Position(Strict):
     y: float = Field(allow_inf_nan=False, ge=-100000, le=100000)
 
 
+class ImportMetadata(Strict):
+    source: Literal["terraform"] = "terraform"
+    kind: Literal["plan", "state"]
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    mapped: list[str] = Field(max_length=200)
+    unmapped: list[str] = Field(max_length=200)
+    warnings: list[str] = Field(max_length=500)
+
+
 class Project(Strict):
     schema_version: Literal["1.0"] = "1.0"
     id: Id
@@ -164,6 +184,7 @@ class Project(Strict):
     edges: list[Edge] = Field(max_length=300)
     controls: list[Attachment] = Field(default_factory=list, max_length=300)
     layout: dict[Id, Position] = Field(default_factory=dict, max_length=100)
+    import_metadata: ImportMetadata | None = None
 
     @model_validator(mode="after")
     def validate_graph(self):
@@ -211,7 +232,9 @@ class Project(Strict):
             if n.type == "agent" and a.identity is not None:
                 providers = [nodes[e.target] for e in self.edges
                              if e.source == n.id and e.type == "authenticates_via"]
-                if not any(a.identity in p.attributes.identities for p in providers):
+                if not any((p.type == "identity" and a.identity == p.id) or
+                           (p.type == "identity_provider" and a.identity in p.attributes.identities)
+                           for p in providers):
                     raise ValueError(f"Identity for {n.id} must be issued by a connected provider")
         controls = catalog()["controls"]
         pairs = set()

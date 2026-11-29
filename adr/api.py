@@ -178,6 +178,26 @@ def pipeline_status():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.post("/terraform/import")
+async def terraform_import(request: Request):
+    from adr.terraform import import_terraform, parse
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > 9 * 1024 * 1024:
+            raise HTTPException(413, "Import request exceeds 9 MiB")
+    try:
+        envelope = parse(raw.decode("utf-8-sig"), 9 * 1024 * 1024)
+        if set(envelope) - {"terraform", "annotations"} or not isinstance(envelope.get("terraform"), str):
+            raise ValueError("Invalid import request")
+        from starlette.concurrency import run_in_threadpool
+        return await run_in_threadpool(import_terraform, envelope["terraform"], envelope.get("annotations", ""))
+    except (ValueError, TypeError, AttributeError, KeyError, IndexError, RecursionError):
+        # Terraform may contain credentials even when marked sensitive. Never reflect input.
+        raise HTTPException(422, "Nieprawidłowy import. Wymagany terraform show -json 1.x, "
+                            "poprawne adnotacje i graf do 100 węzłów / 300 krawędzi.") from None
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

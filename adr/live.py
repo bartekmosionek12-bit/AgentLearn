@@ -23,6 +23,8 @@ def plan(project):
     nodes = {n.id: n for n in project.nodes}
     agents = [n.id for n in project.nodes if n.type == "agent"]
     tools = [n for n in project.nodes if n.type == "tool"]
+    if any(e.type == "calls" and nodes[e.target].type != "tool" for e in project.edges):
+        raise ValueError("Live profile supports calls to explicit tools only; review imported IAM relations")
     if not agents or not tools or len(agents) > 16:
         raise ValueError("Live profile requires 1–16 agents and at least one tool")
     if any(a in {"range-gateway", "range-observer"} for a in agents):
@@ -56,6 +58,12 @@ def plan(project):
                  "detail": profile["controls"].get(c.control, profile["unsupported"].get(c.control, "Unsupported"))}
                 for c in project.controls]
     body = project.model_dump(mode="json")
+    # Additive import metadata must not change fingerprints of pre-import projects.
+    if body.get("import_metadata") is None:
+        body.pop("import_metadata", None)
+    for item in body["edges"]:
+        if not item.get("iam_roles"):
+            item.pop("iam_roles", None)
     implementation = {name: hashlib.sha256((ROOT / "live_runtime" / name).read_bytes()).hexdigest()
                       for name in ("common.py", "runtime.py", "policy.rego")}
     fingerprint = hashlib.sha256(json.dumps({"project": body, "profile": profile,

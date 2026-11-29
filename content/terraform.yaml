@@ -1,0 +1,93 @@
+review_status: ai_draft
+description: Import offline planu lub stanu terraform show -json. Graf jest projekcją
+  zadeklarowanych zasobów, nie dowodem efektywnych uprawnień ani dostępności sieci.
+limitations: Nie analizujemy dziedziczenia IAM, deny policies, organizacji, routingu
+  NAT/LB ani złożonych selektorów firewall. Nieznane wartości planu i warunki są raportowane.
+  Adnotacje opisują semantykę aplikacji; kontrolki pozostają deklaracjami. Nie importujemy
+  wartości sekretów, zmiennych środowiskowych ani outputs.
+sources:
+- https://developer.hashicorp.com/terraform/internals/json-format
+- https://cloud.google.com/iam/docs/roles-overview
+- https://cloud.google.com/run/docs/securing/ingress
+- https://cloud.google.com/run/docs/configuring/vpc-direct-vpc
+- https://cloud.google.com/run/docs/configuring/services/secrets
+roles:
+  roles/owner:
+    relations:
+    - reads
+    - writes
+    - calls
+    broad: true
+    types:
+    - google_storage_bucket
+    - google_firestore_database
+    - google_cloud_run_v2_service
+  roles/editor:
+    relations:
+    - reads
+    - writes
+    - calls
+    broad: true
+    types:
+    - google_storage_bucket
+    - google_firestore_database
+    - google_cloud_run_v2_service
+  roles/viewer:
+    relations:
+    - reads
+    broad: false
+    types:
+    - google_storage_bucket
+    - google_firestore_database
+    - google_cloud_run_v2_service
+  roles/storage.objectViewer:
+    relations:
+    - reads
+    broad: false
+    types:
+    - google_storage_bucket
+  roles/storage.objectCreator:
+    relations:
+    - writes
+    broad: false
+    types:
+    - google_storage_bucket
+  roles/storage.objectAdmin:
+    relations:
+    - reads
+    - writes
+    broad: true
+    types:
+    - google_storage_bucket
+  roles/datastore.viewer:
+    relations:
+    - reads
+    broad: false
+    types:
+    - google_firestore_database
+  roles/datastore.user:
+    relations:
+    - reads
+    - writes
+    broad: false
+    types:
+    - google_firestore_database
+  roles/datastore.owner:
+    relations:
+    - reads
+    - writes
+    broad: true
+    types:
+    - google_firestore_database
+  roles/secretmanager.secretAccessor:
+    relations:
+    - reads
+    broad: false
+    types:
+    - google_secret_manager_secret
+  roles/run.invoker:
+    relations:
+    - calls
+    broad: false
+    types:
+    - google_cloud_run_v2_service

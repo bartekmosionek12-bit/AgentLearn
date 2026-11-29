@@ -30,6 +30,8 @@ def matches(obj, spec):
                 ok = value in expected
             elif op == "not_in":
                 ok = value not in expected
+            elif op == "contains_any":
+                ok = isinstance(value, list) and any(item in expected for item in value)
             else:
                 raise ValueError(f"Unknown predicate operator: {op}")
             if not ok:

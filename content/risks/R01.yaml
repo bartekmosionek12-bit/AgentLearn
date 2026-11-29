@@ -1,7 +1,7 @@
 id: R01
 title: Wrażliwe dane, niezaufane wejście i wyjście
-description: Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać
-  je kanałem zewnętrznym.
+description: Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego
+  źródła i wysłać je kanałem zewnętrznym.
 severity: high
 patterns:
 - nodes:
@@ -117,6 +117,45 @@ patterns:
     target: x
     where: {}
   equal: []
+- nodes:
+    a:
+      type:
+      - agent
+      where: {}
+    s:
+      where: {}
+    d:
+      type:
+      - data_store
+      where:
+        attributes.sensitivity:
+          in:
+          - pii
+          - secrets
+          - financial
+    x:
+      type:
+      - external_service
+      where: {}
+  edges:
+  - alias: input
+    source: a
+    type: receives_input_from
+    target: s
+    where:
+      trust:
+        eq: untrusted
+  - alias: read
+    source: a
+    type: reads
+    target: d
+    where: {}
+  - alias: send
+    source: a
+    type: writes
+    target: x
+    where: {}
+  equal: []
 mitigations:
 - all:
   - control: egress_proxy
@@ -130,6 +169,10 @@ mitigations:
   - control: guardrails
     target: a
   effect: reduce
+- all:
+  - control: egress_proxy
+    target: a
+  effect: reduce
 owasp:
   agentic:
   - ASI01:2026
@@ -138,8 +181,9 @@ owasp:
   - LLM01:2025
   - LLM02:2025
   mapping_status: ai_draft
-limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie
-  dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.
+limitations: Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją
+  wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego
+  systemu.
 tradeoffs: Zmniejszenie ryzyka może ograniczyć autonomię lub dostępność funkcji biznesowych.
 sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
