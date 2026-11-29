@@ -109,3 +109,8 @@ To świadomie ograniczone ćwiczenia zabezpieczania zadanego grafu, nie dowolneg
 ## Eksport wykonawczy
 
 Etap 4 nie zmienia schematu Project 1.0. Tworzy osobny, jawnie ograniczony profil opisany w [LIVE.md](LIVE.md). Params kwoty/waluty i limitów należą do profilu, nie do deklaratywnych kontrolek. Manifest zachowuje analizę modelu i stan każdego przypięcia (implemented/disabled/not_implemented). Fingerprint obejmuje projekt, profil, przypięte obrazy i kod kontraktu, polityki oraz wykonania. Zmiana układu lub nazwy również tworzy nowy snapshot. Endpoint eksportu nie uruchamia kontenerów.
+## Rozszerzenie: import Terraforma
+
+Importer dodaje `identity` (konto usługi z `principal` i listą `roles`), opcjonalne `iam_roles` na krawędzi i `import_metadata` projektu (plan/stan, hash wejścia, mapped/unmapped, ostrzeżenia). Starsze projekty pozostają poprawne bez tych pól. Relacja `authenticates_via` dopuszcza host/proces → konto usługi; konto nie jest hostem i nie jest celem `runs_on`. `reads`/`writes` mogą pochodzić również od tożsamości, hosta lub MCP; `calls` może wskazywać usługę/host przy odwzorowaniu IAM. Wykonawczy profil demonstracyjny nadal wymaga jawnych narzędzi.
+
+Pochodzenie opisuje źródło importu, nie aktualność grafu po edycji. `iam_roles` zachowuje źródłowe nazwy ról na połączonych relacjach. R12 analizuje listę ról tożsamości, więc usunięcie szerokiej roli w edytorze zmienia analizę. Nie importujemy wartości sekretów; `demo_value` ma wyłącznie stały znacznik DEMO. Pełny format i ograniczenia: [TERRAFORM.md](TERRAFORM.md).

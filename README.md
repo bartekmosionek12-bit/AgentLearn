@@ -1,4 +1,4 @@
-# agent-defense-range — Etapy 0–5
+# agent-defense-range — Etapy 0–5 i import Terraforma
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
@@ -172,9 +172,9 @@ Jeśli na Windows zapis archiwum śladu zawiesza proces, uruchom `npm run test:e
 
 Przycisk **Potok CI** pokazuje rzeczywiste wyniki Trivy, Syft, Gitleaks, cosign i SafeLoadAI, datę, zakres i status bramki. Skanery uruchamia osobny CLI — instrukcja, limity i weryfikacja podpisanych dowodów: [docs/PIPELINE.md](docs/PIPELINE.md). SafeLoadAI działa na plikach; dołączona próbka DEMO nie jest prawdziwym modelem. Workflow GitHub znajduje się w `.github/workflows/security.yml`.
 
-## Następny etap: import Terraforma
+## Import Terraforma
 
-Po akceptacji Etapu 5: importer offline JSON `terraform show -json` (plan/stan), mapowanie zasobów GCP, etykiety i opcjonalne adnotacje YAML, graf i analiza ryzyka. Uzgodniony zakres: [docs/TERRAFORM-NEXT.md](docs/TERRAFORM-NEXT.md). Nie parsujemy `.tf`, nie łączymy się z GCP i nie importujemy wartości sekretów.
+Przycisk **Terraform** importuje offline JSON `terraform show -json` (plan/stan): Cloud Run, konta usług i IAM, Storage/Firestore, metadane Secret Manager oraz sieci/firewall. Etykiety i opcjonalny YAML dodają semantykę agentów i narzędzi. Podgląd pokazuje unmapped i ostrzeżenia; po wczytaniu grafu automatycznie otwiera się analiza. Pochodzenie plan/stan jest zachowane przy zapisie. [Instrukcja i przykłady](docs/TERRAFORM.md), [raport etapu](reports/STAGE-TERRAFORM.md). Nie parsujemy `.tf`, nie łączymy się z GCP i nie importujemy wartości sekretów.
 
 Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie kodu z faktycznym stanem (wykrywanie dryfu). Prawdziwy model zamiast symulatora pozostaje osobnym, opcjonalnym etapem.
 

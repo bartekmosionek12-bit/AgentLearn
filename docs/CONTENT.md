@@ -57,3 +57,6 @@ Każda lekcja powinna startować z co najmniej jednym wysokim ryzykiem i mieć s
 ## Profil wykonania
 
 `content/live-profile.yaml` opisuje parametry i zakres kontrolek. `content/live-scenarios.yaml` definiuje przypadki testowe, klasy narzędzi, modyfikacje argumentów i oczekiwaną kategorię decyzji. Treści mają sources i review_status. Eksporter kopiuje te dane do manifestu oraz JSON symulatora. Nowe klasy kontraktu lub mechanizmy egzekwowania wymagają kodu w live_runtime i testów; nie wystarczy zmienić opis unsupported na implemented. Zmiana profilu lub implementacji zmienia fingerprint wiążący zgodę, politykę i dowody.
+## Rozszerzenie katalogu dla Terraforma
+
+`content/terraform.yaml` zawiera opisy i jawne mapowanie nazw ról IAM na relacje i typy zasobów. Wzorce ryzyka obsługują dodatkowo `contains_any` dla list, np. `attributes.roles`. Reguły R12–R14 opisują szerokie role IAM, sekret z egress i publiczny ingress. Mają źródła Google, status `ai_draft` i puste listy mapowań OWASP zamiast zgadywanych identyfikatorów. R01 obejmuje również bezpośrednie wyjście agenta. Etykiety i YAML importu są opisane w [TERRAFORM.md](TERRAFORM.md).

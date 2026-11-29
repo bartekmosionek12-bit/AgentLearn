@@ -1,0 +1,38 @@
+{
+  "source": "terraform",
+  "kind": "plan",
+  "sha256": "e83d2be575465d6632c3324a01b8f5481110951c681ff378f4acbbf4b089b9c1",
+  "mapped": [
+    "google_cloud_run_v2_service.am_agent",
+    "google_cloud_run_v2_service.am_tools",
+    "google_cloud_run_v2_service_iam_member.am_invoke",
+    "google_cloud_run_v2_service_iam_member.am_public",
+    "google_compute_firewall.am_public",
+    "google_compute_network.am_network",
+    "google_compute_subnetwork.am_subnet",
+    "google_project_iam_member.am_editor",
+    "google_secret_manager_secret.am_secret",
+    "google_secret_manager_secret_iam_member.am_read_secret",
+    "google_service_account.am_agent",
+    "google_storage_bucket.am_data",
+    "google_storage_bucket_iam_binding.am_reader",
+    "google_vpc_access_connector.am_connector",
+    "module.am_database.google_firestore_database.am_db"
+  ],
+  "unmapped": [
+    "google_secret_manager_secret_version.am_payload",
+    "google_unknown_resource.am_future"
+  ],
+  "warnings": [
+    "google_compute_network.am_network: Strefa modelowa; default deny nie jest dowodem reguł sieci GCP.",
+    "google_compute_subnetwork.am_subnet: Strefa modelowa; default deny nie jest dowodem reguł sieci GCP.",
+    "google_vpc_access_connector.am_connector: Strefa modelowa; default deny nie jest dowodem reguł sieci GCP.",
+    "google_cloud_run_v2_service.am_agent: Autonomia autonomous, pamięć none i model remote to jawne wartości startowe edytora.",
+    "google_cloud_run_v2_service.am_tools: Uwierzytelnienie, wersja i podpis MCP wymagają uzupełnienia; Cloud Run IAM nie dowodzi protokołu MCP.",
+    "google_cloud_run_v2_service.am_agent: Ingress ALL oznacza publiczny endpoint sieciowy; anonimowy dostęp zależy osobno od IAM.",
+    "google_cloud_run_v2_service.am_agent: Wyjście internetowe modelowane jako możliwość bezpośredniego egress, nie dowód wysłania danych.",
+    "google_cloud_run_v2_service.am_tools: Egress przez VPC/nieznany: NAT, routing i firewall nie dowodzą dostępu do internetu.",
+    "google_compute_firewall.am_public: Firewall: potencjalne wejście do strefy; porty/protokoły uproszczone, priorytety/deny/routing nierozstrzygnięte.",
+    "google_cloud_run_v2_service.am_agent: Kontrolka z adnotacji jest deklaracją operatora, nie wynikiem weryfikacji GCP."
+  ]
+}

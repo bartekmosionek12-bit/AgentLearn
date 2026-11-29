@@ -14,3 +14,7 @@
 .status-pass{border-left-color:#398363}.status-findings,.status-error{border-left-color:#c75d47}
 .pipeline-counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pipeline-counts span{font-size:12px;background:#f0f3f8;padding:3px 7px;border-radius:5px}
 .pipeline-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:12px}.pipeline-overview>div{display:flex;flex-direction:column;padding:10px;border:1px solid #dce2ea;border-bottom-width:3px;border-radius:8px}.pipeline-overview span,.pipeline-overview small{font-size:12px}.pipeline-overview .status-findings,.pipeline-overview .status-error{border-bottom-color:#c75d47}.pipeline-overview .status-pass{border-bottom-color:#398363}
+ .terraform-import,.terraform-report{padding:20px;line-height:1.5;overflow-wrap:anywhere}
+ .terraform-import .terraform-report{padding:16px 0}.terraform-report li{margin-bottom:8px}
+ .terraform-report code{font-size:11px;overflow-wrap:anywhere}.terraform-report details{margin:14px 0}
+ .project-title .import-badge{display:block;font-size:10px;padding:1px 5px;color:#5651a0;background:#eeedff;border:0;margin:2px 0}

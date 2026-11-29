@@ -1,0 +1,50 @@
+import {test,expect} from '@playwright/test';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+const fixture=name=>path.resolve('../tests/fixtures/terraform/'+name);
+const uid=s=>'tf-'+createHash('sha256').update(s).digest('hex').slice(0,20);
+
+test('Terraform plan preview, graph risks, IAM roles and saved provenance',async({page})=>{
+  page.on('dialog',d=>d.accept());
+  await page.goto('/');
+  await page.getByRole('button',{name:'Terraform',exact:true}).click();
+  const modal=page.getByRole('dialog');
+  await modal.getByLabel('Plan lub stan JSON').setInputFiles(fixture('TEST_gcp_plan.json'));
+  await modal.getByLabel('Adnotacje YAML (opcjonalne)').setInputFiles(fixture('TEST_annotations.yaml'));
+  await modal.getByRole('button',{name:'Sprawdź import'}).click();
+  await expect(modal).toContainText('plan Terraforma — przed wdrożeniem');
+  await expect(modal).toContainText('google_unknown_resource.am_future');
+  await expect(modal).not.toContainText('DEMO_SECRET_PAYLOAD_NEVER_COPY');
+  await page.screenshot({path:path.resolve('../reports/screenshots/terraform-preview.jpg'),type:'jpeg',quality:85});
+  await modal.getByRole('button',{name:'Wczytaj graf do edytora'}).click();
+  await expect(page.getByRole('button',{name:'Źródło: plan Terraform'})).toBeVisible();
+  await expect(page.getByTestId('finding-R12')).toBeVisible();
+  await page.getByTestId('node-'+uid('google_service_account.am_agent:identity')).click();
+  await expect(page.getByLabel('Role IAM',{exact:true})).toHaveValue(/roles\/editor/);
+  await page.screenshot({path:path.resolve('../reports/screenshots/terraform-graph.jpg'),type:'jpeg',quality:85});
+  await page.getByRole('button',{name:'Zapisz projekt',exact:true}).click();
+  await page.getByRole('button',{name:'Nowy',exact:true}).click();
+  await page.getByRole('button',{name:'Otwórz',exact:true}).click();
+  await page.getByRole('button',{name:'Otwórz zapisany: Terraform / plan'}).click();
+  await expect(page.getByRole('button',{name:'Źródło: plan Terraform'})).toBeVisible();
+  await page.getByRole('button',{name:'Źródło: plan Terraform'}).click();
+  await expect(page.getByRole('dialog')).toContainText('Unmapped');
+});
+
+test('Terraform state marker and malformed JSON never replaces the current graph',async({page})=>{
+  page.on('dialog',d=>d.accept());
+  await page.goto('/');
+  await page.getByRole('button',{name:'Terraform',exact:true}).click();
+  await page.getByLabel('Plan lub stan JSON').setInputFiles(fixture('TEST_gcp_state.json'));
+  await page.getByRole('button',{name:'Sprawdź import'}).click();
+  await page.getByRole('button',{name:'Wczytaj graf do edytora'}).click();
+  await expect(page.getByRole('button',{name:'Źródło: stan Terraform'})).toBeVisible();
+  await page.getByRole('button',{name:'Terraform',exact:true}).click();
+  await page.getByLabel('Plan lub stan JSON').setInputFiles({name:'TEST_invalid.json',mimeType:'application/json',buffer:Buffer.from('{"DEMO_PRIVATE":')});
+  await page.getByRole('button',{name:'Sprawdź import'}).click();
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Nieprawidłowy import');
+  await expect(page.getByRole('dialog')).not.toContainText('DEMO_PRIVATE');
+  await expect(page.getByRole('button',{name:'Wczytaj graf do edytora'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Zamknij okno'}).click();
+  await expect(page.getByRole('button',{name:'Źródło: stan Terraform'})).toBeVisible();
+});

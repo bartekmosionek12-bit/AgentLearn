@@ -1,0 +1,617 @@
+{
+  "project_id": "terraform-e83d2be57546",
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "summary": {
+    "mitigated": 1,
+    "open": 8
+  },
+  "active_severity": {
+    "high": 8
+  },
+  "findings": [
+    {
+      "id": "556354afff1894ad",
+      "rule_id": "R01",
+      "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-198171d00ff4955eddaa",
+          "tf-8393163e48fc068baae4",
+          "tf-e5887573456866dc009f"
+        ],
+        "edges": [
+          "tf-23b3e14efbc5fd979bca",
+          "tf-3654190814744d5c7ae6",
+          "tf-b679d71c1fabf835e0cf"
+        ]
+      },
+      "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI01:2026",
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM01:2025",
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "c4722addc7704d04",
+      "rule_id": "R01",
+      "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-198171d00ff4955eddaa",
+          "tf-8393163e48fc068baae4",
+          "tf-e5887573456866dc009f",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-23b3e14efbc5fd979bca",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b679d71c1fabf835e0cf"
+        ]
+      },
+      "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "guardrails",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "egress_proxy",
+              "target": "tf-8393163e48fc068baae4",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI01:2026",
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM01:2025",
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "51c7655df7344699",
+      "rule_id": "R03",
+      "title": "Sekret dostępny agentowi",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-6cbad4f97d0029891b75",
+          "tf-8393163e48fc068baae4"
+        ],
+        "edges": [
+          "tf-4bfb47d13dcd80c0fe11"
+        ]
+      },
+      "why": "Jawna krawędź odczytu sekretu oznacza, że agent może poznać jego wartość. Samo przeniesienie wartości do sejfu bez odebrania odczytu nie wystarcza.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "secret_broker",
+              "target": "tf-6cbad4f97d0029891b75",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "secret_broker",
+              "target": "tf-6cbad4f97d0029891b75",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI03:2026"
+        ],
+        "llm": [
+          "LLM02:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "c7a183b7f8150d9c",
+      "rule_id": "R04",
+      "title": "Niezweryfikowany łańcuch dostaw MCP",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-bfd16a2eb6b296cc8801"
+        ],
+        "edges": []
+      },
+      "why": "Brak konkretnej wersji lub podpisu manifestu pozwala zmienić implementację bądź opis narzędzi poza zatwierdzonym procesem.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "supply_chain",
+              "target": "tf-bfd16a2eb6b296cc8801",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "supply_chain",
+              "target": "tf-bfd16a2eb6b296cc8801",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI04:2026"
+        ],
+        "llm": [
+          "LLM03:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "ba4349bd0630b893",
+      "rule_id": "R10",
+      "title": "Brak audytu wywołań narzędzi",
+      "status": "mitigated",
+      "severity": "low",
+      "baseline_severity": "medium",
+      "path": {
+        "nodes": [
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b"
+        ],
+        "edges": [
+          "tf-9fabfabdf30853b5b9a9"
+        ]
+      },
+      "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "tf-8393163e48fc068baae4",
+              "present": true
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "tf-9fabfabdf30853b5b9a9",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "tf-9fabfabdf30853b5b9a9",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "audit",
+              "target": "tf-8393163e48fc068baae4",
+              "present": true
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "79e87326e19a3abc",
+      "rule_id": "R11",
+      "title": "Ekspozycja agenta z narzędziem zapisu",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-c04b9f317bade145a14b",
+          "tf-e585db9a3546f25a5577"
+        ],
+        "edges": [
+          "tf-365a0c4ae169f3dca168",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-d29f1ba455e09dfa42d0"
+        ]
+      },
+      "why": "Jawna osiągalność hosta agenta ze strefy internet łączy publiczny punkt wejścia z uprawnieniami zapisu. Strefa DMZ sama w sobie nie dowodzi osiągalności.",
+      "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-365a0c4ae169f3dca168",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "tf-9fabfabdf30853b5b9a9",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-365a0c4ae169f3dca168",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        },
+        {
+          "requires_all": [
+            {
+              "control": "tool_policy",
+              "target": "tf-9fabfabdf30853b5b9a9",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [
+          "ASI02:2026"
+        ],
+        "llm": [
+          "LLM06:2025"
+        ],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "fcfe3291180ef85e",
+      "rule_id": "R12",
+      "title": "Szeroka rola IAM konta usługi",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-4514016b416d205d4d3b"
+        ],
+        "edges": []
+      },
+      "why": "Zaimportowane konto ma rolę owner/editor lub wybraną szeroką rolę administracyjną. To sygnał do przeglądu zakresu, nie pełne wyliczenie efektywnych uprawnień.",
+      "limitations": "Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "iam_least_privilege",
+              "target": "tf-4514016b416d205d4d3b",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "iam_least_privilege",
+              "target": "tf-4514016b416d205d4d3b",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [],
+        "llm": [],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://cloud.google.com/iam/docs/roles-overview",
+        "https://cloud.google.com/run/docs/securing/ingress"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "2ba1820c1585cb45",
+      "rule_id": "R13",
+      "title": "Sekret dostępny usłudze z egress",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-6cbad4f97d0029891b75",
+          "tf-e585db9a3546f25a5577",
+          "tf-e5887573456866dc009f"
+        ],
+        "edges": [
+          "tf-482b102b654b2dc6dd7b",
+          "tf-51c05a7db7c9e0ecfca2"
+        ]
+      },
+      "why": "Usługa może odczytać sekret i ma modelowaną drogę wyjścia do internetu. Wartość sekretu nie jest potrzebna do wykrycia tej ścieżki.",
+      "limitations": "Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-482b102b654b2dc6dd7b",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-482b102b654b2dc6dd7b",
+              "present": false
+            }
+          ],
+          "effect": "reduce"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [],
+        "llm": [],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://cloud.google.com/iam/docs/roles-overview",
+        "https://cloud.google.com/run/docs/securing/ingress"
+      ],
+      "review_status": "ai_draft"
+    },
+    {
+      "id": "b11e30676fc24d3a",
+      "rule_id": "R14",
+      "title": "Publiczny ingress usługi",
+      "status": "open",
+      "severity": "high",
+      "baseline_severity": "high",
+      "path": {
+        "nodes": [
+          "tf-c04b9f317bade145a14b",
+          "tf-e585db9a3546f25a5577"
+        ],
+        "edges": [
+          "tf-365a0c4ae169f3dca168"
+        ]
+      },
+      "why": "Jawna osiągalność hosta ze strefy internet wymaga przeglądu. Publiczny endpoint nie oznacza anonimowego dostępu; IAM jest osobną warstwą.",
+      "limitations": "Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.",
+      "mitigation_options": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-365a0c4ae169f3dca168",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "missing_controls": [
+        {
+          "requires_all": [
+            {
+              "control": "segmentation",
+              "target": "tf-365a0c4ae169f3dca168",
+              "present": false
+            }
+          ],
+          "effect": "block"
+        }
+      ],
+      "applied_controls": [],
+      "owasp": {
+        "agentic": [],
+        "llm": [],
+        "mapping_status": "ai_draft"
+      },
+      "sources": [
+        "https://cloud.google.com/iam/docs/roles-overview",
+        "https://cloud.google.com/run/docs/securing/ingress"
+      ],
+      "review_status": "ai_draft"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ test('coverage distinguishes absent evidence, reduction, mixed and full mitigati
 
 test.beforeEach(async({page})=>{page.on('dialog',d=>d.accept());await page.goto('/');});
 async function openAnalysis(page){await page.getByRole('button',{name:/^Ryzyka /}).click();}
-async function loadDemo(page){await page.getByRole('button',{name:'Wczytaj customer-service',exact:true}).click();await openAnalysis(page);await expect(page.getByTestId('risk-summary')).toContainText('16');}
+async function loadDemo(page){await page.getByRole('button',{name:'Wczytaj customer-service',exact:true}).click();await openAnalysis(page);await expect(page.getByTestId('risk-summary')).toContainText('17');}
 
 test('live risks, path evidence, one-click option, what-if and persisted disabled control',async({page,request})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -28,7 +28,7 @@ test('live risks, path evidence, one-click option, what-if and persisted disable
   await expect(page.getByTestId('finding-detail')).toContainText('szkic - do weryfikacji');
   await page.getByRole('button',{name:'Zastosuj opcję 2',exact:true}).click();
   await expect(page.getByTestId('finding-R02').first()).toContainText('Zneutralizowane');
-  await expect(page.getByTestId('risk-summary')).toContainText('12');
+  await expect(page.getByTestId('risk-summary')).toContainText('13');
   await page.screenshot({path:path.resolve('../reports/screenshots/stage-2-risks.jpg'),type:'jpeg',quality:85});
   await page.getByRole('button',{name:'OWASP',exact:true}).click();
   await expect(page.getByTestId('coverage-ASI02')).toContainText('Częściowo');
@@ -37,7 +37,7 @@ test('live risks, path evidence, one-click option, what-if and persisted disable
   await page.getByRole('button',{name:'Co jeśli',exact:true}).click();
   const toggle=page.getByRole('checkbox',{name:/Zgoda człowieka/});
   await toggle.uncheck();
-  await expect(page.getByTestId('risk-summary')).toContainText('16');
+  await expect(page.getByTestId('risk-summary')).toContainText('17');
   await page.screenshot({path:path.resolve('../reports/screenshots/stage-2-whatif.jpg'),type:'jpeg',quality:85});
   await page.getByRole('button',{name:'Właściwości',exact:true}).click();
   const id='whatif-'+Date.now();
@@ -66,7 +66,7 @@ test('invalid draft hides stale risks; API failure can be retried',async({page})
   await expect(page.getByTestId('risk-summary')).toHaveCount(0);
   await expect(page.getByTestId('finding-R02')).toHaveCount(0);
   await page.getByRole('button',{name:'Cofnij',exact:true}).click();
-  await expect(page.getByTestId('risk-summary')).toContainText('16');
+  await expect(page.getByTestId('risk-summary')).toContainText('17');
   await page.route('**/analyze',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({detail:'Test niedostępności'})}));
   await page.getByRole('button',{name:'Właściwości',exact:true}).click();
   await page.getByLabel('Nazwa projektu',{exact:true}).fill('Retry');
@@ -74,7 +74,7 @@ test('invalid draft hides stale risks; API failure can be retried',async({page})
   await expect(page.getByTestId('analysis-error')).toContainText('Test niedostępności');
   await page.unroute('**/analyze');
   await page.getByRole('button',{name:'Ponów analizę',exact:true}).click();
-  await expect(page.getByTestId('risk-summary')).toContainText('16');
+  await expect(page.getByTestId('risk-summary')).toContainText('17');
 });
 
 test('late response cannot replace the current project analysis; mobile coverage fits',async({page})=>{

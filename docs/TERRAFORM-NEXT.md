@@ -1,6 +1,6 @@
 # Następny etap: import Terraforma
 
-Zakres przyjęty 2026-11-29; realizacja po raporcie i akceptacji Etapu 5.
+Zakres przyjęty 2026-11-29 i zrealizowany po akceptacji Etapu 5. Aktualna instrukcja: [TERRAFORM.md](TERRAFORM.md); raport: [STAGE-TERRAFORM.md](../reports/STAGE-TERRAFORM.md). Poniżej zachowano uzgodniony zakres.
 
 - Wyłącznie offline JSON `terraform show -json`: plan i stan, bez parsowania `.tf` i bez połączeń z GCP.
 - Cloud Run v2 → compute_unit, agent/MCP według etykiet lub adnotacji.
