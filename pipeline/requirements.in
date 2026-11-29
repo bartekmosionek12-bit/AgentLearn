@@ -1,3 +1,3 @@
-safeloadai @ https://github.com/bartekmosionek12-bit/Sandbox/archive/f8d046b4891387f8e4b8393967cbc3df2682f2c9.tar.gz
+safeloadai==0.11.1
 wasmtime==49.0.0
 safeloadai-runtime==0.1.0
