@@ -7,8 +7,10 @@ services:
     command: [python, -m, uvicorn, "adr.api:app", --host, "0.0.0.0", --port, "8000"]
     environment:
       ADR_DB: /app/data/projects.sqlite3
+      ADR_PIPELINE_DIR: /app/security-reports
     volumes:
       - projects:/app/data
+      - ./data/security-reports:/app/security-reports:ro
     mem_limit: 512m
     cpus: 1.0
     read_only: true

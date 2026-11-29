@@ -169,6 +169,15 @@ async def live_export(request: Request):
         "Content-Disposition": f'attachment; filename="{project.id}-live.zip"'})
 
 
+@app.get("/pipeline")
+def pipeline_status():
+    import yaml
+    from adr.pipeline import latest
+    education = yaml.safe_load((ROOT / "content/pipeline.yaml").read_text(encoding="utf-8"))
+    return JSONResponse({**latest(), "education": education},
+                        headers={"Cache-Control": "no-store"})
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

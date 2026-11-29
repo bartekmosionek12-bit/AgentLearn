@@ -1,0 +1,11 @@
+title: Potok bezpieczeństwa
+review_status: ai_draft
+description: Wyniki rzeczywistych skanerów uruchomionych lokalnie lub w CI. Raport dotyczy wskazanych artefaktów z chwili skanu.
+scope: Trivy blokuje bramkę przy HIGH/CRITICAL, również bez dostępnej poprawki. Syft tworzy inwentarz pakietów. Gitleaks sprawdza historię oraz pliki robocze. SafeLoadAI ocenia bezpieczeństwo ładowania pliku, bez oceny zachowania modelu. Błąd i brak danych nie są wynikiem pozytywnym.
+limitations: Dashboard odczytuje zapisany wynik weryfikacji cosign; sam nie weryfikuje podpisu ani nie uruchamia Dockera. Klucz DEMO nie potwierdza tożsamości dostawcy. Pełne SBOM i raporty znajdują się lokalnie w katalogu danego przebiegu.
+sources:
+  - https://trivy.dev/docs/latest/
+  - https://oss.anchore.com/docs/
+  - https://docs.sigstore.dev/cosign/signing/signing_with_blobs/
+  - https://github.com/gitleaks/gitleaks
+  - https://github.com/bartekmosionek12-bit/Sandbox

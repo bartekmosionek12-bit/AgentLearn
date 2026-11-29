@@ -1,0 +1,43 @@
+name: Local range supply-chain checks
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build app and isolated model scanner
+        run: |
+          docker build -t adr-api:ci .
+          docker build -t adr-safeloadai:0.9.0 pipeline
+          python3 -m venv .venv
+          .venv/bin/pip install --require-hashes -r requirements.lock
+      - name: Export and build runtime images without starting services
+        run: |
+          .venv/bin/python -m adr.cli live-export templates/live-demo.yaml --output data/live-demo.zip
+          .venv/bin/python -m zipfile -e data/live-demo.zip data/live-demo
+          docker compose -f data/live-demo/compose.yaml --profile tools build
+          docker compose -f data/live-demo/compose.yaml --profile tools pull --ignore-buildable
+      - name: Scan and enforce gate
+        run: >-
+          .venv/bin/python -m scripts.security_pipeline
+          --image adr-api:ci --compose data/live-demo/compose.yaml
+          --models tests/fixtures/models
+      - name: Preserve evidence even when the gate fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: security-evidence
+          path: data/security-reports/
+          retention-days: 7
+          if-no-files-found: error
