@@ -164,6 +164,16 @@ Playwright sam uruchamia osobne API na `127.0.0.1:8011` i korzysta z `data/playw
 
 Jeśli na Windows zapis archiwum śladu zawiesza proces, uruchom `npm run test:e2e -- --trace off`. Weryfikacja Etapu 1 korzystała z tej opcji; szczegóły środowiska są w raporcie etapu.
 
+## Potok CI (Etap 5)
+
+Przycisk **Potok CI** pokazuje rzeczywiste wyniki Trivy, Syft, Gitleaks, cosign i SafeLoadAI, datę, zakres i status bramki. Skanery uruchamia osobny CLI — instrukcja, limity i weryfikacja podpisanych dowodów: [docs/PIPELINE.md](docs/PIPELINE.md). SafeLoadAI działa na plikach; dołączona próbka DEMO nie jest prawdziwym modelem. Workflow GitHub znajduje się w `.github/workflows/security.yml`.
+
+## Następny etap: import Terraforma
+
+Po akceptacji Etapu 5: importer offline JSON `terraform show -json` (plan/stan), mapowanie zasobów GCP, etykiety i opcjonalne adnotacje YAML, graf i analiza ryzyka. Uzgodniony zakres: [docs/TERRAFORM-NEXT.md](docs/TERRAFORM-NEXT.md). Nie parsujemy `.tf`, nie łączymy się z GCP i nie importujemy wartości sekretów.
+
+Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie kodu z faktycznym stanem (wykrywanie dryfu). Prawdziwy model zamiast symulatora pozostaje osobnym, opcjonalnym etapem.
+
 ## Treści i źródła
 
 Wszystkie opisy mają `sources` i `review_status: ai_draft`; raport Markdown pokazuje etykietę **szkic - do weryfikacji**. Późniejszy UI musi zachować tę etykietę. Mapowania są autorskimi propozycjami, a nie oficjalnymi mapowaniami OWASP ani oceną zgodności. Przypięto edycje [Agentic 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) oraz [LLM 2025](https://genai.owasp.org/llm-top-10/). Rejestr źródeł: `content/frameworks.yaml`. Nie dodano niezweryfikowanych identyfikatorów MITRE ATLAS.
