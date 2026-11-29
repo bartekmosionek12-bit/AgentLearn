@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "run_id": "b515c3e1b083456cbc5a6afbc59e13a9",
+  "created_at": "2026-11-29T10:44:32.152367+00:00",
+  "commit": "49ca7d7d0b2a17b5ac50d27468a695ebe5cbeeb7",
+  "dirty": true,
+  "profile": "bee3f92a6aa68f54587ac5002c3a829ae753c1b068a660caf8ebd735bb7d440d",
+  "source_hash": "7c50b5bbed02dee0f5dd9fb243892faacbad56d468912c08567f44bece577756",
+  "tools": {
+    "trivy": "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+    "syft": "anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+    "gitleaks": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+    "cosign": "ghcr.io/sigstore/cosign/cosign:v2.6.2@sha256:57bd8f63e0207052ce8f70692c2f0e5950115b83bc1d0876fb0060e5ff8e7a8c",
+    "safeloadai": "safeloadai==0.11.1; sha256:1842cb2d00e423a2b6560f99637f988167812f99cc53cc8c5e61577533426ad1"
+  },
+  "checks": [
+    {
+      "tool": "gitleaks",
+      "subject": "working-tree",
+      "status": "pass",
+      "counts": {
+        "findings": 0
+      },
+      "note": "Domyślne reguły; bez wyjątków DEMO. Raport źródłowy z redakcją 100%."
+    },
+    {
+      "tool": "gitleaks",
+      "subject": "history",
+      "status": "pass",
+      "counts": {
+        "findings": 0
+      },
+      "note": "Domyślne reguły; bez wyjątków DEMO. Raport źródłowy z redakcją 100%."
+    },
+    {
+      "tool": "syft",
+      "subject": "nauka-api (sha256:94e661f965a2292270c8985b778dc93b802b46220fe76649c7179d0637aa35f8)",
+      "status": "pass",
+      "counts": {
+        "components": 3380
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "nauka-api (sha256:94e661f965a2292270c8985b778dc93b802b46220fe76649c7179d0637aa35f8)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 146,
+        "MEDIUM": 225,
+        "LOW": 163,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "quay.io/keycloak/keycloak:26.8.2 (sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3)",
+      "status": "pass",
+      "counts": {
+        "components": 4530
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "quay.io/keycloak/keycloak:26.8.2 (sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 5,
+        "MEDIUM": 33,
+        "LOW": 33,
+        "UNKNOWN": 0
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-mcp (sha256:c0d61385430192ec454d2bc78defc56db2d4f5df440992b9b158825cd3c65328)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-mcp (sha256:c0d61385430192ec454d2bc78defc56db2d4f5df440992b9b158825cd3c65328)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-sink (sha256:3674c3be1e2b15e3998d96183367ddc62c586eb4217bd70e1c86d202e7b29428)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-sink (sha256:3674c3be1e2b15e3998d96183367ddc62c586eb4217bd70e1c86d202e7b29428)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-simulator (sha256:4fdff9a0b1785f1b06c99109b39ec477522eed4841e3427c9d58d54a6b502e7d)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-simulator (sha256:4fdff9a0b1785f1b06c99109b39ec477522eed4841e3427c9d58d54a6b502e7d)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-operator (sha256:144bbfafb89a955f505b3604deab4ad0d4a88e028a8243371f033493e3f1fe5f)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-operator (sha256:144bbfafb89a955f505b3604deab4ad0d4a88e028a8243371f033493e3f1fe5f)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "openpolicyagent/opa:1.23.0-static (sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d)",
+      "status": "pass",
+      "counts": {
+        "components": 1310
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "openpolicyagent/opa:1.23.0-static (sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d)",
+      "status": "pass",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-bootstrap (sha256:2cb3be45f0539d1e1d51e2c088dd24c0dc5e9d67f0827d0b2e488b3e909fe789)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-bootstrap (sha256:2cb3be45f0539d1e1d51e2c088dd24c0dc5e9d67f0827d0b2e488b3e909fe789)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-proxy (sha256:86381fb49cbb0215963d0fca0e4d333df8226e56c5ae2fab059a42c8744e5320)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-proxy (sha256:86381fb49cbb0215963d0fca0e4d333df8226e56c5ae2fab059a42c8744e5320)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "quay.io/openbao/openbao:2.7.3 (sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9)",
+      "status": "pass",
+      "counts": {
+        "components": 1140
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "quay.io/openbao/openbao:2.7.3 (sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "MEDIUM": 13,
+        "LOW": 4,
+        "UNKNOWN": 0
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "syft",
+      "subject": "adr-live-live-demo-gateway (sha256:d73b8167ef81914d8d10a7126847abdcfac56186e019dc72bc09bac0d98e0506)",
+      "status": "pass",
+      "counts": {
+        "components": 3338
+      },
+      "note": "Inwentarz CycloneDX; lista pakietów nie oznacza braku podatności."
+    },
+    {
+      "tool": "trivy",
+      "subject": "adr-live-live-demo-gateway (sha256:d73b8167ef81914d8d10a7126847abdcfac56186e019dc72bc09bac0d98e0506)",
+      "status": "findings",
+      "counts": {
+        "CRITICAL": 9,
+        "HIGH": 143,
+        "MEDIUM": 222,
+        "LOW": 162,
+        "UNKNOWN": 25
+      },
+      "note": "Bramka blokuje HIGH/CRITICAL, także bez poprawki. Wynik dotyczy tej wersji obrazu i bazy CVE w chwili skanu."
+    },
+    {
+      "tool": "safeloadai",
+      "subject": "DEMO: model-0 sha256:18bc438b6ee5dc3ab15ad4badbdecd3542515b19766ef3a91efa930015ef00ee",
+      "status": "pass",
+      "counts": {
+        "CLEAN": 1,
+        "SUSPICIOUS": 0,
+        "MALICIOUS": 0,
+        "UNSUPPORTED": 0,
+        "ERROR": 0
+      },
+      "note": "Skan ładowania pliku, bez oceny zachowania modelu; domyślne opcje. Brak wywołania safe_load i trybu deep."
+    },
+    {
+      "tool": "cosign",
+      "subject": "manifest.json",
+      "status": "pass",
+      "counts": {
+        "verified": 1,
+        "tamper_rejected": 1
+      },
+      "note": "Podpis lokalnym kluczem DEMO; bez rejestru i tożsamości wydawcy. Potwierdza integralność manifestu, nie bezpieczeństwo artefaktów."
+    }
+  ]
+}

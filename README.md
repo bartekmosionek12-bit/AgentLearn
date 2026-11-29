@@ -1,8 +1,8 @@
-# agent-defense-range — Etapy 0–4
+# agent-defense-range — Etapy 0–5
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
-Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo i pięcioma lekcjami**. Etap 3 dodaje cele obronne, ocenę wymagań biznesowych, omówienie rozwiązania i lokalny postęp. Etap 4 dodaje eksport Compose, Keycloak, OPA, OpenBao, proxy i symulator kontraktu akcji. **Etap 5 (skanowanie, SBOM i podpisy) nie został rozpoczęty.**
+Zrealizowany zakres: model, katalog, analiza, CLI, API, SQLite i **edytor infrastruktury React + React Flow z analizą na żywo i pięcioma lekcjami**. Etap 3 dodaje cele obronne, ocenę wymagań biznesowych, omówienie rozwiązania i lokalny postęp. Etap 4 dodaje eksport Compose, Keycloak, OPA, OpenBao, proxy i symulator kontraktu akcji. Etap 5 dodaje skanowanie, SBOM, podpisy i dashboard potoku. Raport: [reports/STAGE-5.md](reports/STAGE-5.md).
 
 ## Uruchomienie w Windows / Docker Desktop (WSL2)
 
@@ -111,9 +111,13 @@ flowchart LR
     Catalog[Katalog YAML: wzorce i treści] --> Engine
     Engine --> Report[JSON i Markdown: dowody i kontrolki]
     HTTP <--> SQLite[(SQLite: projekty)]
+    Pipeline[CLI lub CI: Trivy, Syft, Gitleaks, SafeLoadAI] --> Evidence[SBOM i wyniki skanów]
+    Evidence --> Signing[cosign: manifest DEMO]
+    Signing --> Dashboard[Raport lokalny read-only]
+    Dashboard --> HTTP
 ```
 
-Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md), [Etap 3](reports/STAGE-3.md), [Etap 4](reports/STAGE-4.md).
+Model: [docs/MODEL.md](docs/MODEL.md). Rozszerzanie katalogu bez kodowania: [docs/CONTENT.md](docs/CONTENT.md). Raporty: [Etap 0](reports/STAGE-0.md), [Etap 1](reports/STAGE-1.md), [Etap 2](reports/STAGE-2.md), [Etap 3](reports/STAGE-3.md), [Etap 4](reports/STAGE-4.md), [Etap 5](reports/STAGE-5.md).
 
 ## Tryb wykonania
 
