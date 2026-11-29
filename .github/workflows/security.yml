@@ -19,7 +19,7 @@ jobs:
       - name: Build app and isolated model scanner
         run: |
           docker build -t adr-api:ci .
-          docker build -t adr-safeloadai:0.9.0 pipeline
+          docker build -t adr-safeloadai:0.11.1 pipeline
           python3 -m venv .venv
           .venv/bin/pip install --require-hashes -r requirements.lock
       - name: Export and build runtime images without starting services

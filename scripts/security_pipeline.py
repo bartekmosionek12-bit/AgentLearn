@@ -195,12 +195,18 @@ def run(args):
 
             def vulnerabilities():
                 file = f"trivy-{number}.json"
-                scan_mounts = image_mounts + [(cache, "/cache", True)]
-                env = {}
+                # The Java database archive is larger than the RAM-backed /tmp limit.
+                # Keep downloads on a dedicated temporary disk directory, not in RAM.
+                work = scratch / f"trivy-work-{number}"
+                work.mkdir(mode=0o777)
+                work.chmod(0o777)
+                scan_mounts = image_mounts + [(cache, "/cache", True),
+                                              (work, "/work-tmp", True)]
+                env = {"TMPDIR": "/work-tmp"}
                 if args.ca:
                     scan_mounts += [(args.ca.resolve(), "/ca.pem", False)]
                     env["SSL_CERT_FILE"] = "/ca.pem"
-                result = container(tools["trivy"], ["image", "--input", "/image.tar",
+                result = container(tools["trivy"], ["image", "--input", "/image.tar", "--quiet",
                                    "--cache-dir", "/cache", "--scanners", "vuln", "--format",
                                    "json", "--output", f"/out/{file}", "--timeout", "12m"],
                                    scan_mounts, online=True, env=env)
@@ -217,9 +223,9 @@ def run(args):
                 record(tool, "images", "no_input", note="Nie podano obrazu ani Compose.")
 
         def models():
-            model_id = required(["docker", "image", "inspect", "adr-safeloadai:0.9.0",
+            model_id = required(["docker", "image", "inspect", "adr-safeloadai:0.11.1",
                                  "--format", "{{.Id}}"])
-            tools["safeloadai"] = "safeloadai==0.9.0; " + model_id
+            tools["safeloadai"] = "safeloadai==0.11.1; " + model_id
             if args.models is None:
                 record("safeloadai", "models", "no_input", note="Brak plików modeli w zakresie. "
                        "Nie oznacza zaliczonego skanu.")

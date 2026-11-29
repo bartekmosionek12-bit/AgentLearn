@@ -16,6 +16,9 @@ test('pipeline shows real evidence with explicit scope and scanner outcomes',asy
   await expect(modal).toContainText(latest.report.run_id);
   await modal.getByRole('button',{name:'Odśwież wyniki'}).click();
   await expect(modal).toContainText('SafeLoadAI');
+  await page.setViewportSize({width:390,height:844});
+  expect(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.screenshot({path:path.resolve('../reports/screenshots/stage-5-mobile.jpg'),type:'jpeg',quality:85});
 });
 
 test('pipeline distinguishes missing invalid and failed reports',async({page})=>{

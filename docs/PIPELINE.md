@@ -8,7 +8,7 @@ W katalogu głównym repozytorium, po zbudowaniu aplikacji i eksportu Etapu 4:
 
 ```powershell
 docker compose up --build -d --wait
-docker build -t adr-safeloadai:0.9.0 pipeline
+docker build -t adr-safeloadai:0.11.1 pipeline
 .\.venv\Scripts\python.exe -m scripts.security_pipeline --image nauka-api --compose data/live-demo/compose.yaml --models tests/fixtures/models
 ```
 
@@ -24,9 +24,11 @@ Otwórz „Potok CI” w aplikacji i kliknij „Odśwież wyniki”. Kod wyjści
 - Syft 1.57.2: CycloneDX JSON dla każdego obrazu. SBOM jest inwentarzem, nie wynikiem skanu CVE.
 - Gitleaks 8.30.1: domyślne reguły, osobno kopia śledzonych/nieignorowanych plików roboczych i historia Git; raporty `--redact=100`. Nie dodano globalnych wyjątków dla DEMO. Ignorowane pliki robocze nie należą do zakresu.
 - cosign 2.6.2: podpis manifestu zawierającego hashe raportów, SBOM i spisu źródeł. Klucz efemeryczny DEMO, usuwany z katalogiem tymczasowym; prywatny klucz nigdy nie trafia do katalogu raportów. Weryfikacja pozytywna i odrzucenie zmienionego manifestu. Bez publikowania obrazu, podpisu lub wpisu do Rekor.
-- SafeLoadAI **0.9.0**, safeloadai-runtime **0.1.0**, wasmtime **49.0.0**: opublikowane pakiety PyPI z hashami. Repozytorium użytkownika wskazuje nowszy kod 0.11.1, nieopublikowany w PyPI podczas integracji. Wersja faktycznie uruchomiona jest jawna; aktualizacja wymaga nowego lockfile i testów.
+- SafeLoadAI **0.11.1** ze źródeł repozytorium użytkownika, commit `f8d046b4891387f8e4b8393967cbc3df2682f2c9`, archiwum SHA-256 `8614182d0d375d3eb03379002ac46e2071709829f460c32916ad785833b241ed`. PyPI nadal zwracało 0.9.0; po prośbie o nowszą wersję przypięto źródła 0.11.1. safeloadai-runtime **0.1.0**, wasmtime **49.0.0**, build backend setuptools **80.9.0** mają osobne hashe w lockfile. Build bez izolacji nie pobiera nieprzypiętych zależności budowania. Aktualizacja wymaga nowego lockfile i testów.
 
 Trivy ma sieć do pobrania baz; pozostałe skanery `--network none`. Żaden nie dostaje Docker socket. Każdy ma limit 1536 MiB, CPU 1, PID 128, user 10001, read-only rootfs, drop ALL i no-new-privileges. Obrazy skanowane kolejno; limit pamięci razem z laboratorium mieści się w założeniu około 4 GiB. Archiwa obrazów są tymczasowe. Raporty i cache pozostają lokalnie; usuwa je świadomie operator.
+
+Zarezerwuj co najmniej 10 GiB wolnego dysku na obrazy, archiwa i bazy Trivy. Pobieranie Java DB korzysta z osobnego, tymczasowego katalogu dyskowego (`TMPDIR`), aby nie przepełniać 512 MiB RAM-backed `/tmp`. Trivy ma dostęp tylko do tego katalogu, własnego cache, konkretnego archiwum obrazu i katalogu danego przebiegu.
 
 ## Dowody, zakres i weryfikacja
 
@@ -56,4 +58,4 @@ Treści edukacyjne: `content/pipeline.yaml`, status `ai_draft` (szkic do weryfik
 - https://github.com/sigstore/cosign/releases/tag/v2.6.2
 - https://docs.sigstore.dev/cosign/signing/signing_with_blobs/
 - https://github.com/bartekmosionek12-bit/Sandbox
-- https://pypi.org/project/safeloadai/0.9.0/
+- https://github.com/bartekmosionek12-bit/Sandbox/tree/f8d046b4891387f8e4b8393967cbc3df2682f2c9
