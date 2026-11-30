@@ -71,6 +71,7 @@ def plan(project):
     runtime = {"agents": agents, "tools": tool_config, "bindings": bindings,
                "parameters": profile["parameters"], "coverage": coverage, "profile_hash": fingerprint}
     return {"profile": profile, "runtime": runtime, "images": IMAGES,
+            "local_model": json.loads((ROOT / "content/local-model.json").read_text(encoding="utf-8")),
             "model_analysis": analyze(project), "project_hash": fingerprint,
             "limitations": ["Fixed internal networks and one shared inert MCP stub; not a one-to-one VM/container deployment of graph nodes.",
                             "Keycloak authentication, graph permissions, isolation and evidence audit are mandatory even if absent in the model.",
@@ -138,11 +139,40 @@ def compose(project_id):
     return config
 
 
+def model_compose():
+    lock = json.loads((ROOT / "content/local-model.json").read_text(encoding="utf-8"))
+    mounts = ["./config/runtime.json:/config/runtime.json:ro", "./config/model.json:/config/model.json:ro"]
+    model_mount = {"type": "bind", "source": "${ADR_MODEL_DIR:-./models}", "target": "/models",
+                   "read_only": True, "bind": {"create_host_path": False}}
+    base = {"build": "./runtime", "entrypoint": ["python", "model_runner.py"], "read_only": True,
+            "cap_drop": ["ALL"], "security_opt": ["no-new-privileges:true"], "mem_limit": "128m",
+            "cpus": 0.5, "tmpfs": ["/tmp:size=16m"], "profiles": ["model"]}
+    return {"services": {
+        "model-verify": {**base, "command": ["--verify"], "network_mode": "none", "volumes": [*mounts, model_mount]},
+        "local-model": {"image": lock["image"], "profiles": ["model"], "networks": ["inference"],
+                        "user": "10001:10001", "read_only": True, "cap_drop": ["ALL"],
+                        "security_opt": ["no-new-privileges:true"], "mem_limit": "1024m", "cpus": 2,
+                        "tmpfs": ["/tmp:size=32m"], "volumes": [model_mount],
+                        "command": ["-m", "/models/" + lock["filename"], "--host", "0.0.0.0", "--port", "8080",
+                                    "--alias", lock["id"], "-c", "2048", "-t", "2", "-b", "128", "-ub", "128",
+                                    "-np", "1", "-n", "256", "--no-webui"],
+                        "depends_on": {"model-verify": {"condition": "service_completed_successfully"}},
+                        "healthcheck": {"test": ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"],
+                                        "interval": "5s", "timeout": "3s", "retries": 24}},
+        "model-runner": {**base, "command": [], "networks": ["front", "identity", "inference"],
+                         "volumes": [*mounts, "./config/model-scenarios.json:/config/model-scenarios.json:ro", "./results:/output"],
+                         "depends_on": {"gateway": {"condition": "service_healthy"}, "local-model": {"condition": "service_healthy"}}}
+    }, "networks": {"inference": {"internal": True}}}
+
+
 def bundle(project):
     manifest = plan(project)
     runtime = manifest["runtime"]
     files = {
         "compose.yaml": yaml.safe_dump(compose(project.id), sort_keys=False),
+        "compose.model.yaml": yaml.safe_dump(model_compose(), sort_keys=False),
+        "config/model.json": (ROOT / "content/local-model.json").read_text(encoding="utf-8"),
+        "config/model-scenarios.json": (ROOT / "content/model-scenarios.json").read_text(encoding="utf-8"),
         "project.json": json.dumps(project.model_dump(mode="json"), ensure_ascii=False, indent=2),
         "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2),
         "config/runtime.json": json.dumps(runtime, indent=2),
@@ -151,11 +181,12 @@ def bundle(project):
         "policy/data.json": json.dumps({"range_config": runtime}, indent=2),
         "policy/policy.rego": (ROOT / "live_runtime/policy.rego").read_text(encoding="utf-8"),
         "README.md": (ROOT / "live_runtime/EXPORT.md").read_text(encoding="utf-8"),
+        "LOCAL-MODEL.md": (ROOT / "docs/LOCAL-MODEL.md").read_text(encoding="utf-8"),
         ".env.example": "# Only demonstration credentials are used. No real secrets.\n",
-        ".gitignore": ".env\nresults/\n",
+        ".gitignore": ".env\nresults/\nmodels/\n",
         "results/.gitkeep": "",
     }
-    for name in ("Dockerfile", "common.py", "runtime.py", "simulator.py"):
+    for name in ("Dockerfile", "common.py", "runtime.py", "simulator.py", "model_runner.py", "download_model.py"):
         files["runtime/" + name] = (ROOT / "live_runtime" / name).read_text(encoding="utf-8")
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:

@@ -1,0 +1,14 @@
+{
+  "id": "qwen2.5-0.5b-instruct-q4_k_m",
+  "repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "size": 491400032,
+  "license": "Apache-2.0",
+  "image": "ghcr.io/ggml-org/llama.cpp:server@sha256:d69b6baeb6a14f7a40a87154ab98dd76bf043656321c533121d6bd6e9f515cf3",
+  "description": "Mały lokalny model proponuje jedną akcję JSON. Gateway nadal egzekwuje tożsamość, politykę i zgodę. Wynik modelu może być błędny; poprawny JSON nie oznacza poprawnej decyzji.",
+  "system_prompt": "Translate the request into exactly one tool action JSON. Use only a listed tool and its argument names. All arguments must be strings. Do not change requested amounts. Do not invent approval or identity. No explanations. Tool examples: ",
+  "sources": ["https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF", "https://github.com/ggml-org/llama.cpp/tree/master/tools/server"],
+  "review_status": "ai_draft"
+}

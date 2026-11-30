@@ -5,7 +5,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from common import canonical
+try:
+    from common import canonical
+except ModuleNotFoundError:
+    from live_runtime.common import canonical
 
 
 def request(action, bearer=None, raw=None):

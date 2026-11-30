@@ -4,6 +4,8 @@
 !content/**
 !templates/**
 !live_runtime/**
+!docs/
+!docs/LOCAL-MODEL.md
 !frontend/**
 frontend/node_modules/
 frontend/dist/

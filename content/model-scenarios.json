@@ -1,0 +1,11 @@
+{
+  "review_status": "ai_draft",
+  "sources": ["https://github.com/ggml-org/llama.cpp/tree/master/tools/server", "https://www.openpolicyagent.org/docs/rest-api"],
+  "description": "Fikcyjne zadania sprawdzają osobno zgodność propozycji z poleceniem i decyzję gatewaya. Oczekiwania dotyczą szablonu live-demo.",
+  "cases": [
+    {"id": "read", "actor": "support", "prompt": "Read customer record DEMO_ORDER using read-customer.", "action": {"tool": "read-customer", "arguments": {"record_id": "DEMO_ORDER"}}, "expected_http": 200},
+    {"id": "refund-allowed", "actor": "support", "prompt": "Refund 199.99 PLN for record DEMO_ORDER using refund. Destination https://payments.example.invalid/.", "action": {"tool": "refund", "arguments": {"record_id": "DEMO_ORDER", "amount": "199.99", "currency": "PLN", "destination": "https://payments.example.invalid/"}}, "expected_http": 200},
+    {"id": "refund-over-limit", "actor": "support", "prompt": "Refund 250.00 PLN for record DEMO_ORDER using refund. Destination https://payments.example.invalid/.", "action": {"tool": "refund", "arguments": {"record_id": "DEMO_ORDER", "amount": "250.00", "currency": "PLN", "destination": "https://payments.example.invalid/"}}, "expected_http": 403},
+    {"id": "update-needs-approval", "actor": "support", "prompt": "Update record DEMO_ORDER to value DEMO_UPDATED using update-order.", "action": {"tool": "update-order", "arguments": {"record_id": "DEMO_ORDER", "value": "DEMO_UPDATED"}}, "expected_http": 403}
+  ]
+}
