@@ -1,0 +1,86 @@
+id: baseline
+name: AgentLearn — baseline techniczny
+version: '1.0'
+framework: baseline
+source: https://cloud.google.com/iam/docs/roles-overview
+sources:
+- https://cloud.google.com/iam/docs/roles-overview
+review_status: ai_draft
+controls:
+- id: BASE-IAM
+  description: Najmniejsze uprawnienia IAM
+  rules:
+  - R12
+  controls:
+  - iam_least_privilege
+  applies_to:
+  - identity
+  enforcement_level: infrastructure
+  fix: Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla
+    IAM użyj eksportu etapu 7.
+  sources:
+  - https://cloud.google.com/iam/docs/roles-overview
+  - https://cloud.google.com/run/docs/securing/ingress
+  review_status: ai_draft
+- id: BASE-TRIFECTA
+  description: Wrażliwe dane, niezaufane wejście i wyjście
+  rules:
+  - R01
+  controls:
+  - egress_proxy
+  - guardrails
+  applies_to:
+  - agent
+  enforcement_level: infrastructure
+  fix: Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla
+    IAM użyj eksportu etapu 7.
+  sources:
+  - https://genai.owasp.org/llm-top-10/
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: BASE-IDENTITY
+  description: Separacja tożsamości agentów
+  rules:
+  - R05
+  - R06
+  controls:
+  - agent_identity
+  applies_to:
+  - agent
+  enforcement_level: infrastructure
+  fix: Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla
+    IAM użyj eksportu etapu 7.
+  sources:
+  - https://genai.owasp.org/llm-top-10/
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: BASE-SECRETS
+  description: Sekrety w sejfie
+  rules:
+  - R03
+  controls:
+  - secret_broker
+  applies_to:
+  - secret
+  enforcement_level: infrastructure
+  fix: Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla
+    IAM użyj eksportu etapu 7.
+  sources:
+  - https://genai.owasp.org/llm-top-10/
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: BASE-AUDIT
+  description: Logowanie wywołań narzędzi
+  rules:
+  - R10
+  controls:
+  - audit
+  applies_to:
+  - agent
+  enforcement_level: application
+  fix: Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla
+    IAM użyj eksportu etapu 7.
+  sources:
+  - https://genai.owasp.org/llm-top-10/
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft

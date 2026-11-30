@@ -2,5 +2,6 @@
   "trivy": "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
   "syft": "anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
   "gitleaks": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
-  "cosign": "ghcr.io/sigstore/cosign/cosign:v2.6.2@sha256:57bd8f63e0207052ce8f70692c2f0e5950115b83bc1d0876fb0060e5ff8e7a8c"
+  "cosign": "ghcr.io/sigstore/cosign/cosign:v2.6.2@sha256:57bd8f63e0207052ce8f70692c2f0e5950115b83bc1d0876fb0060e5ff8e7a8c",
+  "checkov": "bridgecrew/checkov:3.2.495@sha256:4c2c3b67f09867ef2843a03d8ba82adf712eb93ea3584c1708c24ed584f6da17"
 }

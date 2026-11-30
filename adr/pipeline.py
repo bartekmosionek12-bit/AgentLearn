@@ -15,7 +15,7 @@ class Record(BaseModel):
 
 
 class Check(Record):
-    tool: Literal["trivy", "syft", "gitleaks", "cosign", "safeloadai"]
+    tool: Literal["trivy", "syft", "gitleaks", "cosign", "safeloadai", "checkov"]
     subject: str = Field(max_length=300)
     status: Literal["pass", "findings", "error", "no_input", "unsupported"]
     counts: dict[str, int] = Field(default_factory=dict, max_length=20)
@@ -30,13 +30,15 @@ class Report(Record):
     dirty: bool
     profile: str = Field(pattern=r"^[a-f0-9]{64}$")
     source_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
-    tools: dict[str, str] = Field(max_length=5)
+    tools: dict[str, str] = Field(max_length=6)
     checks: list[Check] = Field(min_length=5, max_length=100)
 
 
 def gate(report: Report) -> str:
     checks = report.checks
-    if {c.tool for c in checks} != {"trivy", "syft", "gitleaks", "cosign", "safeloadai"}:
+    if not {"trivy", "syft", "gitleaks", "cosign", "safeloadai"} <= {c.tool for c in checks}:
+        return "incomplete"
+    if "checkov" in report.tools and not any(c.tool == "checkov" for c in checks):
         return "incomplete"
     if any(c.status == "error" for c in checks):
         return "error"

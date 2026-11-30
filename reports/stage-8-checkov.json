@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "plan_sha256": "1be119adb6024f496036221a91f8761e6c66232d996a8b87db0dec7c18da752f",
+  "image": "bridgecrew/checkov:3.2.495@sha256:4c2c3b67f09867ef2843a03d8ba82adf712eb93ea3584c1708c24ed584f6da17",
+  "reported_version": "3.2.494",
+  "scan_status": "complete",
+  "checks": [
+    {
+      "check_id": "CKV_GCP_41",
+      "tf_address": "google_project_iam_member.am_editor",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_46",
+      "tf_address": "google_project_iam_member.am_editor",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_28",
+      "tf_address": "google_storage_bucket_iam_binding.am_reader",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_77",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_75",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_2",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_3",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_106",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_88",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV2_GCP_12",
+      "tf_address": "google_compute_firewall.am_public",
+      "status": "passed"
+    },
+    {
+      "check_id": "CKV_GCP_74",
+      "tf_address": "google_compute_subnetwork.am_subnet",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_26",
+      "tf_address": "google_compute_subnetwork.am_subnet",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_62",
+      "tf_address": "google_storage_bucket.am_data",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_29",
+      "tf_address": "google_storage_bucket.am_data",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_78",
+      "tf_address": "google_storage_bucket.am_data",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_114",
+      "tf_address": "google_storage_bucket.am_data",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_42",
+      "tf_address": "google_project_iam_member.am_editor",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_117",
+      "tf_address": "google_project_iam_member.am_editor",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV_GCP_49",
+      "tf_address": "google_project_iam_member.am_editor",
+      "status": "failed"
+    },
+    {
+      "check_id": "CKV2_GCP_18",
+      "tf_address": "google_compute_network.am_network",
+      "status": "failed"
+    }
+  ]
+}

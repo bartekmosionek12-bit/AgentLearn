@@ -1,0 +1,14 @@
+id: iso-42001
+name: ISO/IEC 42001
+version: TODO
+framework: placeholder
+source: https://www.iso.org/standard/81230.html
+sources:
+- https://www.iso.org/standard/81230.html
+review_status: ai_draft
+status: placeholder
+note: Szkielet bez treści frameworka. Część techniczna i ręczna lista kontrolna wymagają
+  osobnej zgody.
+technical_controls: []
+manual_checklist: []
+controls: []

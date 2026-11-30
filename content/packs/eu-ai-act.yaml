@@ -1,0 +1,14 @@
+id: eu-ai-act
+name: EU AI Act
+version: TODO
+framework: placeholder
+source: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+sources:
+- https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+review_status: ai_draft
+status: placeholder
+note: Szkielet bez treści frameworka. Część techniczna i ręczna lista kontrolna wymagają
+  osobnej zgody.
+technical_controls: []
+manual_checklist: []
+controls: []

@@ -20,6 +20,18 @@ def sample():
                        for tool in ("trivy", "syft", "gitleaks", "cosign", "safeloadai")]}
 
 
+def test_optional_checkov_gate_requires_complete_report():
+    data = sample()
+    data["tools"]["checkov"] = "TEST_pinned_image"
+    assert gate(Report.model_validate(data)) == "incomplete"
+    data["checks"].append({"tool": "checkov", "subject": "TEST_plan", "status": "findings", "note": "TEST"})
+    assert gate(Report.model_validate(data)) == "blocked"
+    data["checks"][-1]["status"] = "error"
+    assert gate(Report.model_validate(data)) == "error"
+    data["checks"][-1]["status"] = "pass"
+    assert gate(Report.model_validate(data)) == "pass"
+
+
 @pytest.mark.parametrize("status,expected", [("error", "error"), ("findings", "blocked"),
                          ("no_input", "incomplete"), ("unsupported", "incomplete"),
                          ("pass", "pass")])

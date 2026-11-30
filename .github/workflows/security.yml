@@ -33,6 +33,7 @@ jobs:
           .venv/bin/python -m scripts.security_pipeline
           --image adr-api:ci --compose data/live-demo/compose.yaml
           --models tests/fixtures/models
+          --terraform-plan tests/fixtures/terraform/TEST_gcp_plan.json
       - name: Preserve evidence even when the gate fails
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

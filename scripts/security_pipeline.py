@@ -106,6 +106,8 @@ def snapshot(destination):
 
 def run(args):
     tools = json.loads((ROOT / "pipeline/tools.json").read_text(encoding="utf-8"))
+    if not getattr(args, "terraform_plan", None):
+        tools.pop("checkov", None)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     run_id = uuid4().hex
@@ -250,6 +252,17 @@ def run(args):
                        "Brak wywołania safe_load i trybu deep.")
         attempt("safeloadai", "models", models)
 
+        if getattr(args, "terraform_plan", None):
+            def checkov_scan():
+                from scripts.checkov_scan import scan
+                report = scan(args.terraform_plan)
+                write(folder / "checkov.json", report.model_dump())
+                counts = {s: sum(c.status == s for c in report.checks) for s in ("passed", "failed", "skipped")}
+                status = "no_input" if report.scan_status != "complete" else "findings" if counts["failed"] else "unsupported" if counts["skipped"] else "pass"
+                record("checkov", "plan sha256:" + report.plan_sha256, status, counts,
+                       "Offline Terraform plan; polityki GCP, bez deklaracji pełnego pokrycia CIS. Raport bez fragmentów kodu i wartości.")
+            attempt("checkov", "Terraform plan", checkov_scan)
+
         def signing():
             keys = scratch / "keys"
             keys.mkdir(mode=0o777)
@@ -299,6 +312,7 @@ def main():
     parser.add_argument("--compose", type=Path)
     parser.add_argument("--project", type=Path, default=ROOT / "templates/live-demo.yaml")
     parser.add_argument("--models", type=Path, help="Directory containing only intended model files")
+    parser.add_argument("--terraform-plan", type=Path, help="Optional offline Terraform show JSON plan for Checkov")
     parser.add_argument("--output", type=Path, default=ROOT / "data/security-reports")
     parser.add_argument("--ca", type=Path, help="Optional trusted corporate CA PEM")
     return run(parser.parse_args())

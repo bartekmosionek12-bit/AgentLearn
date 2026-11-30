@@ -1,0 +1,163 @@
+id: owasp-agentic-2026
+name: OWASP Top 10 for Agentic Applications 2026
+version: '2026'
+framework: agentic
+source: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+sources:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+review_status: ai_draft
+controls:
+- id: ASI01
+  description: 'Techniczny zakres ASI01: Wrażliwe dane, niezaufane wejście i wyjście'
+  rules:
+  - R01
+  controls:
+  - egress_proxy
+  - guardrails
+  - human_approval
+  applies_to:
+  - agent
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI02
+  description: 'Techniczny zakres ASI02: Wrażliwe dane, niezaufane wejście i wyjście;
+    Niezaufane wejście i operacja wysokiego wpływu; Brak audytu wywołań narzędzi;
+    Ekspozycja agenta z narzędziem zapisu'
+  rules:
+  - R01
+  - R02
+  - R10
+  - R11
+  controls:
+  - audit
+  - egress_proxy
+  - guardrails
+  - human_approval
+  - limits
+  - segmentation
+  - tool_policy
+  applies_to:
+  - agent
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI03
+  description: 'Techniczny zakres ASI03: Sekret dostępny agentowi; Brak tożsamości
+    agenta; Współdzielona tożsamość agentów; Delegacja bez ograniczenia zakresu'
+  rules:
+  - R03
+  - R05
+  - R06
+  - R09
+  controls:
+  - agent_identity
+  - delegation_scope
+  - secret_broker
+  applies_to:
+  - agent
+  - secret
+  enforcement_level: infrastructure
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI04
+  description: 'Techniczny zakres ASI04: Niezweryfikowany łańcuch dostaw MCP'
+  rules:
+  - R04
+  controls:
+  - supply_chain
+  applies_to:
+  - mcp_server
+  enforcement_level: organizational
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI05
+  description: 'Techniczny zakres ASI05: Wykonanie kodu bez izolacji hosta'
+  rules:
+  - R08
+  controls:
+  - sandbox
+  applies_to:
+  - agent
+  enforcement_level: infrastructure
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI06
+  description: 'Techniczny zakres ASI06: Niezaufane wejście do pamięci długoterminowej'
+  rules:
+  - R07
+  controls:
+  - memory_provenance
+  applies_to:
+  - agent
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI07
+  description: 'Techniczny zakres ASI07: Delegacja bez ograniczenia zakresu'
+  rules:
+  - R09
+  controls:
+  - delegation_scope
+  applies_to:
+  - agent
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI08
+  description: 'Techniczny zakres ASI08: brak reguły w obecnym modelu; wymagany przegląd
+    ręczny.'
+  rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI09
+  description: 'Techniczny zakres ASI09: brak reguły w obecnym modelu; wymagany przegląd
+    ręczny.'
+  rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft
+- id: ASI10
+  description: 'Techniczny zakres ASI10: brak reguły w obecnym modelu; wymagany przegląd
+    ręczny.'
+  rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: application
+  fix: Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe
+    mechanizmy wdrażaj w aplikacji lub procesie.
+  sources:
+  - https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  review_status: ai_draft

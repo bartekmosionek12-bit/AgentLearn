@@ -227,6 +227,35 @@ async def terraform_compare(request: Request):
     return await run_in_threadpool(compare, before, after)
 
 
+@app.get("/packs")
+def pack_catalog():
+    from adr.packs import packs, NOTICE
+    return {"packs": list(packs().values()), "notice": NOTICE}
+
+
+@app.post("/packs/evaluate")
+async def pack_evaluate(request: Request):
+    from adr.models import Project
+    from adr.terraform import parse
+    from adr.checkov import CheckovReport
+    from adr.packs import evaluate
+    from starlette.concurrency import run_in_threadpool
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Pack request exceeds 1 MiB; use a smaller graph/report")
+    try:
+        body = parse(raw.decode("utf-8-sig"), MAX_BYTES)
+        if set(body) - {"project", "packs", "checkov"} or not isinstance(body.get("packs"), list) or not all(isinstance(x, str) for x in body["packs"]):
+            raise ValueError("Invalid pack request")
+        project = Project.model_validate(body["project"])
+        report = CheckovReport.model_validate(body["checkov"]) if body.get("checkov") is not None else None
+        return await run_in_threadpool(evaluate, project, body["packs"], report)
+    except (ValueError, KeyError, TypeError, RecursionError):
+        raise HTTPException(422, "Nieprawidłowy projekt, pack lub znormalizowany raport Checkov.") from None
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 
