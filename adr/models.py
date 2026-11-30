@@ -1,8 +1,11 @@
 from typing import Annotated, Literal, Union
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Id = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")]
+Provenance = Literal["manual", "tf_plan", "tf_state", "cai", "otel"]
+TfAddress = Annotated[str, Field(min_length=1, max_length=300)]
 
 
 class Strict(BaseModel):
@@ -81,6 +84,8 @@ class Human(Strict):
 class NodeBase(Strict):
     id: Id
     label: str = Field(min_length=1, max_length=160)
+    provenance: Provenance = "manual"
+    tf_address: TfAddress | None = None
 
 
 class ComputeNode(NodeBase):
@@ -142,6 +147,18 @@ Node = Annotated[Union[ComputeNode, ZoneNode, AgentNode, MCPNode, ToolNode, Data
                        SecretNode, IdentityNode, ServiceIdentityNode, ExternalNode, HumanNode], Field(discriminator="type")]
 
 
+class Observed(Strict):
+    count: int = Field(ge=1, le=10**12, strict=True)
+    first_seen: datetime
+    last_seen: datetime
+
+    @model_validator(mode="after")
+    def time_order(self):
+        if self.first_seen.tzinfo is None or self.last_seen.tzinfo is None or self.first_seen > self.last_seen:
+            raise ValueError("Observed timestamps require timezone and chronological order")
+        return self
+
+
 class Edge(Strict):
     id: Id
     type: Literal["runs_on", "calls", "reads", "writes", "receives_input_from",
@@ -149,6 +166,10 @@ class Edge(Strict):
     source: Id
     target: Id
     iam_roles: list[str] = Field(default_factory=list, max_length=100)
+    provenance: Provenance = "manual"
+    tf_address: TfAddress | None = None
+    tf_addresses: list[TfAddress] = Field(default_factory=list, max_length=200)
+    observed: Observed | None = None
     trust: Literal["trusted", "untrusted"] | None = None
     input_kind: Literal["authenticated_user", "anonymous_client", "internet_content", "document",
                         "tool_result", "other_agent"] | None = None
@@ -167,7 +188,7 @@ class Position(Strict):
 
 
 class ImportMetadata(Strict):
-    source: Literal["terraform"] = "terraform"
+    source: Literal["terraform", "cai", "otel"] = "terraform"
     kind: Literal["plan", "state"]
     sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     mapped: list[str] = Field(max_length=200)
@@ -176,7 +197,7 @@ class ImportMetadata(Strict):
 
 
 class Project(Strict):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.1"] = "1.1"
     id: Id
     name: str = Field(min_length=1, max_length=160)
     education: Education
@@ -185,6 +206,13 @@ class Project(Strict):
     controls: list[Attachment] = Field(default_factory=list, max_length=300)
     layout: dict[Id, Position] = Field(default_factory=dict, max_length=100)
     import_metadata: ImportMetadata | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_v1(cls, value):
+        if isinstance(value, dict) and value.get("schema_version") == "1.0":
+            return {**value, "schema_version": "1.1"}
+        return value
 
     @model_validator(mode="after")
     def validate_graph(self):

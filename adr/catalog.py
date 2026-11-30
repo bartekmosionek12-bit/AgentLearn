@@ -17,6 +17,8 @@ def catalog():
                 raise ValueError(f"Duplicate catalog ID: {item['id']}")
             if not item.get("sources") or item.get("review_status") not in {"ai_draft", "reviewed"}:
                 raise ValueError(f"Missing educational metadata: {path}")
+            if group == "controls" and item.get("enforcement_level") not in {"infrastructure", "application", "organizational"}:
+                raise ValueError(f"Missing enforcement level: {path}")
             items[item["id"]] = item
         result[group] = items
     result["frameworks"] = yaml.safe_load((ROOT / "content" / "frameworks.yaml").read_text(encoding="utf-8"))

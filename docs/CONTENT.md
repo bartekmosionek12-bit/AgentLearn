@@ -60,3 +60,17 @@ Każda lekcja powinna startować z co najmniej jednym wysokim ryzykiem i mieć s
 ## Rozszerzenie katalogu dla Terraforma
 
 `content/terraform.yaml` zawiera opisy i jawne mapowanie nazw ról IAM na relacje i typy zasobów. Wzorce ryzyka obsługują dodatkowo `contains_any` dla list, np. `attributes.roles`. Reguły R12–R14 opisują szerokie role IAM, sekret z egress i publiczny ingress. Mają źródła Google, status `ai_draft` i puste listy mapowań OWASP zamiast zgadywanych identyfikatorów. R01 obejmuje również bezpośrednie wyjście agenta. Etykiety i YAML importu są opisane w [TERRAFORM.md](TERRAFORM.md).
+
+## Miejsce egzekwowania kontrolek (Etap 7)
+
+Wszystkie 14 kontrolek wymagają `enforcement_level`; katalog odrzuca brak/nieznaną wartość. To klasyfikacja głównego mechanizmu, nie dowód wdrożenia.
+
+- infrastructure: agent_identity, iam_least_privilege, segmentation, egress_proxy, sandbox, secret_broker — infrastruktura tożsamości, IAM, sieć, izolacja i broker.
+- application: human_approval, tool_policy, guardrails, memory_provenance, delegation_scope, limits, audit — logika i zdarzenia aplikacji/gatewaya.
+- organizational: supply_chain — proces przypinania, weryfikacji i dopuszczania dostaw; może być technicznie realizowany przez CI, lecz nie wynika z samego nadania IAM.
+
+Audit ma komponent infrastrukturalny (transport, retencja, magazyn), ale w tym modelu dotyczy logowania semantycznych wywołań narzędzi. Dlatego główna klasyfikacja to application; Terraform sam nie doda brakujących zdarzeń aplikacji. Klasyfikacja nie zamienia dotychczasowego statusu implemented/not_implemented laboratorium.
+
+Eksport IAM i opisy ograniczeń znajdują się w `content/terraform-fixes.yaml`. Sieć, Model Armor i PAM są jedynie kierunkami dalszych prac, bez generowania kodu.
+
+Źródła: https://www.openpolicyagent.org/docs/rest-api, https://cloud.google.com/iam/docs/roles-overview. `review_status: ai_draft`.

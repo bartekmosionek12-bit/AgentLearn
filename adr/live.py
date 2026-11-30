@@ -58,6 +58,16 @@ def plan(project):
                  "detail": profile["controls"].get(c.control, profile["unsupported"].get(c.control, "Unsupported"))}
                 for c in project.controls]
     body = project.model_dump(mode="json")
+    # Preserve the runtime contract fingerprint when 1.0 projects gain only default metadata.
+    if all(n["provenance"] == "manual" and n["tf_address"] is None for n in body["nodes"]) and all(
+        e["provenance"] == "manual" and e["tf_address"] is None and not e["tf_addresses"] and e["observed"] is None for e in body["edges"]
+    ):
+        body["schema_version"] = "1.0"
+        for item in body["nodes"] + body["edges"]:
+            item.pop("provenance", None)
+            item.pop("tf_address", None)
+            item.pop("tf_addresses", None)
+            item.pop("observed", None)
     # Additive import metadata must not change fingerprints of pre-import projects.
     if body.get("import_metadata") is None:
         body.pop("import_metadata", None)

@@ -11,3 +11,4 @@ sources:
 - https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - https://genai.owasp.org/llm-top-10/
 review_status: ai_draft
+enforcement_level: infrastructure

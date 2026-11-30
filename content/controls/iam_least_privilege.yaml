@@ -9,3 +9,4 @@ targets:
 sources:
 - https://cloud.google.com/iam/docs/roles-overview
 review_status: ai_draft
+enforcement_level: infrastructure

@@ -114,3 +114,17 @@ Etap 4 nie zmienia schematu Project 1.0. Tworzy osobny, jawnie ograniczony profi
 Importer dodaje `identity` (konto usługi z `principal` i listą `roles`), opcjonalne `iam_roles` na krawędzi i `import_metadata` projektu (plan/stan, hash wejścia, mapped/unmapped, ostrzeżenia). Starsze projekty pozostają poprawne bez tych pól. Relacja `authenticates_via` dopuszcza host/proces → konto usługi; konto nie jest hostem i nie jest celem `runs_on`. `reads`/`writes` mogą pochodzić również od tożsamości, hosta lub MCP; `calls` może wskazywać usługę/host przy odwzorowaniu IAM. Wykonawczy profil demonstracyjny nadal wymaga jawnych narzędzi.
 
 Pochodzenie opisuje źródło importu, nie aktualność grafu po edycji. `iam_roles` zachowuje źródłowe nazwy ról na połączonych relacjach. R12 analizuje listę ról tożsamości, więc usunięcie szerokiej roli w edytorze zmienia analizę. Nie importujemy wartości sekretów; `demo_value` ma wyłącznie stały znacznik DEMO. Pełny format i ograniczenia: [TERRAFORM.md](TERRAFORM.md).
+
+## Schemat 1.1 — migracja i pochodzenie (Etap 7)
+
+`Project.schema_version` ma obecnie wartość `1.1`. Odczyt dokumentu `1.0` migruje go w pamięci, bez zmiany semantyki grafu; nowe pola otrzymują wartości domyślne. Zapis i eksport zwracają `1.1`. Nie ma masowej modyfikacji zapisów SQLite; starszy projekt migruje się przy odczycie. Nieznane wersje są odrzucane.
+
+Każdy NodeBase i Edge ma `provenance`: manual (domyślnie), tf_plan, tf_state, cai lub otel, oraz opcjonalny `tf_address` (1–300 znaków). `origin` w MCP nadal oznacza own/registry. Import Terraform przypisuje rodzaj źródła wszystkim odwzorowanym i wywnioskowanym elementom; syntetyczny Internet/klient nie ma adresu zasobu. Relacje dodane tylko przez YAML są manual.
+
+Jedna krawędź może wynikać z kilku zasobów IAM oraz referencji usługi. `tf_address` wskazuje główne źródło, preferując IAM, a dodatkowe `tf_addresses` (do 200 adresów) zachowuje wszystkie źródła scalonej relacji. Pole jest potrzebne, ponieważ graf zabrania duplikatów tego samego typu/source/target. Role i adresy są zbiorami źródeł relacji, nie pełną tabelą role→nadanie. Ręczna zmiana wymaga przejrzenia źródeł; eksporter nie usuwa nic automatycznie.
+
+`Edge.observed` jest opcjonalnym obiektem: `count` (dodatnia liczba całkowita do 10^12), `first_seen`, `last_seen` (daty z jawną strefą, w kolejności chronologicznej). To przygotowanie schematu dla etapu 9, bez importera OTel. ImportMetadata.source dopuszcza terraform/cai/otel; dotychczasowa semantyka kind plan/state pozostaje dla istniejącego importera. Właściwy kontrakt metadanych nowych importerów zostanie dopracowany w ich etapach.
+
+Domyślne pola nowego schematu są pomijane wyłącznie przy obliczaniu starego fingerprintu wykonawczego, aby migracja nie unieważniała istniejącego laboratorium. Niedomyślne provenance/adresy/observed uczestniczą w fingerprintcie. Kontrolki i reguły ryzyka zachowują dotychczasową semantykę.
+
+Źródła: https://developer.hashicorp.com/terraform/internals/json-format. `review_status: ai_draft`.

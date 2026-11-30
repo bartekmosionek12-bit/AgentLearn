@@ -160,17 +160,24 @@ def import_terraform(text, annotation_text=""):
     def node(address, suffix, type_, attributes, label=None):
         key = uid(address + ":" + suffix)
         nodes[key] = {"id": key, "type": type_, "label": (label or address)[-160:],
+                      "provenance": "tf_" + kind, "tf_address": address if address in resources else None,
                       "attributes": attributes}
         node_map.setdefault(address, {})[suffix] = key
         return key
 
-    def edge(type_, source, target, role=None, **extra):
+    def edge(type_, source, target, role=None, provenance=None, **extra):
         if source == target:
             return
         key = uid(type_ + source + target)
         if key not in edges:
             edges[key] = {"id": key, "type": type_, "source": source, "target": target,
+                          "provenance": provenance or "tf_" + kind, "tf_address": None, "tf_addresses": [],
                           "iam_roles": [], **extra}
+        if provenance != "manual" and address in resources:
+            if address not in edges[key]["tf_addresses"]:
+                edges[key]["tf_addresses"].append(address)
+            if edges[key]["tf_address"] is None or role:
+                edges[key]["tf_address"] = address
         if role and role not in edges[key]["iam_roles"]:
             edges[key]["iam_roles"].append(role)
 
@@ -396,7 +403,7 @@ def import_terraform(text, annotation_text=""):
         return result
     for link in ann.links:
         extra = {"trust": link.trust, "input_kind": link.input_kind} if link.relation == "receives_input_from" else {}
-        edge(link.relation, endpoint(link.source), endpoint(link.target), **extra)
+        edge(link.relation, endpoint(link.source), endpoint(link.target), provenance="manual", **extra)
     for address, settings in semantics.items():
         for control in settings.controls:
             target = endpoint(address)
