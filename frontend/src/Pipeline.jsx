@@ -23,7 +23,7 @@ export function Pipeline({project}) {
     {data?.state==='invalid'&&<p role="alert">Raport jest uszkodzony lub ma nieobsługiwany format. Wynik nie jest zaliczony.</p>}
     {report&&<>
       <div className={`pipeline-gate gate-${data.gate}`}><strong>{gates[data.gate]}</strong><span>{new Date(report.created_at).toLocaleString('pl-PL')}</span></div>
-      <div className="pipeline-overview">{['trivy','syft','gitleaks','cosign','safeloadai'].map(tool=>{
+      <div className="pipeline-overview">{['trivy','syft','gitleaks','cosign','safeloadai',...(report.tools.checkov?['checkov']:[])].map(tool=>{
         const rows=report.checks.filter(c=>c.tool===tool);
         const status=['error','findings','unsupported','no_input','pass'].find(s=>rows.some(c=>c.status===s));
         return <div key={tool} className={`status-${status}`}><b>{tool==='safeloadai'?'SafeLoadAI':tool}</b><span>{labels[status]||'Brak kontroli'}</span><small>kontrole: {rows.length}</small></div>;

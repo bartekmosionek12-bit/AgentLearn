@@ -22,10 +22,12 @@ test('Terraform plan preview, graph risks, IAM roles and saved provenance',async
   await page.getByTestId('node-'+uid('google_service_account.am_agent:identity')).click();
   await expect(page.getByLabel('Role IAM',{exact:true})).toHaveValue(/roles\/editor/);
   await page.screenshot({path:path.resolve('../reports/screenshots/terraform-graph.jpg'),type:'jpeg',quality:85});
+  const savedResponse=page.waitForResponse(r=>r.request().method()==='PUT' && r.url().includes('/projects/'));
   await page.getByRole('button',{name:'Zapisz projekt',exact:true}).click();
+  const savedId=new URL((await savedResponse).url()).pathname.split('/').pop();
   await page.getByRole('button',{name:'Nowy',exact:true}).click();
   await page.getByRole('button',{name:'Otwórz',exact:true}).click();
-  await page.getByRole('button',{name:'Otwórz zapisany: Terraform / plan'}).click();
+  await page.getByRole('button',{name:'Otwórz zapisany: Terraform / plan'}).filter({hasText:savedId}).click();
   await expect(page.getByRole('button',{name:'Źródło: plan Terraform'})).toBeVisible();
   await page.getByRole('button',{name:'Źródło: plan Terraform'}).click();
   await expect(page.getByRole('dialog')).toContainText('Unmapped');

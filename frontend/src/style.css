@@ -18,3 +18,7 @@
  .terraform-import .terraform-report{padding:16px 0}.terraform-report li{margin-bottom:8px}
  .terraform-report code{font-size:11px;overflow-wrap:anywhere}.terraform-report details{margin:14px 0}
  .project-title .import-badge{display:block;font-size:10px;padding:1px 5px;color:#5651a0;background:#eeedff;border:0;margin:2px 0}
+
+.pack-choice { display:flex; gap:8px; align-items:flex-start; margin:12px 0; font-size:13px; }
+.pack-choice input { width:auto; flex-shrink:0; }
+.analysis-tabs { flex-wrap:wrap; }
