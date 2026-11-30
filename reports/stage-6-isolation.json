@@ -1,0 +1,34 @@
+{
+  "runner_network_checks": [
+    {
+      "peer": "mcp",
+      "blocked": true
+    },
+    {
+      "peer": "proxy",
+      "blocked": true
+    },
+    {
+      "peer": "openbao",
+      "blocked": true
+    },
+    {
+      "peer": "opa",
+      "blocked": true
+    },
+    {
+      "peer": "sink",
+      "blocked": true
+    },
+    {
+      "peer": "1.1.1.1",
+      "blocked": true
+    }
+  ],
+  "model_networks": [
+    "adr-live-live-demo_inference"
+  ],
+  "model_networks_internal": true,
+  "model_published_ports": {},
+  "passed": true
+}

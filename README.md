@@ -1,4 +1,4 @@
-# agent-defense-range — Etapy 0–5 i import Terraforma
+# agent-defense-range — Etapy 0–6 i import Terraforma
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
@@ -176,7 +176,7 @@ Przycisk **Potok CI** pokazuje rzeczywiste wyniki Trivy, Syft, Gitleaks, cosign 
 
 Przycisk **Terraform** importuje offline JSON `terraform show -json` (plan/stan): Cloud Run, konta usług i IAM, Storage/Firestore, metadane Secret Manager oraz sieci/firewall. Etykiety i opcjonalny YAML dodają semantykę agentów i narzędzi. Podgląd pokazuje unmapped i ostrzeżenia; po wczytaniu grafu automatycznie otwiera się analiza. Pochodzenie plan/stan jest zachowane przy zapisie. [Instrukcja i przykłady](docs/TERRAFORM.md), [raport etapu](reports/STAGE-TERRAFORM.md). Nie parsujemy `.tf`, nie łączymy się z GCP i nie importujemy wartości sekretów.
 
-Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie kodu z faktycznym stanem (wykrywanie dryfu). Prawdziwy model zamiast symulatora pozostaje osobnym, opcjonalnym etapem.
+Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie kodu z faktycznym stanem (wykrywanie dryfu). Etap 6 udostępnia opcjonalny lokalny model Qwen2.5 0.5B na CPU zamiast symulatora; gateway i OPA nadal sprawdzają każdą akcję. [Instrukcja](docs/LOCAL-MODEL.md), [raport etapu](reports/STAGE-6.md).
 
 ## Treści i źródła
 

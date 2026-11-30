@@ -46,3 +46,13 @@ W ciągu 60 sekund ponów dokładnie tę samą akcję pod tą samą tożsamości
 Zatrzymanie: `docker compose down`. Po restarcie efemerycznego OpenBao uruchom `docker compose up -d --force-recreate --wait`, aby ponownie wykonać bootstrap. Wolumen evidence zachowuje dziennik, zgody i liczniki. Polecenie `docker compose down -v` usuwa także dowody **tego wygenerowanego laboratorium**; użyj tylko jeśli chcesz je skasować. Nie uruchamiaj dwóch eksportów naraz na porcie 8010.
 
 Źródła i status `ai_draft` są w `manifest.json`. Zmiany w projekcie wymagają nowego eksportu; istniejące laboratorium nie synchronizuje się automatycznie z edytorem.
+# Opcjonalny lokalny model (Etap 6)
+
+Instrukcja: `LOCAL-MODEL.md`. Po rozpakowaniu ZIP do katalogu na hoście:
+
+```powershell
+python runtime/download_model.py
+docker compose -f compose.yaml -f compose.model.yaml --profile model run --build --rm model-runner
+```
+
+Model Qwen2.5 0.5B na CPU proponuje akcje, które sprawdza ten sam gateway i OPA. Scenariusze domyślne dotyczą `live-demo`. Raport: `results/model-report.json`. Brak prawdziwych płatności, poczty i wykonania kodu; pobranie wag wymaga internetu, inferencja jest lokalna. Uruchomienie standardowego Compose nadal korzysta z symulatora.

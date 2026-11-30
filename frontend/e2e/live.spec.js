@@ -24,3 +24,19 @@ test('export previews unsupported controls and downloads a portable ZIP',async({
   await page.getByRole('button',{name:'Tryb na żywo',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('requires 1–16 agents');
 });
+
+
+test('local model export explains provenance and isolated execution',async({page,request})=>{
+  await page.goto('/');
+  const project=await (await request.get('/templates/live-demo')).json();
+  await page.getByTestId('import-file').setInputFiles({name:'live-demo.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});
+  await page.getByRole('button',{name:'Tryb na żywo',exact:true}).click();
+  const info=page.getByTestId('local-model-info');
+  await expect(info).toContainText('Qwen2.5 0.5B');
+  await expect(info).toContainText('results/model-report.json');
+  await info.getByText('Pochodzenie modelu',{exact:true}).click();
+  await expect(info).toContainText('74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db');
+  await info.getByText('Pochodzenie modelu',{exact:true}).click();
+  await info.scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.resolve('../reports/screenshots/stage-6-model.jpg'),type:'jpeg',quality:85});
+});

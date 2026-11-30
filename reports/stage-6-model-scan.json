@@ -1,0 +1,98 @@
+{
+  "path": "/model.gguf",
+  "file_name": "model.gguf",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "size": 491400032,
+  "file_format": "gguf",
+  "verdict": "CLEAN",
+  "reasons": [
+    "data-only format, no code on load"
+  ],
+  "layers": [
+    {
+      "name": "static",
+      "verdict": "CLEAN",
+      "ran": true,
+      "reasons": [],
+      "evidence": [],
+      "timings_ms": {
+        "total": 344.5
+      },
+      "details": {
+        "schema_version": "1.1",
+        "file_name": "model.gguf",
+        "file_format": "gguf",
+        "opcodes": [],
+        "opcode_counts": {},
+        "flagged_opcodes": [],
+        "suspicious_imports": [],
+        "unknown_imports": [],
+        "imports": [],
+        "suspicious_strings": [],
+        "static_risk": "clean",
+        "reasons": [],
+        "notes": [
+          "data-only format, no code on load (gguf / llama.cpp)"
+        ],
+        "error": null,
+        "tool_errors": [],
+        "evidence": [],
+        "pickle_count": 0,
+        "unverifiable": {},
+        "getattr_malicious": [],
+        "trailing": null,
+        "embedded_keras": [],
+        "dill_code": [],
+        "code_malicious": [],
+        "cleared": [],
+        "profile": null,
+        "data_only": true,
+        "data_format": {
+          "version": 3,
+          "tensors": 291,
+          "keys": 26,
+          "alignment": 32,
+          "big_endian": false
+        },
+        "views": [
+          {
+            "format": "gguf",
+            "start": 0,
+            "end": 491400032,
+            "loader": "gguf / llama.cpp (magic at offset 0)"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": []
+    },
+    {
+      "name": "emulation",
+      "verdict": "CLEAN",
+      "ran": false,
+      "reasons": [
+        "nothing to emulate: the format runs no code on load"
+      ],
+      "evidence": [],
+      "timings_ms": {},
+      "details": {},
+      "findings": [],
+      "errors": []
+    }
+  ],
+  "timings_ms": {
+    "static": 344.5,
+    "emulation": 0.0,
+    "total": 2874.3
+  },
+  "version": "0.11.1",
+  "schema_version": "3.0",
+  "findings": [],
+  "category": null,
+  "override": null,
+  "options": [],
+  "cleared": [],
+  "status": "ok",
+  "error": null,
+  "errors": []
+}
