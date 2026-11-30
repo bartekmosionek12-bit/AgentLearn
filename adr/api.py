@@ -198,6 +198,35 @@ async def terraform_import(request: Request):
                             "poprawne adnotacje i graf do 100 węzłów / 300 krawędzi.") from None
 
 
+@app.post("/terraform/fixes")
+async def terraform_fixes(request: Request):
+    from adr.terraform_fixes import generate
+    from starlette.concurrency import run_in_threadpool
+    project = await project_body(request)
+    return await run_in_threadpool(generate, project)
+
+
+@app.post("/terraform/compare")
+async def terraform_compare(request: Request):
+    from adr.models import Project
+    from adr.terraform import parse
+    from adr.terraform_fixes import compare
+    from starlette.concurrency import run_in_threadpool
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Comparison exceeds 1 MiB; use smaller projects")
+    try:
+        body = parse(raw.decode("utf-8-sig"), MAX_BYTES)
+        if set(body) != {"before", "after"}:
+            raise ValueError("Expected two projects")
+        before, after = Project.model_validate(body["before"]), Project.model_validate(body["after"])
+    except (ValueError, TypeError, RecursionError):
+        raise HTTPException(422, "Invalid before/after projects") from None
+    return await run_in_threadpool(compare, before, after)
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

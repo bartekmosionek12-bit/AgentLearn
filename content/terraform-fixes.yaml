@@ -1,0 +1,20 @@
+id: terraform-iam-fixes
+title: Poprawki IAM do przeglądu
+description: Osobny plik z propozycjami addytywnych nadań. Nie wdraża zmian ani nie usuwa szerokich ról.
+why: IAM member zachowuje pozostałych członków roli. IAM policy zastępuje politykę, a IAM binding zarządza członkami danej roli; mogą odebrać dostęp. Nie generujemy tych dwóch typów. Przed dodaniem member sprawdź istniejące policy/binding dla tej samej roli, aby uniknąć konfliktu zarządzania.
+limitations: Propozycje wynikają z relacji grafu, nie z obserwacji używanych uprawnień. ObjectCreator pozwala tworzyć nowe obiekty, nie aktualizować ani usuwać istniejących. Dodanie węższej roli nie odbiera szerszej. Zawężenie wykonaj ręcznie w swoim kodzie i zweryfikuj nowy plan oraz wymagania aplikacji.
+next_steps: Sieć, ingress, egress, Model Armor i PAM (JIT) są odłożone. Przed implementacją trzeba sprawdzić dostępność zasobów w aktualnej dokumentacji providera Google.
+review_status: ai_draft
+sources:
+- https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/storage_bucket_iam
+- https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/cloud_run_v2_service_iam
+- https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/secret_manager_secret_iam
+- https://developer.hashicorp.com/terraform/cli/commands/validate
+grants:
+  google_storage_bucket:
+    reads: {role: roles/storage.objectViewer, resource: google_storage_bucket_iam_member}
+    writes: {role: roles/storage.objectCreator, resource: google_storage_bucket_iam_member}
+  google_secret_manager_secret:
+    reads: {role: roles/secretmanager.secretAccessor, resource: google_secret_manager_secret_iam_member}
+  google_cloud_run_v2_service:
+    calls: {role: roles/run.invoker, resource: google_cloud_run_v2_service_iam_member}

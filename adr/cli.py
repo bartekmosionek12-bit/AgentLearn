@@ -9,7 +9,7 @@ from adr.io import dumps, load
 
 def main():
     parser = argparse.ArgumentParser(description="Agent Defense Range — lokalna analiza grafu")
-    parser.add_argument("command", choices=["analyze", "validate", "convert", "live-export", "terraform-import"])
+    parser.add_argument("command", choices=["analyze", "validate", "convert", "live-export", "terraform-import", "terraform-fixes"])
     parser.add_argument("project", type=Path)
     parser.add_argument("--format", choices=["json", "markdown", "yaml"], default="json")
     parser.add_argument("--output", type=Path)
@@ -33,6 +33,21 @@ def main():
             print("Imported Terraform " + result["report"]["kind"] + "; inspect warnings before relying on analysis")
             return 0
         project = load(args.project)
+        if args.command == "terraform-fixes":
+            from adr.terraform_fixes import generate
+            result = generate(project)
+            if args.output is None:
+                raise ValueError("terraform-fixes requires --output NEW_FILE.tf; existing files are never overwritten")
+            if args.import_report and args.import_report.exists():
+                raise ValueError("Report already exists; choose a new path")
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(result["code"])
+            if args.import_report:
+                with args.import_report.open("x", encoding="utf-8") as stream:
+                    json.dump(result, stream, ensure_ascii=False, indent=2)
+            print("Created separate IAM suggestions; review manual changes and validate a new plan")
+            return 0
         if args.command == "live-export":
             from adr.live import bundle
             if args.output is None:
