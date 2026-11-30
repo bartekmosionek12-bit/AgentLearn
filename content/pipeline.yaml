@@ -9,3 +9,4 @@ sources:
   - https://docs.sigstore.dev/cosign/signing/signing_with_blobs/
   - https://github.com/gitleaks/gitleaks
   - https://github.com/bartekmosionek12-bit/Sandbox
+  - https://www.checkov.io/7.Scan%20Examples/Terraform%20Plan%20Scanning.html

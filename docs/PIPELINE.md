@@ -46,7 +46,13 @@ Dashboard nie wykonuje kryptografii; ufa lokalnemu plikowi po walidacji schematu
 
 `.github/workflows/security.yml` buduje obrazy aplikacji, eksportowanego laboratorium i skanera; nie startuje usług ani nie publikuje obrazów. Potok uruchamia się na PR lub ręcznie. Bramka niezaliczona powoduje czerwony job, ale dowody są zachowywane jako artefakt przez 7 dni. Akcje są przypięte do SHA, checkout bez utrwalonych credentials, uprawnienia tylko contents:read. Nie wymaga sekretów ani OIDC. Przed użyciem na prywatnym projekcie sprawdź, czy udostępnianie SBOM i metadanych zależności odbiorcom artefaktów CI jest zamierzone.
 
-Nie skonfigurowano zdalnego repozytorium dla tego projektu, więc workflow nie został uruchomiony na GitHub. Lokalny przebieg używa tego samego skryptu.
+Repozytorium zdalne: `bartekmosionek12-bit/AgentLearn`. Zmieniony workflow etapu 8 nie został jeszcze zweryfikowany na GitHub. Lokalny przebieg używa tego samego skryptu.
+
+## Opcjonalny Checkov (Etap 8)
+
+Dodaj `--terraform-plan tests/fixtures/terraform/TEST_gcp_plan.json` do polecenia potoku. Workflow zawiera tę opcję. Checkov jest przypięty tagiem i digestem w `pipeline/tools.json`, działa bez sieci na tym samym JSON planu co importer. Bez opcji nie jest deklarowany jako wykonany skaner. Gdy jest deklarowany, brak wyniku, błąd, pominięcia lub niezaliczone kontrole blokują bramkę. Znormalizowany `checkov.json` i jego hash trafiają do podpisanego manifestu; nie zapisujemy fragmentów planu ani wartości zasobów. Pełny potok nadal podlega pozostałym kontrolom i ich znaleziskom.
+
+Samodzielny skan, import raportu do grafu oraz ograniczenia pokrycia CIS opisuje [PACKS.md](PACKS.md). W etapie 8 wykonano rzeczywisty samodzielny skan Checkov; nie powtarzano pełnego skanu wszystkich obrazów Trivy/Syft.
 
 ## Źródła i przegląd
 

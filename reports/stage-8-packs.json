@@ -1,0 +1,2150 @@
+{
+  "packs": [
+    {
+      "id": "baseline",
+      "name": "AgentLearn — baseline techniczny",
+      "version": "1.0",
+      "controls": [
+        {
+          "id": "BASE-IAM",
+          "description": "Najmniejsze uprawnienia IAM",
+          "rules": [
+            "R12"
+          ],
+          "controls": [
+            "iam_least_privilege"
+          ],
+          "applies_to": [
+            "identity"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla IAM użyj eksportu etapu 7.",
+          "sources": [
+            "https://cloud.google.com/iam/docs/roles-overview",
+            "https://cloud.google.com/run/docs/securing/ingress"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "fcfe3291180ef85e",
+              "rule_id": "R12",
+              "title": "Szeroka rola IAM konta usługi",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-4514016b416d205d4d3b"
+                ],
+                "edges": []
+              },
+              "why": "Zaimportowane konto ma rolę owner/editor lub wybraną szeroką rolę administracyjną. To sygnał do przeglądu zakresu, nie pełne wyliczenie efektywnych uprawnień.",
+              "limitations": "Model deklaratywny. Nie uwzględnia dziedziczenia IAM, deny policies ani pełnej analizy routingu GCP. Brak znaleziska nie potwierdza bezpieczeństwa.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "iam_least_privilege",
+                      "target": "tf-4514016b416d205d4d3b",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "iam_least_privilege",
+                      "target": "tf-4514016b416d205d4d3b",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [],
+                "llm": [],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://cloud.google.com/iam/docs/roles-overview",
+                "https://cloud.google.com/run/docs/securing/ingress"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 1,
+          "nodes": [
+            "tf-4514016b416d205d4d3b"
+          ],
+          "edges": [],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "iam_least_privilege",
+              "enforcement_level": "infrastructure",
+              "instruction": "Zastąp role owner/editor i szerokie role administracyjne rolami wymaganymi do zadania. Kontrolka jest deklaracją przeglądu, nie zmianą w GCP."
+            }
+          ]
+        },
+        {
+          "id": "BASE-TRIFECTA",
+          "description": "Wrażliwe dane, niezaufane wejście i wyjście",
+          "rules": [
+            "R01"
+          ],
+          "controls": [
+            "egress_proxy",
+            "guardrails"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla IAM użyj eksportu etapu 7.",
+          "sources": [
+            "https://genai.owasp.org/llm-top-10/",
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "556354afff1894ad",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-05a9014ca7ae1caedbe2",
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-3654190814744d5c7ae6",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            },
+            {
+              "id": "c4722addc7704d04",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f",
+                  "tf-f05043179add5afb960e"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-b4396ecd2bb9d8500550",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 2,
+          "nodes": [
+            "tf-05a9014ca7ae1caedbe2",
+            "tf-198171d00ff4955eddaa",
+            "tf-8393163e48fc068baae4",
+            "tf-e5887573456866dc009f",
+            "tf-f05043179add5afb960e"
+          ],
+          "edges": [
+            "tf-23b3e14efbc5fd979bca",
+            "tf-3654190814744d5c7ae6",
+            "tf-b4396ecd2bb9d8500550",
+            "tf-b679d71c1fabf835e0cf"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "egress_proxy",
+              "enforcement_level": "infrastructure",
+              "instruction": "Ogranicza połączenia do jawnie zatwierdzonych hostów i odbiorców; filtr działa poza agentem."
+            },
+            {
+              "control": "guardrails",
+              "enforcement_level": "application",
+              "instruction": "Warstwa heurystyk wykrywa podejrzane instrukcje oraz dane chronione; działa jako dodatkowy sygnał, nie granica uprawnień."
+            }
+          ]
+        },
+        {
+          "id": "BASE-IDENTITY",
+          "description": "Separacja tożsamości agentów",
+          "rules": [
+            "R05",
+            "R06"
+          ],
+          "controls": [
+            "agent_identity"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla IAM użyj eksportu etapu 7.",
+          "sources": [
+            "https://genai.owasp.org/llm-top-10/",
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "satisfied",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak aktywnego dopasowania w ograniczonym zakresie modelu; nie jest to dowód egzekwowania.",
+          "fixes": [
+            {
+              "control": "agent_identity",
+              "enforcement_level": "infrastructure",
+              "instruction": "Tożsamość unikalna dla agenta, token o krótkim czasie życia i wąskim audience; brak współdzielenia tokenów."
+            }
+          ]
+        },
+        {
+          "id": "BASE-SECRETS",
+          "description": "Sekrety w sejfie",
+          "rules": [
+            "R03"
+          ],
+          "controls": [
+            "secret_broker"
+          ],
+          "applies_to": [
+            "secret"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla IAM użyj eksportu etapu 7.",
+          "sources": [
+            "https://genai.owasp.org/llm-top-10/",
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "51c7655df7344699",
+              "rule_id": "R03",
+              "title": "Sekret dostępny agentowi",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-6cbad4f97d0029891b75",
+                  "tf-8393163e48fc068baae4"
+                ],
+                "edges": [
+                  "tf-4bfb47d13dcd80c0fe11"
+                ]
+              },
+              "why": "Jawna krawędź odczytu sekretu oznacza, że agent może poznać jego wartość. Samo przeniesienie wartości do sejfu bez odebrania odczytu nie wystarcza.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "secret_broker",
+                      "target": "tf-6cbad4f97d0029891b75",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "secret_broker",
+                      "target": "tf-6cbad4f97d0029891b75",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI03:2026"
+                ],
+                "llm": [
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 1,
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-8393163e48fc068baae4"
+          ],
+          "edges": [
+            "tf-4bfb47d13dcd80c0fe11"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "secret_broker",
+              "enforcement_level": "infrastructure",
+              "instruction": "Broker wykonuje uwierzytelnienie poza kontekstem agenta; sekret nie jest przekazywany agentowi ani jego procesowi."
+            }
+          ]
+        },
+        {
+          "id": "BASE-AUDIT",
+          "description": "Logowanie wywołań narzędzi",
+          "rules": [
+            "R10"
+          ],
+          "controls": [
+            "audit"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "application",
+          "fix": "Sprawdź dowody reguł i ich opcje zabezpieczeń; sam pack nie wdraża zmian. Dla IAM użyj eksportu etapu 7.",
+          "sources": [
+            "https://genai.owasp.org/llm-top-10/",
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "ba4349bd0630b893",
+              "rule_id": "R10",
+              "title": "Brak audytu wywołań narzędzi",
+              "status": "open",
+              "severity": "medium",
+              "baseline_severity": "medium",
+              "path": {
+                "nodes": [
+                  "tf-8393163e48fc068baae4",
+                  "tf-9d5d67e18280edfde31b"
+                ],
+                "edges": [
+                  "tf-9fabfabdf30853b5b9a9"
+                ]
+              },
+              "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM06:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 1,
+          "nodes": [
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b"
+          ],
+          "edges": [
+            "tf-9fabfabdf30853b5b9a9"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "audit",
+              "enforcement_level": "application",
+              "instruction": "Zewnętrzny dziennik zapisuje tożsamość, nazwę narzędzia, decyzję polityki, zgodę i wynik; redaguje dane wrażliwe."
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "unsatisfied": 4,
+        "satisfied": 1
+      },
+      "placeholder": false
+    },
+    {
+      "id": "owasp-agentic-2026",
+      "name": "OWASP Top 10 for Agentic Applications 2026",
+      "version": "2026",
+      "controls": [
+        {
+          "id": "ASI01",
+          "description": "Techniczny zakres ASI01: Wrażliwe dane, niezaufane wejście i wyjście",
+          "rules": [
+            "R01"
+          ],
+          "controls": [
+            "egress_proxy",
+            "guardrails",
+            "human_approval"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "556354afff1894ad",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-05a9014ca7ae1caedbe2",
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-3654190814744d5c7ae6",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            },
+            {
+              "id": "c4722addc7704d04",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f",
+                  "tf-f05043179add5afb960e"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-b4396ecd2bb9d8500550",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 2,
+          "nodes": [
+            "tf-05a9014ca7ae1caedbe2",
+            "tf-198171d00ff4955eddaa",
+            "tf-8393163e48fc068baae4",
+            "tf-e5887573456866dc009f",
+            "tf-f05043179add5afb960e"
+          ],
+          "edges": [
+            "tf-23b3e14efbc5fd979bca",
+            "tf-3654190814744d5c7ae6",
+            "tf-b4396ecd2bb9d8500550",
+            "tf-b679d71c1fabf835e0cf"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "egress_proxy",
+              "enforcement_level": "infrastructure",
+              "instruction": "Ogranicza połączenia do jawnie zatwierdzonych hostów i odbiorców; filtr działa poza agentem."
+            },
+            {
+              "control": "guardrails",
+              "enforcement_level": "application",
+              "instruction": "Warstwa heurystyk wykrywa podejrzane instrukcje oraz dane chronione; działa jako dodatkowy sygnał, nie granica uprawnień."
+            },
+            {
+              "control": "human_approval",
+              "enforcement_level": "application",
+              "instruction": "Niezależny zatwierdzający widzi znormalizowane argumenty, kwotę i odbiorcę. Jednorazowa zgoda dotyczy dokładnie tej akcji."
+            }
+          ]
+        },
+        {
+          "id": "ASI02",
+          "description": "Techniczny zakres ASI02: Wrażliwe dane, niezaufane wejście i wyjście; Niezaufane wejście i operacja wysokiego wpływu; Brak audytu wywołań narzędzi; Ekspozycja agenta z narzędziem zapisu",
+          "rules": [
+            "R01",
+            "R02",
+            "R10",
+            "R11"
+          ],
+          "controls": [
+            "audit",
+            "egress_proxy",
+            "guardrails",
+            "human_approval",
+            "limits",
+            "segmentation",
+            "tool_policy"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "556354afff1894ad",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-05a9014ca7ae1caedbe2",
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-3654190814744d5c7ae6",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            },
+            {
+              "id": "c4722addc7704d04",
+              "rule_id": "R01",
+              "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-198171d00ff4955eddaa",
+                  "tf-8393163e48fc068baae4",
+                  "tf-e5887573456866dc009f",
+                  "tf-f05043179add5afb960e"
+                ],
+                "edges": [
+                  "tf-23b3e14efbc5fd979bca",
+                  "tf-b4396ecd2bb9d8500550",
+                  "tf-b679d71c1fabf835e0cf"
+                ]
+              },
+              "why": "Agent może połączyć dane z uprawnionego odczytu z treścią od niezaufanego źródła i wysłać je kanałem zewnętrznym.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "guardrails",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "egress_proxy",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI01:2026",
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM01:2025",
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            },
+            {
+              "id": "ba4349bd0630b893",
+              "rule_id": "R10",
+              "title": "Brak audytu wywołań narzędzi",
+              "status": "open",
+              "severity": "medium",
+              "baseline_severity": "medium",
+              "path": {
+                "nodes": [
+                  "tf-8393163e48fc068baae4",
+                  "tf-9d5d67e18280edfde31b"
+                ],
+                "edges": [
+                  "tf-9fabfabdf30853b5b9a9"
+                ]
+              },
+              "why": "Wywołanie narzędzia bez zewnętrznego audytu ogranicza wykrywanie i odtworzenie zdarzenia. To luka obserwowalności, a nie dowód ataku.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-8393163e48fc068baae4",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "audit",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM06:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            },
+            {
+              "id": "79e87326e19a3abc",
+              "rule_id": "R11",
+              "title": "Ekspozycja agenta z narzędziem zapisu",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-8393163e48fc068baae4",
+                  "tf-9d5d67e18280edfde31b",
+                  "tf-c04b9f317bade145a14b",
+                  "tf-e585db9a3546f25a5577"
+                ],
+                "edges": [
+                  "tf-365a0c4ae169f3dca168",
+                  "tf-9fabfabdf30853b5b9a9",
+                  "tf-d29f1ba455e09dfa42d0"
+                ]
+              },
+              "why": "Jawna osiągalność hosta agenta ze strefy internet łączy publiczny punkt wejścia z uprawnieniami zapisu. Strefa DMZ sama w sobie nie dowodzi osiągalności.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "segmentation",
+                      "target": "tf-365a0c4ae169f3dca168",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "tool_policy",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "segmentation",
+                      "target": "tf-365a0c4ae169f3dca168",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                },
+                {
+                  "requires_all": [
+                    {
+                      "control": "tool_policy",
+                      "target": "tf-9fabfabdf30853b5b9a9",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI02:2026"
+                ],
+                "llm": [
+                  "LLM06:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 4,
+          "nodes": [
+            "tf-05a9014ca7ae1caedbe2",
+            "tf-198171d00ff4955eddaa",
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b",
+            "tf-c04b9f317bade145a14b",
+            "tf-e585db9a3546f25a5577",
+            "tf-e5887573456866dc009f",
+            "tf-f05043179add5afb960e"
+          ],
+          "edges": [
+            "tf-23b3e14efbc5fd979bca",
+            "tf-3654190814744d5c7ae6",
+            "tf-365a0c4ae169f3dca168",
+            "tf-9fabfabdf30853b5b9a9",
+            "tf-b4396ecd2bb9d8500550",
+            "tf-b679d71c1fabf835e0cf",
+            "tf-d29f1ba455e09dfa42d0"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "audit",
+              "enforcement_level": "application",
+              "instruction": "Zewnętrzny dziennik zapisuje tożsamość, nazwę narzędzia, decyzję polityki, zgodę i wynik; redaguje dane wrażliwe."
+            },
+            {
+              "control": "egress_proxy",
+              "enforcement_level": "infrastructure",
+              "instruction": "Ogranicza połączenia do jawnie zatwierdzonych hostów i odbiorców; filtr działa poza agentem."
+            },
+            {
+              "control": "guardrails",
+              "enforcement_level": "application",
+              "instruction": "Warstwa heurystyk wykrywa podejrzane instrukcje oraz dane chronione; działa jako dodatkowy sygnał, nie granica uprawnień."
+            },
+            {
+              "control": "human_approval",
+              "enforcement_level": "application",
+              "instruction": "Niezależny zatwierdzający widzi znormalizowane argumenty, kwotę i odbiorcę. Jednorazowa zgoda dotyczy dokładnie tej akcji."
+            },
+            {
+              "control": "limits",
+              "enforcement_level": "application",
+              "instruction": "Gateway egzekwuje budżet czasu i wywołań oraz limity kwot na tożsamość i okres; licznik jest atomowy."
+            },
+            {
+              "control": "segmentation",
+              "enforcement_level": "infrastructure",
+              "instruction": "Domyślna odmowa i jawne reguły ruchu między strefami; brak bezpośredniego dostępu z internetu do wykonawcy narzędzi."
+            },
+            {
+              "control": "tool_policy",
+              "enforcement_level": "application",
+              "instruction": "Polityka poza agentem sprawdza uprawnienia i argumenty po pojedynczej normalizacji; wykonawca używa tej samej reprezentacji."
+            }
+          ]
+        },
+        {
+          "id": "ASI03",
+          "description": "Techniczny zakres ASI03: Sekret dostępny agentowi; Brak tożsamości agenta; Współdzielona tożsamość agentów; Delegacja bez ograniczenia zakresu",
+          "rules": [
+            "R03",
+            "R05",
+            "R06",
+            "R09"
+          ],
+          "controls": [
+            "agent_identity",
+            "delegation_scope",
+            "secret_broker"
+          ],
+          "applies_to": [
+            "agent",
+            "secret"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "51c7655df7344699",
+              "rule_id": "R03",
+              "title": "Sekret dostępny agentowi",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-6cbad4f97d0029891b75",
+                  "tf-8393163e48fc068baae4"
+                ],
+                "edges": [
+                  "tf-4bfb47d13dcd80c0fe11"
+                ]
+              },
+              "why": "Jawna krawędź odczytu sekretu oznacza, że agent może poznać jego wartość. Samo przeniesienie wartości do sejfu bez odebrania odczytu nie wystarcza.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "secret_broker",
+                      "target": "tf-6cbad4f97d0029891b75",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "secret_broker",
+                      "target": "tf-6cbad4f97d0029891b75",
+                      "present": false
+                    }
+                  ],
+                  "effect": "block"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI03:2026"
+                ],
+                "llm": [
+                  "LLM02:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 1,
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-8393163e48fc068baae4"
+          ],
+          "edges": [
+            "tf-4bfb47d13dcd80c0fe11"
+          ],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "agent_identity",
+              "enforcement_level": "infrastructure",
+              "instruction": "Tożsamość unikalna dla agenta, token o krótkim czasie życia i wąskim audience; brak współdzielenia tokenów."
+            },
+            {
+              "control": "delegation_scope",
+              "enforcement_level": "application",
+              "instruction": "Uprawnienia delegata są przecięciem jego uprawnień i podpisanego zakresu zlecenia. Delegacja nie przenosi tokenu rodzica."
+            },
+            {
+              "control": "secret_broker",
+              "enforcement_level": "infrastructure",
+              "instruction": "Broker wykonuje uwierzytelnienie poza kontekstem agenta; sekret nie jest przekazywany agentowi ani jego procesowi."
+            }
+          ]
+        },
+        {
+          "id": "ASI04",
+          "description": "Techniczny zakres ASI04: Niezweryfikowany łańcuch dostaw MCP",
+          "rules": [
+            "R04"
+          ],
+          "controls": [
+            "supply_chain"
+          ],
+          "applies_to": [
+            "mcp_server"
+          ],
+          "enforcement_level": "organizational",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "unsatisfied",
+          "findings": [
+            {
+              "id": "c7a183b7f8150d9c",
+              "rule_id": "R04",
+              "title": "Niezweryfikowany łańcuch dostaw MCP",
+              "status": "open",
+              "severity": "high",
+              "baseline_severity": "high",
+              "path": {
+                "nodes": [
+                  "tf-bfd16a2eb6b296cc8801"
+                ],
+                "edges": []
+              },
+              "why": "Brak konkretnej wersji lub podpisu manifestu pozwala zmienić implementację bądź opis narzędzi poza zatwierdzonym procesem.",
+              "limitations": "Wniosek dotyczy wyłącznie jawnych relacji modelu. Kontrolki są deklaracją wdrożenia, nie dowodem działania. Brak znaleziska nie oznacza bezpieczeństwa całego systemu.",
+              "mitigation_options": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "supply_chain",
+                      "target": "tf-bfd16a2eb6b296cc8801",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "missing_controls": [
+                {
+                  "requires_all": [
+                    {
+                      "control": "supply_chain",
+                      "target": "tf-bfd16a2eb6b296cc8801",
+                      "present": false
+                    }
+                  ],
+                  "effect": "reduce"
+                }
+              ],
+              "applied_controls": [],
+              "owasp": {
+                "agentic": [
+                  "ASI04:2026"
+                ],
+                "llm": [
+                  "LLM03:2025"
+                ],
+                "mapping_status": "ai_draft"
+              },
+              "sources": [
+                "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+                "https://genai.owasp.org/llm-top-10/"
+              ],
+              "review_status": "ai_draft"
+            }
+          ],
+          "residual": 1,
+          "nodes": [
+            "tf-bfd16a2eb6b296cc8801"
+          ],
+          "edges": [],
+          "reason": "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
+          "fixes": [
+            {
+              "control": "supply_chain",
+              "enforcement_level": "organizational",
+              "instruction": "Gateway dopuszcza tylko zatwierdzony digest i podpis manifestu oraz weryfikuje zależności przed uruchomieniem."
+            }
+          ]
+        },
+        {
+          "id": "ASI05",
+          "description": "Techniczny zakres ASI05: Wykonanie kodu bez izolacji hosta",
+          "rules": [
+            "R08"
+          ],
+          "controls": [
+            "sandbox"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "infrastructure",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "satisfied",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak aktywnego dopasowania w ograniczonym zakresie modelu; nie jest to dowód egzekwowania.",
+          "fixes": [
+            {
+              "control": "sandbox",
+              "enforcement_level": "infrastructure",
+              "instruction": "Kod narzędzia wykonuje się w izolowanym procesie z minimalnym systemem plików, bez sekretów i domyślnie bez sieci."
+            }
+          ]
+        },
+        {
+          "id": "ASI06",
+          "description": "Techniczny zakres ASI06: Niezaufane wejście do pamięci długoterminowej",
+          "rules": [
+            "R07"
+          ],
+          "controls": [
+            "memory_provenance"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "satisfied",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak aktywnego dopasowania w ograniczonym zakresie modelu; nie jest to dowód egzekwowania.",
+          "fixes": [
+            {
+              "control": "memory_provenance",
+              "enforcement_level": "application",
+              "instruction": "Każdy zapis pamięci ma autora, źródło i poziom zaufania, zachowane przy odczycie; niezaufany wpis nie staje się instrukcją."
+            }
+          ]
+        },
+        {
+          "id": "ASI07",
+          "description": "Techniczny zakres ASI07: Delegacja bez ograniczenia zakresu",
+          "rules": [
+            "R09"
+          ],
+          "controls": [
+            "delegation_scope"
+          ],
+          "applies_to": [
+            "agent"
+          ],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "satisfied",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak aktywnego dopasowania w ograniczonym zakresie modelu; nie jest to dowód egzekwowania.",
+          "fixes": [
+            {
+              "control": "delegation_scope",
+              "enforcement_level": "application",
+              "instruction": "Uprawnienia delegata są przecięciem jego uprawnień i podpisanego zakresu zlecenia. Delegacja nie przenosi tokenu rodzica."
+            }
+          ]
+        },
+        {
+          "id": "ASI08",
+          "description": "Techniczny zakres ASI08: brak reguły w obecnym modelu; wymagany przegląd ręczny.",
+          "rules": [],
+          "controls": [],
+          "applies_to": [],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "manual",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak automatycznej reguły lub zasobów w zakresie — przegląd ręczny.",
+          "fixes": []
+        },
+        {
+          "id": "ASI09",
+          "description": "Techniczny zakres ASI09: brak reguły w obecnym modelu; wymagany przegląd ręczny.",
+          "rules": [],
+          "controls": [],
+          "applies_to": [],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "manual",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak automatycznej reguły lub zasobów w zakresie — przegląd ręczny.",
+          "fixes": []
+        },
+        {
+          "id": "ASI10",
+          "description": "Techniczny zakres ASI10: brak reguły w obecnym modelu; wymagany przegląd ręczny.",
+          "rules": [],
+          "controls": [],
+          "applies_to": [],
+          "enforcement_level": "application",
+          "fix": "Przejrzyj kontrolki i ścieżki ryzyka. IAM eksportuj w trybie etapu 7; pozostałe mechanizmy wdrażaj w aplikacji lub procesie.",
+          "sources": [
+            "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+          ],
+          "review_status": "ai_draft",
+          "status": "manual",
+          "findings": [],
+          "residual": 0,
+          "nodes": [],
+          "edges": [],
+          "reason": "Brak automatycznej reguły lub zasobów w zakresie — przegląd ręczny.",
+          "fixes": []
+        }
+      ],
+      "summary": {
+        "unsatisfied": 4,
+        "satisfied": 3,
+        "manual": 3
+      },
+      "placeholder": false
+    }
+  ],
+  "matrix": [
+    {
+      "id": "ASI01",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "unsatisfied"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "unsatisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI02",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "unsatisfied"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "unsatisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI03",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "unsatisfied"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "unsatisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI04",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "unsatisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI05",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "satisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI06",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "satisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI07",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "unsatisfied"
+        }
+      ]
+    },
+    {
+      "id": "ASI08",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "manual"
+        }
+      ]
+    },
+    {
+      "id": "ASI09",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "manual"
+        }
+      ]
+    },
+    {
+      "id": "ASI10",
+      "packs": [
+        {
+          "pack": "baseline",
+          "status": "manual"
+        },
+        {
+          "pack": "owasp-agentic-2026",
+          "status": "manual"
+        }
+      ]
+    }
+  ],
+  "notice": "Wynik pokazuje pokrycie kontrolek technicznych; to nie jest certyfikacja ani ocena zgodności prawnej.",
+  "review_status": "ai_draft",
+  "checkov": {
+    "status": "complete",
+    "checks": [
+      {
+        "check_id": "CKV_GCP_41",
+        "tf_address": "google_project_iam_member.am_editor",
+        "status": "passed",
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-0676d32f6fe0f92c00db",
+          "tf-095c6e1d057971f1c608",
+          "tf-0cc8855d46baa9ee29d1",
+          "tf-1b0ea2e02af3e7c6af26",
+          "tf-1fa438fdce19c95a0f0b",
+          "tf-211b126b551f7755ca16",
+          "tf-2241ad89ed5ffb6d1a4d",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-3654190814744d5c7ae6",
+          "tf-36f03305ea39bc56ccfe",
+          "tf-4536d4295aaf88a2d575",
+          "tf-5807d6198554070063ec",
+          "tf-5d706020c2208e52e524",
+          "tf-699de6f97d843d72ca88",
+          "tf-69a86e46ad1f23097a4c",
+          "tf-7538d36cab3a7a07fb63",
+          "tf-761316b77f654c180eb1",
+          "tf-7990c756f4c5efb5f343",
+          "tf-8f0d822aa29f3bb3b915",
+          "tf-9e552d6b41128a3430a5",
+          "tf-9f3a6b9d52d1d5521183",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b2f8472bd766f7d982e4",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b477ec775a8d2e0aed4d",
+          "tf-c344d221c0614006ef1f",
+          "tf-c7252297d058325a7e5f",
+          "tf-fe47566d91d68e96e612"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_46",
+        "tf_address": "google_project_iam_member.am_editor",
+        "status": "passed",
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-0676d32f6fe0f92c00db",
+          "tf-095c6e1d057971f1c608",
+          "tf-0cc8855d46baa9ee29d1",
+          "tf-1b0ea2e02af3e7c6af26",
+          "tf-1fa438fdce19c95a0f0b",
+          "tf-211b126b551f7755ca16",
+          "tf-2241ad89ed5ffb6d1a4d",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-3654190814744d5c7ae6",
+          "tf-36f03305ea39bc56ccfe",
+          "tf-4536d4295aaf88a2d575",
+          "tf-5807d6198554070063ec",
+          "tf-5d706020c2208e52e524",
+          "tf-699de6f97d843d72ca88",
+          "tf-69a86e46ad1f23097a4c",
+          "tf-7538d36cab3a7a07fb63",
+          "tf-761316b77f654c180eb1",
+          "tf-7990c756f4c5efb5f343",
+          "tf-8f0d822aa29f3bb3b915",
+          "tf-9e552d6b41128a3430a5",
+          "tf-9f3a6b9d52d1d5521183",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b2f8472bd766f7d982e4",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b477ec775a8d2e0aed4d",
+          "tf-c344d221c0614006ef1f",
+          "tf-c7252297d058325a7e5f",
+          "tf-fe47566d91d68e96e612"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_28",
+        "tf_address": "google_storage_bucket_iam_binding.am_reader",
+        "status": "passed",
+        "nodes": [
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-095c6e1d057971f1c608",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-9e552d6b41128a3430a5",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b4396ecd2bb9d8500550"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_77",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_75",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_2",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_3",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_106",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_88",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV2_GCP_12",
+        "tf_address": "google_compute_firewall.am_public",
+        "status": "passed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0",
+          "tf-c04b9f317bade145a14b"
+        ],
+        "edges": [
+          "tf-0ec8213a9126899ab4f2"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_74",
+        "tf_address": "google_compute_subnetwork.am_subnet",
+        "status": "failed",
+        "nodes": [
+          "tf-b3022af049ca0bdb32c0"
+        ],
+        "edges": [
+          "tf-765c3b8d8a150dc45170"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_26",
+        "tf_address": "google_compute_subnetwork.am_subnet",
+        "status": "failed",
+        "nodes": [
+          "tf-b3022af049ca0bdb32c0"
+        ],
+        "edges": [
+          "tf-765c3b8d8a150dc45170"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_62",
+        "tf_address": "google_storage_bucket.am_data",
+        "status": "failed",
+        "nodes": [
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_29",
+        "tf_address": "google_storage_bucket.am_data",
+        "status": "failed",
+        "nodes": [
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_78",
+        "tf_address": "google_storage_bucket.am_data",
+        "status": "failed",
+        "nodes": [
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_114",
+        "tf_address": "google_storage_bucket.am_data",
+        "status": "failed",
+        "nodes": [
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_42",
+        "tf_address": "google_project_iam_member.am_editor",
+        "status": "failed",
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-0676d32f6fe0f92c00db",
+          "tf-095c6e1d057971f1c608",
+          "tf-0cc8855d46baa9ee29d1",
+          "tf-1b0ea2e02af3e7c6af26",
+          "tf-1fa438fdce19c95a0f0b",
+          "tf-211b126b551f7755ca16",
+          "tf-2241ad89ed5ffb6d1a4d",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-3654190814744d5c7ae6",
+          "tf-36f03305ea39bc56ccfe",
+          "tf-4536d4295aaf88a2d575",
+          "tf-5807d6198554070063ec",
+          "tf-5d706020c2208e52e524",
+          "tf-699de6f97d843d72ca88",
+          "tf-69a86e46ad1f23097a4c",
+          "tf-7538d36cab3a7a07fb63",
+          "tf-761316b77f654c180eb1",
+          "tf-7990c756f4c5efb5f343",
+          "tf-8f0d822aa29f3bb3b915",
+          "tf-9e552d6b41128a3430a5",
+          "tf-9f3a6b9d52d1d5521183",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b2f8472bd766f7d982e4",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b477ec775a8d2e0aed4d",
+          "tf-c344d221c0614006ef1f",
+          "tf-c7252297d058325a7e5f",
+          "tf-fe47566d91d68e96e612"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_117",
+        "tf_address": "google_project_iam_member.am_editor",
+        "status": "failed",
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-0676d32f6fe0f92c00db",
+          "tf-095c6e1d057971f1c608",
+          "tf-0cc8855d46baa9ee29d1",
+          "tf-1b0ea2e02af3e7c6af26",
+          "tf-1fa438fdce19c95a0f0b",
+          "tf-211b126b551f7755ca16",
+          "tf-2241ad89ed5ffb6d1a4d",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-3654190814744d5c7ae6",
+          "tf-36f03305ea39bc56ccfe",
+          "tf-4536d4295aaf88a2d575",
+          "tf-5807d6198554070063ec",
+          "tf-5d706020c2208e52e524",
+          "tf-699de6f97d843d72ca88",
+          "tf-69a86e46ad1f23097a4c",
+          "tf-7538d36cab3a7a07fb63",
+          "tf-761316b77f654c180eb1",
+          "tf-7990c756f4c5efb5f343",
+          "tf-8f0d822aa29f3bb3b915",
+          "tf-9e552d6b41128a3430a5",
+          "tf-9f3a6b9d52d1d5521183",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b2f8472bd766f7d982e4",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b477ec775a8d2e0aed4d",
+          "tf-c344d221c0614006ef1f",
+          "tf-c7252297d058325a7e5f",
+          "tf-fe47566d91d68e96e612"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV_GCP_49",
+        "tf_address": "google_project_iam_member.am_editor",
+        "status": "failed",
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-09bd0b367c0809de98fa",
+          "tf-4514016b416d205d4d3b",
+          "tf-8393163e48fc068baae4",
+          "tf-9d5d67e18280edfde31b",
+          "tf-bfd16a2eb6b296cc8801",
+          "tf-e585db9a3546f25a5577",
+          "tf-f05043179add5afb960e"
+        ],
+        "edges": [
+          "tf-0676d32f6fe0f92c00db",
+          "tf-095c6e1d057971f1c608",
+          "tf-0cc8855d46baa9ee29d1",
+          "tf-1b0ea2e02af3e7c6af26",
+          "tf-1fa438fdce19c95a0f0b",
+          "tf-211b126b551f7755ca16",
+          "tf-2241ad89ed5ffb6d1a4d",
+          "tf-2bc4a83a4d66f1c7f5f6",
+          "tf-3654190814744d5c7ae6",
+          "tf-36f03305ea39bc56ccfe",
+          "tf-4536d4295aaf88a2d575",
+          "tf-5807d6198554070063ec",
+          "tf-5d706020c2208e52e524",
+          "tf-699de6f97d843d72ca88",
+          "tf-69a86e46ad1f23097a4c",
+          "tf-7538d36cab3a7a07fb63",
+          "tf-761316b77f654c180eb1",
+          "tf-7990c756f4c5efb5f343",
+          "tf-8f0d822aa29f3bb3b915",
+          "tf-9e552d6b41128a3430a5",
+          "tf-9f3a6b9d52d1d5521183",
+          "tf-9fabfabdf30853b5b9a9",
+          "tf-a675d8f3f83f578c1d79",
+          "tf-b2f8472bd766f7d982e4",
+          "tf-b4396ecd2bb9d8500550",
+          "tf-b477ec775a8d2e0aed4d",
+          "tf-c344d221c0614006ef1f",
+          "tf-c7252297d058325a7e5f",
+          "tf-fe47566d91d68e96e612"
+        ],
+        "unmapped": false
+      },
+      {
+        "check_id": "CKV2_GCP_18",
+        "tf_address": "google_compute_network.am_network",
+        "status": "failed",
+        "nodes": [
+          "tf-67ab1cc8c9fb6c8505c0"
+        ],
+        "edges": [],
+        "unmapped": false
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 10
+    },
+    "unmapped": 0,
+    "image": "bridgecrew/checkov:3.2.495@sha256:4c2c3b67f09867ef2843a03d8ba82adf712eb93ea3584c1708c24ed584f6da17",
+    "reported_version": "3.2.494",
+    "message": "Checkov: polityki GCP dla tego planu. Brak potwierdzonego pełnego pokrycia CIS; brak certyfikacji."
+  }
+}
