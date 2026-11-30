@@ -1,0 +1,277 @@
+{
+  "resolved": [
+    {
+      "rule_id": "R01",
+      "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+      "status": "open",
+      "severity": "high",
+      "path": {
+        "nodes": [
+          "tf-05a9014ca7ae1caedbe2",
+          "tf-198171d00ff4955eddaa",
+          "tf-8393163e48fc068baae4",
+          "tf-e5887573456866dc009f"
+        ],
+        "edges": [
+          "tf-23b3e14efbc5fd979bca",
+          "tf-3654190814744d5c7ae6",
+          "tf-b679d71c1fabf835e0cf"
+        ]
+      }
+    },
+    {
+      "rule_id": "R12",
+      "title": "Szeroka rola IAM konta usługi",
+      "status": "open",
+      "severity": "high",
+      "path": {
+        "nodes": [
+          "tf-4514016b416d205d4d3b"
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "remaining": [
+    {
+      "before": {
+        "rule_id": "R01",
+        "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-198171d00ff4955eddaa",
+            "tf-8393163e48fc068baae4",
+            "tf-e5887573456866dc009f",
+            "tf-f05043179add5afb960e"
+          ],
+          "edges": [
+            "tf-23b3e14efbc5fd979bca",
+            "tf-b4396ecd2bb9d8500550",
+            "tf-b679d71c1fabf835e0cf"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R01",
+        "title": "Wrażliwe dane, niezaufane wejście i wyjście",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-198171d00ff4955eddaa",
+            "tf-8393163e48fc068baae4",
+            "tf-e5887573456866dc009f",
+            "tf-f05043179add5afb960e"
+          ],
+          "edges": [
+            "tf-23b3e14efbc5fd979bca",
+            "tf-b4396ecd2bb9d8500550",
+            "tf-b679d71c1fabf835e0cf"
+          ]
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R03",
+        "title": "Sekret dostępny agentowi",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-8393163e48fc068baae4"
+          ],
+          "edges": [
+            "tf-4bfb47d13dcd80c0fe11"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R03",
+        "title": "Sekret dostępny agentowi",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-8393163e48fc068baae4"
+          ],
+          "edges": [
+            "tf-4bfb47d13dcd80c0fe11"
+          ]
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R04",
+        "title": "Niezweryfikowany łańcuch dostaw MCP",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-bfd16a2eb6b296cc8801"
+          ],
+          "edges": []
+        }
+      },
+      "after": {
+        "rule_id": "R04",
+        "title": "Niezweryfikowany łańcuch dostaw MCP",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-bfd16a2eb6b296cc8801"
+          ],
+          "edges": []
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R10",
+        "title": "Brak audytu wywołań narzędzi",
+        "status": "open",
+        "severity": "medium",
+        "path": {
+          "nodes": [
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b"
+          ],
+          "edges": [
+            "tf-9fabfabdf30853b5b9a9"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R10",
+        "title": "Brak audytu wywołań narzędzi",
+        "status": "open",
+        "severity": "medium",
+        "path": {
+          "nodes": [
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b"
+          ],
+          "edges": [
+            "tf-9fabfabdf30853b5b9a9"
+          ]
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R11",
+        "title": "Ekspozycja agenta z narzędziem zapisu",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b",
+            "tf-c04b9f317bade145a14b",
+            "tf-e585db9a3546f25a5577"
+          ],
+          "edges": [
+            "tf-365a0c4ae169f3dca168",
+            "tf-9fabfabdf30853b5b9a9",
+            "tf-d29f1ba455e09dfa42d0"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R11",
+        "title": "Ekspozycja agenta z narzędziem zapisu",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-8393163e48fc068baae4",
+            "tf-9d5d67e18280edfde31b",
+            "tf-c04b9f317bade145a14b",
+            "tf-e585db9a3546f25a5577"
+          ],
+          "edges": [
+            "tf-365a0c4ae169f3dca168",
+            "tf-9fabfabdf30853b5b9a9",
+            "tf-d29f1ba455e09dfa42d0"
+          ]
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R13",
+        "title": "Sekret dostępny usłudze z egress",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-e585db9a3546f25a5577",
+            "tf-e5887573456866dc009f"
+          ],
+          "edges": [
+            "tf-482b102b654b2dc6dd7b",
+            "tf-51c05a7db7c9e0ecfca2"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R13",
+        "title": "Sekret dostępny usłudze z egress",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-6cbad4f97d0029891b75",
+            "tf-e585db9a3546f25a5577",
+            "tf-e5887573456866dc009f"
+          ],
+          "edges": [
+            "tf-482b102b654b2dc6dd7b",
+            "tf-51c05a7db7c9e0ecfca2"
+          ]
+        }
+      }
+    },
+    {
+      "before": {
+        "rule_id": "R14",
+        "title": "Publiczny ingress usługi",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-c04b9f317bade145a14b",
+            "tf-e585db9a3546f25a5577"
+          ],
+          "edges": [
+            "tf-365a0c4ae169f3dca168"
+          ]
+        }
+      },
+      "after": {
+        "rule_id": "R14",
+        "title": "Publiczny ingress usługi",
+        "status": "open",
+        "severity": "high",
+        "path": {
+          "nodes": [
+            "tf-c04b9f317bade145a14b",
+            "tf-e585db9a3546f25a5577"
+          ],
+          "edges": [
+            "tf-365a0c4ae169f3dca168"
+          ]
+        }
+      }
+    }
+  ],
+  "added": [],
+  "warning": "Porównanie dopasowań grafu, nie dowód wdrożenia. Usunięcie zasobu lub zmiana adnotacji też może usunąć znalezisko."
+}

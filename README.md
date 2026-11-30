@@ -1,4 +1,4 @@
-# agent-defense-range — Etapy 0–6 i import Terraforma
+# agent-defense-range — Etapy 0–7 i import Terraforma
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
@@ -181,3 +181,9 @@ Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie ko
 ## Treści i źródła
 
 Wszystkie opisy mają `sources` i `review_status: ai_draft`; raport Markdown pokazuje etykietę **szkic - do weryfikacji**. Późniejszy UI musi zachować tę etykietę. Mapowania są autorskimi propozycjami, a nie oficjalnymi mapowaniami OWASP ani oceną zgodności. Przypięto edycje [Agentic 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) oraz [LLM 2025](https://genai.owasp.org/llm-top-10/). Rejestr źródeł: `content/frameworks.yaml`. Nie dodano niezweryfikowanych identyfikatorów MITRE ATLAS.
+
+## Eksport poprawek IAM (Etap 7)
+
+Model 1.1 wczytuje projekty 1.0 automatycznie i zachowuje pochodzenie zasobów. Wybierz ryzyko z kontrolką infrastruktury → **Eksportuj poprawki**: podgląd osobnego `security_fixes.tf`, instrukcje ręcznego zawężenia ról i porównanie nowego planu przed/po. Eksport dotyczy tylko addytywnych IAM member; aplikacja niczego nie wdraża. [Instrukcja](docs/TERRAFORM-FIXES.md), [raport](reports/STAGE-7.md).
+
+Następne etapy, każdy po osobnej akceptacji: **8** policy packs i offline Checkov; **9** import plików OTel; **10** import CAI i porównanie kod–stan–zachowanie. Nie zostały rozpoczęte. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.

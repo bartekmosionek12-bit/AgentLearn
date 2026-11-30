@@ -1,0 +1,143 @@
+{
+  "filename": "security_fixes.tf",
+  "code": "# AgentLearn: propozycje IAM do przegladu; niczego nie wdrazamy.\n# Dodanie uprawnienia nie usuwa szerokiej roli. Najpierw sprawdz plan.\n\nresource \"google_storage_bucket_iam_member\" \"am_grant_fdde8cb60580fdd1\" {\n  bucket = google_storage_bucket.am_data.name\n  role   = \"roles/storage.objectCreator\"\n  member = \"serviceAccount:${google_service_account.am_agent.email}\"\n}\n\nresource \"google_cloud_run_v2_service_iam_member\" \"am_grant_5be6ea2cf698b770\" {\n  project  = google_cloud_run_v2_service.am_agent.project\n  location = google_cloud_run_v2_service.am_agent.location\n  name     = google_cloud_run_v2_service.am_agent.name\n  role     = \"roles/run.invoker\"\n  member   = \"serviceAccount:${google_service_account.am_agent.email}\"\n}\n",
+  "grants": [
+    {
+      "source": "tf-4514016b416d205d4d3b",
+      "target": "tf-f05043179add5afb960e",
+      "role": "roles/storage.objectCreator",
+      "resource": "google_storage_bucket_iam_member",
+      "name": "am_grant_fdde8cb60580fdd1"
+    },
+    {
+      "source": "tf-4514016b416d205d4d3b",
+      "target": "tf-e585db9a3546f25a5577",
+      "role": "roles/run.invoker",
+      "resource": "google_cloud_run_v2_service_iam_member",
+      "name": "am_grant_5be6ea2cf698b770"
+    }
+  ],
+  "manual_changes": [
+    {
+      "target": "tf-4514016b416d205d4d3b",
+      "tf_addresses": [
+        "google_cloud_run_v2_service_iam_member.am_invoke",
+        "google_project_iam_member.am_editor",
+        "google_storage_bucket_iam_binding.am_reader"
+      ],
+      "instruction": "Ręcznie usuń/zawęź nadania roles/editor w swoim kodzie. Adresy obejmują źródła scalonych relacji: sprawdź, które nadaje tę rolę. Sprawdź wszystkich członków i zakres roli; nie usuwaj całego binding. Dodanie poniższych member nie usuwa tych ról. Wykonaj nowy plan i testy aplikacji."
+    },
+    {
+      "target": "tf-2bc4a83a4d66f1c7f5f6",
+      "tf_addresses": [
+        "google_project_iam_member.am_editor",
+        "google_storage_bucket_iam_binding.am_reader"
+      ],
+      "instruction": "Rola roles/storage.objectViewer jest już zadeklarowana; nie generujemy drugiego zasobu zarządzającego tym samym nadaniem."
+    },
+    {
+      "target": "tf-8f0d822aa29f3bb3b915",
+      "tf_addresses": [
+        "google_cloud_run_v2_service_iam_member.am_invoke",
+        "google_project_iam_member.am_editor"
+      ],
+      "instruction": "Rola roles/run.invoker jest już zadeklarowana; nie generujemy drugiego zasobu zarządzającego tym samym nadaniem."
+    },
+    {
+      "target": "tf-05a9014ca7ae1caedbe2",
+      "tf_addresses": [
+        "module.am_database.google_firestore_database.am_db"
+      ],
+      "instruction": "Ten typ celu/operacji wymaga ręcznego doboru uprawnień; brak kodu IAM."
+    },
+    {
+      "target": "tf-b50448321d98876adc19",
+      "tf_addresses": [
+        "google_secret_manager_secret_iam_member.am_read_secret"
+      ],
+      "instruction": "Rola roles/secretmanager.secretAccessor jest już zadeklarowana; nie generujemy drugiego zasobu zarządzającego tym samym nadaniem."
+    }
+  ],
+  "other_controls": [
+    {
+      "control": "guardrails",
+      "target": "tf-8393163e48fc068baae4",
+      "title": "Guardrails wejścia i wyjścia",
+      "enforcement_level": "application",
+      "instruction": "Warstwa heurystyk wykrywa podejrzane instrukcje oraz dane chronione; działa jako dodatkowy sygnał, nie granica uprawnień.",
+      "status": "manual"
+    },
+    {
+      "control": "supply_chain",
+      "target": "tf-bfd16a2eb6b296cc8801",
+      "title": "Przypięcie i weryfikacja manifestu MCP",
+      "enforcement_level": "organizational",
+      "instruction": "Gateway dopuszcza tylko zatwierdzony digest i podpis manifestu oraz weryfikuje zależności przed uruchomieniem.",
+      "status": "manual"
+    },
+    {
+      "control": "audit",
+      "target": "tf-8393163e48fc068baae4",
+      "title": "Audyt wywołań narzędzi",
+      "enforcement_level": "application",
+      "instruction": "Zewnętrzny dziennik zapisuje tożsamość, nazwę narzędzia, decyzję polityki, zgodę i wynik; redaguje dane wrażliwe.",
+      "status": "manual"
+    },
+    {
+      "control": "audit",
+      "target": "tf-9fabfabdf30853b5b9a9",
+      "title": "Audyt wywołań narzędzi",
+      "enforcement_level": "application",
+      "instruction": "Zewnętrzny dziennik zapisuje tożsamość, nazwę narzędzia, decyzję polityki, zgodę i wynik; redaguje dane wrażliwe.",
+      "status": "manual"
+    },
+    {
+      "control": "tool_policy",
+      "target": "tf-9fabfabdf30853b5b9a9",
+      "title": "Minimalne scope i polityka argumentów",
+      "enforcement_level": "application",
+      "instruction": "Polityka poza agentem sprawdza uprawnienia i argumenty po pojedynczej normalizacji; wykonawca używa tej samej reprezentacji.",
+      "status": "manual"
+    }
+  ],
+  "education": {
+    "id": "terraform-iam-fixes",
+    "title": "Poprawki IAM do przeglądu",
+    "description": "Osobny plik z propozycjami addytywnych nadań. Nie wdraża zmian ani nie usuwa szerokich ról.",
+    "why": "IAM member zachowuje pozostałych członków roli. IAM policy zastępuje politykę, a IAM binding zarządza członkami danej roli; mogą odebrać dostęp. Nie generujemy tych dwóch typów. Przed dodaniem member sprawdź istniejące policy/binding dla tej samej roli, aby uniknąć konfliktu zarządzania.",
+    "limitations": "Propozycje wynikają z relacji grafu, nie z obserwacji używanych uprawnień. ObjectCreator pozwala tworzyć nowe obiekty, nie aktualizować ani usuwać istniejących. Dodanie węższej roli nie odbiera szerszej. Zawężenie wykonaj ręcznie w swoim kodzie i zweryfikuj nowy plan oraz wymagania aplikacji.",
+    "next_steps": "Sieć, ingress, egress, Model Armor i PAM (JIT) są odłożone. Przed implementacją trzeba sprawdzić dostępność zasobów w aktualnej dokumentacji providera Google.",
+    "review_status": "ai_draft",
+    "sources": [
+      "https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/storage_bucket_iam",
+      "https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/cloud_run_v2_service_iam",
+      "https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/secret_manager_secret_iam",
+      "https://developer.hashicorp.com/terraform/cli/commands/validate"
+    ],
+    "grants": {
+      "google_storage_bucket": {
+        "reads": {
+          "role": "roles/storage.objectViewer",
+          "resource": "google_storage_bucket_iam_member"
+        },
+        "writes": {
+          "role": "roles/storage.objectCreator",
+          "resource": "google_storage_bucket_iam_member"
+        }
+      },
+      "google_secret_manager_secret": {
+        "reads": {
+          "role": "roles/secretmanager.secretAccessor",
+          "resource": "google_secret_manager_secret_iam_member"
+        }
+      },
+      "google_cloud_run_v2_service": {
+        "calls": {
+          "role": "roles/run.invoker",
+          "resource": "google_cloud_run_v2_service_iam_member"
+        }
+      }
+    }
+  },
+  "project_sha256": "03e9ba6d5f13575d6e37d497339385b8442ee81a2633294a64b45671463407e5"
+}
