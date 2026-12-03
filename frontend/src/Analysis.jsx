@@ -1,5 +1,6 @@
 import {coverageRows} from './coverage';
 import {Packs} from './Packs';
+import {Otel} from './Otel';
 import React, {useEffect, useState} from 'react';
 
 export function useAnalysis(project) {
@@ -26,14 +27,15 @@ const stateNames={open:'Otwarte',reduced:'Obniżone',mitigated:'Zneutralizowane'
 const coverageNames={covered:'Pokryte',partial:'Częściowo',missing:'Brak',unassessed:'Nie oceniono'};
 const severityNames={high:'wysokie',medium:'średnie',low:'niskie'};
 
-export function AnalysisPanel({analysis,catalog,project,activeId,onSelect,onApply,onToggle,onExplain,onExportFixes,onHighlight,draftLabel}) {
+export function AnalysisPanel({analysis,catalog,project,activeId,onSelect,onApply,onToggle,onExplain,onExportFixes,onHighlight,onObserve,draftLabel}) {
   const [view,setView]=useState('risks');
   const report=analysis.report;
   const finding=report?.findings.find(f=>f.id===activeId);
   const label=id=>project.nodes.find(n=>n.id===id)?.label||id;
   return <section className="analysis-panel" aria-label="Analiza ryzyk">
     <h2>Analiza na żywo</h2><p className="muted">Wynik modelu deklaratywnego. Nie potwierdza działania zabezpieczeń.</p>
-    <div className="analysis-tabs">{[['risks','Ryzyka'],['controls','Co jeśli'],['coverage','OWASP'],['packs','Packi']].map(([id,title])=><button key={id} aria-pressed={view===id} onClick={()=>setView(id)}>{title}</button>)}</div>
+    <div className="analysis-tabs">{[['risks','Ryzyka'],['controls','Co jeśli'],['coverage','OWASP'],['packs','Packi'],['otel','Ślady OTel']].map(([id,title])=><button key={id} aria-pressed={view===id} onClick={()=>setView(id)}>{title}</button>)}</div>
+    {view==='otel'&&<Otel project={project} onHighlight={onHighlight} onObserve={onObserve} onExportFixes={onExportFixes}/>}
     {view==='packs'&&<Packs project={project} onHighlight={onHighlight} onExportFixes={onExportFixes}/>}
     {analysis.pending&&<p data-testid="analysis-pending">Aktualizuję analizę…</p>}
     {analysis.error&&<div className="analysis-error" data-testid="analysis-error"><strong>Brak aktualnego wyniku</strong><p>{analysis.error}</p><button onClick={analysis.retry}>Ponów analizę</button></div>}

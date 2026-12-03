@@ -1,0 +1,56 @@
+import {test,expect} from '@playwright/test';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+const fixture=name=>path.resolve('../tests/fixtures/otel/'+name);
+async function open(page){
+  await page.goto('/');
+  await page.getByTestId('import-file').setInputFiles(fixture('TEST_project.json'));
+  await page.getByRole('button',{name:/^Ryzyka/}).click();
+  await page.getByRole('button',{name:'Ślady OTel',exact:true}).click();
+  return page.getByTestId('otel-panel');
+}
+test('OTLP import redacts contents, shows takeover evidence, replays and saves counts only',async({page,request})=>{
+  const panel=await open(page);
+  await panel.getByLabel('Plik OTLP JSON').setInputFiles(fixture('TEST_poisoned_readme.json'));
+  await expect(panel).toContainText('3 spanów');
+  await expect(panel.getByTestId('otel-control_takeover_candidate')).toBeVisible();
+  await expect(panel.getByTestId('otel-test_canary_flow')).toBeVisible();
+  await expect(panel.getByTestId('otel-undeclared_use')).toBeVisible();
+  await panel.getByRole('button',{name:'Następny span'}).click();
+  await panel.getByText('Atrybuty po redakcji',{exact:true}).last().click();
+  await expect(panel.getByTestId('otel-current')).toContainText('[REDACTED]');
+  for(const secret of ['TEST_SECRET_NEVER_PERSIST','TEST_user@example.invalid','TEST_FAKE_TOKEN_ONLY','TEST_EVENT_NEVER_PERSIST'])await expect(page.locator('body')).not.toContainText(secret);
+  await panel.getByTestId('otel-control_takeover_candidate').getByRole('button').click();
+  await expect(page.locator('.risk-highlight').first()).toBeVisible();
+  await panel.getByTestId('otel-control_takeover_candidate').scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.resolve('../reports/screenshots/stage-9-evidence.jpg'),type:'jpeg',quality:85});
+  await panel.getByRole('button',{name:'Zastosuj obserwacje do grafu'}).click();
+  await expect(page.locator('.react-flow__edge-text').filter({hasText:'OTel ×1'}).first()).toBeVisible();
+  await page.getByRole('button',{name:'Zapisz projekt',exact:true}).click();
+  await expect.poll(async()=>{const p=await(await request.get('/projects/TEST_otel')).json();return p.edges?.find(e=>e.id==='TEST_read')?.observed?.count;}).toBe(1);
+  const saved=await(await request.get('/projects/TEST_otel')).text();
+  expect(saved).not.toContain('TEST_CANARY_BLUE');expect(saved).not.toContain('TEST_SECRET_NEVER_PERSIST');
+  await panel.getByRole('button',{name:'Odtwarzaj',exact:true}).click();
+  await expect(panel.getByTestId('otel-current')).toContainText('3. execute_tool send-mail');
+  await panel.getByTestId('otel-current').scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.resolve('../reports/screenshots/stage-9-timeline.jpg'),type:'jpeg',quality:85});
+});
+test('structure-only import, broken context and hostile labels stay inert',async({page})=>{
+  const panel=await open(page);
+  await panel.getByLabel('Zakres treści OTel').selectOption('none');
+  await panel.getByLabel('Plik OTLP JSON').setInputFiles(fixture('TEST_poisoned_readme.json'));
+  await panel.getByRole('button',{name:'Następny span'}).click();
+  await panel.getByText('Atrybuty po redakcji',{exact:true}).last().click();
+  await expect(panel).not.toContainText('TEST_CANARY_BLUE');
+  await panel.getByLabel('Plik OTLP JSON').setInputFiles(fixture('TEST_broken.json'));
+  await expect(panel.getByTestId('otel-context_gap').first()).toBeVisible();
+  const raw=JSON.parse(await fs.readFile(fixture('TEST_poisoned_readme.json'),'utf8'));
+  raw.resourceSpans[0].scopeSpans[0].spans[0].name='<img src=x onerror="window.TEST_executed=true">';
+  await panel.getByLabel('Plik OTLP JSON').setInputFiles({name:'TEST_label.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(raw))});
+  await expect(panel.getByTestId('otel-current')).toContainText('<img src=x');
+  expect(await page.evaluate(()=>window.TEST_executed)).toBeUndefined();
+  await panel.getByLabel('Plik OTLP JSON').setInputFiles({name:'TEST_bad.json',mimeType:'application/json',buffer:Buffer.from('TEST_SECRET_NEVER_PERSIST')});
+  await expect(panel.getByRole('alert')).toContainText('Nieprawidłowy');
+  await expect(panel).not.toContainText('TEST_SECRET_NEVER_PERSIST');
+  await expect(panel.getByTestId('otel-current')).toHaveCount(0);
+});
