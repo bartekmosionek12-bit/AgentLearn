@@ -1,0 +1,551 @@
+{
+  "state": {
+    "project": {
+      "schema_version": "1.1",
+      "id": "cai-4234d5881117",
+      "name": "Cloud Asset Inventory / stan",
+      "education": {
+        "description": "Import offline Cloud Asset Inventory i porównanie ograniczonych projekcji grafu Terraform, CAI oraz OTel.",
+        "sources": [
+          "https://cloud.google.com/asset-inventory/docs/reference/rest/v1/Asset",
+          "https://cloud.google.com/asset-inventory/docs/exporting-to-cloud-storage",
+          "https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services",
+          "https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services",
+          "https://opentelemetry.io/docs/specs/otlp/"
+        ],
+        "review_status": "ai_draft"
+      },
+      "nodes": [
+        {
+          "id": "tf-4514016b416d205d4d3b",
+          "label": "am-agent@am-training-demo.iam.gserviceaccount.com",
+          "provenance": "cai",
+          "tf_address": "google_service_account.am_agent",
+          "type": "identity",
+          "attributes": {
+            "principal": "am-agent@am-training-demo.iam.gserviceaccount.com",
+            "roles": []
+          }
+        },
+        {
+          "id": "tf-e31e7127b10e535dde4c",
+          "label": "TEST_data",
+          "provenance": "cai",
+          "tf_address": "google_storage_bucket.TEST_data",
+          "type": "data_store",
+          "attributes": {
+            "kind": "files",
+            "sensitivity": "pii"
+          }
+        },
+        {
+          "id": "tf-cc80d5c321b26d682ee5",
+          "label": "TEST_manual",
+          "provenance": "cai",
+          "tf_address": null,
+          "type": "data_store",
+          "attributes": {
+            "kind": "files",
+            "sensitivity": "internal"
+          }
+        },
+        {
+          "id": "tf-e1437178747fcf4c83ad",
+          "label": "am-agent / strefa",
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "type": "network_zone",
+          "attributes": {
+            "classification": "dmz",
+            "default_traffic": "deny"
+          }
+        },
+        {
+          "id": "tf-e585db9a3546f25a5577",
+          "label": "am-agent",
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "type": "compute_unit",
+          "attributes": {
+            "kind": "container",
+            "zone": "tf-e1437178747fcf4c83ad",
+            "isolation": "container",
+            "admin_access": []
+          }
+        },
+        {
+          "id": "tf-8393163e48fc068baae4",
+          "label": "am-agent / agent",
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "type": "agent",
+          "attributes": {
+            "role": "support",
+            "autonomy": "autonomous",
+            "identity": "tf-4514016b416d205d4d3b",
+            "memory": "none",
+            "model": "remote"
+          }
+        },
+        {
+          "id": "tf-c04b9f317bade145a14b",
+          "label": "Internet",
+          "provenance": "cai",
+          "tf_address": null,
+          "type": "network_zone",
+          "attributes": {
+            "classification": "internet",
+            "default_traffic": "allow"
+          }
+        },
+        {
+          "id": "tf-e5887573456866dc009f",
+          "label": "Wyjście internetowe",
+          "provenance": "cai",
+          "tf_address": null,
+          "type": "external_service",
+          "attributes": {
+            "kind": "internet",
+            "address": "https://example.invalid"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "tf-d29f1ba455e09dfa42d0",
+          "type": "runs_on",
+          "source": "tf-8393163e48fc068baae4",
+          "target": "tf-e585db9a3546f25a5577",
+          "iam_roles": [],
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "tf_addresses": [
+            "google_cloud_run_v2_service.am_agent"
+          ],
+          "observed": null,
+          "trust": null,
+          "input_kind": null
+        },
+        {
+          "id": "tf-8a0fbb0bd238c43677df",
+          "type": "authenticates_via",
+          "source": "tf-e585db9a3546f25a5577",
+          "target": "tf-4514016b416d205d4d3b",
+          "iam_roles": [],
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "tf_addresses": [
+            "google_cloud_run_v2_service.am_agent"
+          ],
+          "observed": null,
+          "trust": null,
+          "input_kind": null
+        },
+        {
+          "id": "tf-646cc1ecc95dfe393ac3",
+          "type": "authenticates_via",
+          "source": "tf-8393163e48fc068baae4",
+          "target": "tf-4514016b416d205d4d3b",
+          "iam_roles": [],
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "tf_addresses": [
+            "google_cloud_run_v2_service.am_agent"
+          ],
+          "observed": null,
+          "trust": null,
+          "input_kind": null
+        },
+        {
+          "id": "tf-365a0c4ae169f3dca168",
+          "type": "network_reachable",
+          "source": "tf-c04b9f317bade145a14b",
+          "target": "tf-e585db9a3546f25a5577",
+          "iam_roles": [],
+          "provenance": "cai",
+          "tf_address": "google_cloud_run_v2_service.am_agent",
+          "tf_addresses": [
+            "google_cloud_run_v2_service.am_agent"
+          ],
+          "observed": null,
+          "trust": null,
+          "input_kind": null
+        }
+      ],
+      "controls": [],
+      "layout": {},
+      "import_metadata": {
+        "source": "cai",
+        "kind": "state",
+        "sha256": "4234d58811179a66ea12f8b4f972f0d2921b0dcbd6a0ce47032a78ef18211275",
+        "mapped": [
+          "//iam.googleapis.com/projects/am-training-demo/serviceAccounts/am-agent@am-training-demo.iam.gserviceaccount.com",
+          "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+          "//storage.googleapis.com/TEST_data",
+          "//storage.googleapis.com/TEST_manual"
+        ],
+        "unmapped": [],
+        "warnings": [
+          "Cloud Run: referencje sekretów i niejawne wartości domyślne wymagają przeglądu: //run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+          "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Plan zawiera wartości nieznane; nie są uznawane za zabezpieczenia.",
+          "Ograniczenia wspólnego mapowania: google_storage_bucket.cai_44aca770931df7eb: Wrażliwość danych nieznana; domyślnie internal — uzupełnij adnotację.",
+          "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Autonomia autonomous, pamięć none i model remote to jawne wartości startowe edytora.",
+          "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Ingress ALL oznacza publiczny endpoint sieciowy; anonimowy dostęp zależy osobno od IAM.",
+          "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Egress przez VPC/nieznany: NAT, routing i firewall nie dowodzą dostępu do internetu."
+        ]
+      }
+    },
+    "report": {
+      "source": "cai",
+      "kind": "state",
+      "sha256": "4234d58811179a66ea12f8b4f972f0d2921b0dcbd6a0ce47032a78ef18211275",
+      "mapped": [
+        "//iam.googleapis.com/projects/am-training-demo/serviceAccounts/am-agent@am-training-demo.iam.gserviceaccount.com",
+        "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+        "//storage.googleapis.com/TEST_data",
+        "//storage.googleapis.com/TEST_manual"
+      ],
+      "unmapped": [],
+      "warnings": [
+        "Cloud Run: referencje sekretów i niejawne wartości domyślne wymagają przeglądu: //run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+        "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Plan zawiera wartości nieznane; nie są uznawane za zabezpieczenia.",
+        "Ograniczenia wspólnego mapowania: google_storage_bucket.cai_44aca770931df7eb: Wrażliwość danych nieznana; domyślnie internal — uzupełnij adnotację.",
+        "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Autonomia autonomous, pamięć none i model remote to jawne wartości startowe edytora.",
+        "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Ingress ALL oznacza publiczny endpoint sieciowy; anonimowy dostęp zależy osobno od IAM.",
+        "Ograniczenia wspólnego mapowania: google_cloud_run_v2_service.am_agent: Egress przez VPC/nieznany: NAT, routing i firewall nie dowodzą dostępu do internetu."
+      ]
+    },
+    "node_resources": {
+      "tf-4514016b416d205d4d3b": "//iam.googleapis.com/projects/am-training-demo/serviceAccounts/am-agent@am-training-demo.iam.gserviceaccount.com",
+      "tf-e31e7127b10e535dde4c": "//storage.googleapis.com/TEST_data",
+      "tf-cc80d5c321b26d682ee5": "//storage.googleapis.com/TEST_manual",
+      "tf-e1437178747fcf4c83ad": "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+      "tf-e585db9a3546f25a5577": "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+      "tf-8393163e48fc068baae4": "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent"
+    },
+    "education": {
+      "title": "Kod, stan i zachowanie",
+      "description": "Import offline Cloud Asset Inventory i porównanie ograniczonych projekcji grafu Terraform, CAI oraz OTel.",
+      "review_status": "ai_draft",
+      "limitations": "Różnica jest kandydatem dryfu, nie dowodem ręcznej zmiany. Sprawdź zakres, czas eksportu, uprawnienia eksportera i jawne mapowanie nazw CAI na adresy Terraform. Brak danych nie dowodzi braku zasobu. OTel obejmuje próby, również odmowy. Nie wykonujemy zmian w chmurze.",
+      "sources": [
+        "https://cloud.google.com/asset-inventory/docs/reference/rest/v1/Asset",
+        "https://cloud.google.com/asset-inventory/docs/exporting-to-cloud-storage",
+        "https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services",
+        "https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services",
+        "https://opentelemetry.io/docs/specs/otlp/"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "tf-4514016b416d205d4d3b",
+      "label": "am-agent",
+      "type": "identity",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-e31e7127b10e535dde4c",
+      "label": "TEST_data",
+      "type": "data_store",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-cc80d5c321b26d682ee5",
+      "label": "TEST_manual",
+      "type": "data_store",
+      "provenance": "cai",
+      "layers": [
+        "state"
+      ]
+    },
+    {
+      "id": "tf-e1437178747fcf4c83ad",
+      "label": "am-agent / strefa",
+      "type": "network_zone",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-e585db9a3546f25a5577",
+      "label": "am-agent",
+      "type": "compute_unit",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-8393163e48fc068baae4",
+      "label": "am-agent / agent",
+      "type": "agent",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tf-c04b9f317bade145a14b",
+      "label": "Internet",
+      "type": "network_zone",
+      "provenance": "cai",
+      "layers": [
+        "state"
+      ]
+    },
+    {
+      "id": "tf-e5887573456866dc009f",
+      "label": "Wyjście internetowe",
+      "type": "external_service",
+      "provenance": "cai",
+      "layers": [
+        "state"
+      ]
+    },
+    {
+      "id": "tf-f80fbd67c3c825adc6a9",
+      "label": "TEST_missing",
+      "type": "data_store",
+      "provenance": "tf_plan",
+      "layers": [
+        "code"
+      ]
+    },
+    {
+      "id": "otel-c0bd79c528f23bb48c48",
+      "label": "TEST_outside_tool",
+      "type": "unmapped",
+      "provenance": "otel",
+      "layers": [
+        "behavior"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "tf-d29f1ba455e09dfa42d0",
+      "source": "tf-8393163e48fc068baae4",
+      "target": "tf-e585db9a3546f25a5577",
+      "type": "runs_on",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-8a0fbb0bd238c43677df",
+      "source": "tf-e585db9a3546f25a5577",
+      "target": "tf-4514016b416d205d4d3b",
+      "type": "authenticates_via",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-646cc1ecc95dfe393ac3",
+      "source": "tf-8393163e48fc068baae4",
+      "target": "tf-4514016b416d205d4d3b",
+      "type": "authenticates_via",
+      "provenance": "tf_plan",
+      "layers": [
+        "code",
+        "state"
+      ]
+    },
+    {
+      "id": "tf-365a0c4ae169f3dca168",
+      "source": "tf-c04b9f317bade145a14b",
+      "target": "tf-e585db9a3546f25a5577",
+      "type": "network_reachable",
+      "provenance": "cai",
+      "layers": [
+        "state"
+      ]
+    },
+    {
+      "id": "edge-otel-c0bd79c528f23bb48c48",
+      "source": "tf-8393163e48fc068baae4",
+      "target": "otel-c0bd79c528f23bb48c48",
+      "type": "observed attempt",
+      "provenance": "otel",
+      "layers": [
+        "behavior"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "state_only",
+      "nodes": [
+        "tf-c04b9f317bade145a14b"
+      ],
+      "edges": [],
+      "detail": "W stanie, nie w kodzie — kandydat dryfu; sprawdź kompletność mapowania i eksportów."
+    },
+    {
+      "kind": "state_only",
+      "nodes": [
+        "tf-cc80d5c321b26d682ee5"
+      ],
+      "edges": [],
+      "detail": "W stanie, nie w kodzie — kandydat dryfu; sprawdź kompletność mapowania i eksportów."
+    },
+    {
+      "kind": "configuration_changed",
+      "nodes": [
+        "tf-e1437178747fcf4c83ad"
+      ],
+      "edges": [],
+      "detail": "Różne pola projekcji: classification"
+    },
+    {
+      "kind": "configuration_changed",
+      "nodes": [
+        "tf-e31e7127b10e535dde4c"
+      ],
+      "edges": [],
+      "detail": "Różne pola projekcji: sensitivity"
+    },
+    {
+      "kind": "state_only",
+      "nodes": [
+        "tf-e5887573456866dc009f"
+      ],
+      "edges": [],
+      "detail": "W stanie, nie w kodzie — kandydat dryfu; sprawdź kompletność mapowania i eksportów."
+    },
+    {
+      "kind": "code_only",
+      "nodes": [
+        "tf-f80fbd67c3c825adc6a9"
+      ],
+      "edges": [],
+      "detail": "W kodzie, nie w stanie — możliwe niewdrożenie lub niepełny eksport/mapowanie."
+    },
+    {
+      "kind": "state_relation_only",
+      "nodes": [
+        "tf-c04b9f317bade145a14b",
+        "tf-e585db9a3546f25a5577"
+      ],
+      "edges": [
+        "tf-365a0c4ae169f3dca168"
+      ],
+      "detail": ""
+    },
+    {
+      "kind": "behavior_outside_model",
+      "nodes": [
+        "tf-8393163e48fc068baae4",
+        "otel-c0bd79c528f23bb48c48"
+      ],
+      "edges": [],
+      "detail": "Span wskazuje element lub relację poza kodem i stanem; możliwy brak adnotacji/instrumentacji."
+    }
+  ],
+  "otel": {
+    "schema_version": "1.0",
+    "source": "otel",
+    "sha256": "f89b6570513f92215ea49458731b305255d6e4b516d564a9b68bc3579fd36e36",
+    "content_mode": "none",
+    "spans": [
+      {
+        "key": "11111111111111111111111111111111:1111111111111111",
+        "trace_id": "11111111111111111111111111111111",
+        "span_id": "1111111111111111",
+        "parent_id": null,
+        "name": "TEST_outside_tool",
+        "service": "unknown",
+        "start_ns": "1796292000000000000",
+        "end_ns": "1796292001000000000",
+        "start": "2026-12-03T10:00:00.000000+00:00",
+        "end": "2026-12-03T10:00:01.000000+00:00",
+        "status": "unset",
+        "nodes": [
+          "tf-8393163e48fc068baae4"
+        ],
+        "edges": [],
+        "attributes": {},
+        "events": [],
+        "target": null,
+        "source": "tf-8393163e48fc068baae4",
+        "relation": null,
+        "operation": "execute_tool",
+        "untrusted": false,
+        "risk_class": null
+      }
+    ],
+    "findings": [
+      {
+        "kind": "unmapped",
+        "spans": [
+          "11111111111111111111111111111111:1111111111111111"
+        ],
+        "nodes": [
+          "tf-8393163e48fc068baae4"
+        ],
+        "edges": [],
+        "rules": []
+      }
+    ],
+    "observed": {},
+    "unused_permissions": [],
+    "education": {
+      "title": "Obserwacje OpenTelemetry",
+      "review_status": "ai_draft",
+      "description": "Import offline OTLP JSON. Ślad jest niezaufanym dowodem deklarowanym przez instrumentację, nie atestacją wykonania.",
+      "limitations": "Obserwacja obejmuje próby, także błędy i odmowy. Brak obserwacji nie dowodzi nieużywania uprawnienia. Sekwencja niezaufane wejście → narzędzie to kandydat przejęcia sterowania, nie dowód związku przyczynowego. Redakcja wzorcowa nie gwarantuje usunięcia wszystkich danych wrażliwych; tryb bez treści pomija atrybuty i zdarzenia.",
+      "findings": {
+        "context_gap": "Luka w obserwowalności — brak rodzica, sprzeczny kontekst lub wiele korzeni; możliwy częściowy eksport albo sampling.",
+        "undeclared_use": "Użycie niezadeklarowane — ślad wskazuje relację nieobecną w grafie, również gdy próba zakończyła się odmową.",
+        "unmapped": "Unmapped — span lub jego wywołujący nie ma jednoznacznego odpowiednika w modelu.",
+        "control_takeover_candidate": "Niezaufane wejście poprzedza narzędzie egress/write/destructive w powiązanym kontekście. Sprawdź R01/R02, guardrails, tool_policy, human_approval i egress_proxy; deklaracja kontrolki nie dowodzi blokady.",
+        "test_canary_flow": "Ten sam fikcyjny kanarek TEST_CANARY_ w wyniku odczytu i argumentach późniejszego narzędzia. To dowód przepływu w śladzie, nie potwierdzenie dostarczenia danych na zewnątrz."
+      },
+      "sources": [
+        "https://opentelemetry.io/docs/specs/otlp/",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+        "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md",
+        "https://github.com/google/adk-python/blob/main/src/google/adk/telemetry/tracing.py",
+        "https://www.w3.org/TR/trace-context/"
+      ]
+    },
+    "summary": {
+      "spans": 1,
+      "traces": 1,
+      "mapped_edges": 0,
+      "unmapped": 1
+    }
+  },
+  "education": {
+    "title": "Kod, stan i zachowanie",
+    "description": "Import offline Cloud Asset Inventory i porównanie ograniczonych projekcji grafu Terraform, CAI oraz OTel.",
+    "review_status": "ai_draft",
+    "limitations": "Różnica jest kandydatem dryfu, nie dowodem ręcznej zmiany. Sprawdź zakres, czas eksportu, uprawnienia eksportera i jawne mapowanie nazw CAI na adresy Terraform. Brak danych nie dowodzi braku zasobu. OTel obejmuje próby, również odmowy. Nie wykonujemy zmian w chmurze.",
+    "sources": [
+      "https://cloud.google.com/asset-inventory/docs/reference/rest/v1/Asset",
+      "https://cloud.google.com/asset-inventory/docs/exporting-to-cloud-storage",
+      "https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services",
+      "https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services",
+      "https://opentelemetry.io/docs/specs/otlp/"
+    ]
+  },
+  "bindings_count": 3
+}

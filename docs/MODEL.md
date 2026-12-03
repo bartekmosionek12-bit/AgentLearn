@@ -133,3 +133,8 @@ Domyślne pola nowego schematu są pomijane wyłącznie przy obliczaniu starego 
 ## Obserwacje OTel (Etap 9)
 
 Importer nie tworzy uprawnień ani nowych węzłów: podgląd mapuje ślady na istniejący graf. Zastosowanie ustawia `Edge.observed` jako migawkę `count`, `first_seen`, `last_seen` (także próby zakończone odmową). Ponowny import zastępuje liczniki. Pochodzenie deklaracji i `ImportMetadata` Terraforma pozostają zachowane; raport w pamięci ma `source: otel` i hash pliku. Zapis projektu utrwala jedynie agregaty. Wersja modelu nadal 1.1. [Pełna semantyka i ograniczenia](OTEL.md).
+
+
+## Stan CAI i widok warstw (Etap 10)
+
+Graf stanu wykorzystuje istniejące `provenance: cai` oraz `ImportMetadata.source: cai`, `kind: state`. `tf_address` pozostaje tylko przy jawnym powiązaniu z istniejącym kodem. Widok porównawczy ma dodatkowe, nietrwałe listy `layers`; znaczniki niezmapowanych spanów OTel nie są nowym typem węzła modelu. Graf porównawczy jest tylko do odczytu, a wczytanie stanu zapisuje poprawny model 1.1. [Format i zakres porównania](CAI.md).

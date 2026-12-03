@@ -1,4 +1,4 @@
-# agent-defense-range — Etapy 0–9 i import Terraforma
+# agent-defense-range — Etapy 0–10 i import Terraforma
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
@@ -176,7 +176,7 @@ Przycisk **Potok CI** pokazuje rzeczywiste wyniki Trivy, Syft, Gitleaks, cosign 
 
 Przycisk **Terraform** importuje offline JSON `terraform show -json` (plan/stan): Cloud Run, konta usług i IAM, Storage/Firestore, metadane Secret Manager oraz sieci/firewall. Etykiety i opcjonalny YAML dodają semantykę agentów i narzędzi. Podgląd pokazuje unmapped i ostrzeżenia; po wczytaniu grafu automatycznie otwiera się analiza. Pochodzenie plan/stan jest zachowane przy zapisie. [Instrukcja i przykłady](docs/TERRAFORM.md), [raport etapu](reports/STAGE-TERRAFORM.md). Nie parsujemy `.tf`, nie łączymy się z GCP i nie importujemy wartości sekretów.
 
-Na później, poza importerem Terraforma: Cloud Asset Inventory i porównanie kodu z faktycznym stanem (wykrywanie dryfu). Etap 6 udostępnia opcjonalny lokalny model Qwen2.5 0.5B na CPU zamiast symulatora; gateway i OPA nadal sprawdzają każdą akcję. [Instrukcja](docs/LOCAL-MODEL.md), [raport etapu](reports/STAGE-6.md).
+Osobny adapter Cloud Asset Inventory i porównanie kodu ze stanem są opisane w etapie 10 poniżej. Etap 6 udostępnia opcjonalny lokalny model Qwen2.5 0.5B na CPU zamiast symulatora; gateway i OPA nadal sprawdzają każdą akcję. [Instrukcja](docs/LOCAL-MODEL.md), [raport etapu](reports/STAGE-6.md).
 
 ## Treści i źródła
 
@@ -194,4 +194,8 @@ Model 1.1 wczytuje projekty 1.0 automatycznie i zachowuje pochodzenie zasobów. 
 
 **Ryzyka → Ślady OTel** importuje offline plik OTLP JSON, mapuje spany na istniejący graf i pokazuje oś czasu, niezadeklarowane próby, luki kontekstu oraz kandydatów do przeglądu uprawnień. Redakcja jest zawsze włączona; dostępny jest tryb bez treści. Symulator eksportuje plik spanów. [Instrukcja, format i ograniczenia](docs/OTEL.md), [raport etapu](reports/STAGE-9.md).
 
-Następny etap po osobnej akceptacji: **10** import CAI i porównanie kod–stan–zachowanie. Nie został rozpoczęty. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.
+## Cloud Asset Inventory i dryf (Etap 10)
+
+Przycisk **CAI / dryf** importuje plik Asset JSON/JSONL i porównuje warstwy KOD (bieżący graf Terraforma), STAN (CAI) i ZACHOWANIE (opcjonalny OTLP). Jawne mapowanie pełnych nazw CAI na adresy Terraform zapobiega zgadywaniu tożsamości zasobów. Różnice są kandydatami dryfu wymagającymi przeglądu zakresu i czasu eksportów. [Instrukcja i limity](docs/CAI.md), [raport](reports/STAGE-10.md).
+
+Etapy 7–10 są zrealizowane w opisanym zakresie. Dalsze rozszerzenia wymagają osobnej akceptacji. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.
