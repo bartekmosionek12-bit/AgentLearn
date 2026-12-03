@@ -1,4 +1,4 @@
-# agent-defense-range — Etapy 0–8 i import Terraforma
+# agent-defense-range — Etapy 0–9 i import Terraforma
 
 Lokalne laboratorium projektowania **obrony infrastruktury agentów AI**. Agent jest obiektem w grafie. Podstawowy edytor nie uruchamia modeli ani narzędzi. Opcjonalny eksport Etapu 4 uruchamia rzeczywiste komponenty autoryzacji oraz lokalne atrapy narzędzi. Silnik dopasowuje wzorce z YAML do grafu i wyjaśnia ryzyka oraz wpływ deklarowanych zabezpieczeń.
 
@@ -190,4 +190,8 @@ Model 1.1 wczytuje projekty 1.0 automatycznie i zachowuje pochodzenie zasobów. 
 
 **Ryzyka → Packi** ocenia baseline oraz OWASP Agentic 2026, pokazuje macierz pokrycia i podświetla ścieżki. Poprawki IAM korzystają z eksportu etapu 7. Osobny CLI skanuje ten sam plan w kontenerze Checkov bez sieci; raport można przypiąć do grafu przez hash i adresy Terraform. Wynik to pokrycie techniczne, nie certyfikacja ani ocena zgodności prawnej. [Instrukcja i format packów](docs/PACKS.md), [raport etapu](reports/STAGE-8.md).
 
-Następne etapy, każdy po osobnej akceptacji: **9** import plików OTel; **10** import CAI i porównanie kod–stan–zachowanie. Nie zostały rozpoczęte. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.
+## Ślady OpenTelemetry (Etap 9)
+
+**Ryzyka → Ślady OTel** importuje offline plik OTLP JSON, mapuje spany na istniejący graf i pokazuje oś czasu, niezadeklarowane próby, luki kontekstu oraz kandydatów do przeglądu uprawnień. Redakcja jest zawsze włączona; dostępny jest tryb bez treści. Symulator eksportuje plik spanów. [Instrukcja, format i ograniczenia](docs/OTEL.md), [raport etapu](reports/STAGE-9.md).
+
+Następny etap po osobnej akceptacji: **10** import CAI i porównanie kod–stan–zachowanie. Nie został rozpoczęty. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.

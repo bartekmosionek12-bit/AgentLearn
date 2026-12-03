@@ -128,3 +128,8 @@ Jedna krawędź może wynikać z kilku zasobów IAM oraz referencji usługi. `tf
 Domyślne pola nowego schematu są pomijane wyłącznie przy obliczaniu starego fingerprintu wykonawczego, aby migracja nie unieważniała istniejącego laboratorium. Niedomyślne provenance/adresy/observed uczestniczą w fingerprintcie. Kontrolki i reguły ryzyka zachowują dotychczasową semantykę.
 
 Źródła: https://developer.hashicorp.com/terraform/internals/json-format. `review_status: ai_draft`.
+
+
+## Obserwacje OTel (Etap 9)
+
+Importer nie tworzy uprawnień ani nowych węzłów: podgląd mapuje ślady na istniejący graf. Zastosowanie ustawia `Edge.observed` jako migawkę `count`, `first_seen`, `last_seen` (także próby zakończone odmową). Ponowny import zastępuje liczniki. Pochodzenie deklaracji i `ImportMetadata` Terraforma pozostają zachowane; raport w pamięci ma `source: otel` i hash pliku. Zapis projektu utrwala jedynie agregaty. Wersja modelu nadal 1.1. [Pełna semantyka i ograniczenia](OTEL.md).

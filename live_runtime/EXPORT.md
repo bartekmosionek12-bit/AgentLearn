@@ -56,3 +56,8 @@ docker compose -f compose.yaml -f compose.model.yaml --profile model run --build
 ```
 
 Model Qwen2.5 0.5B na CPU proponuje akcje, które sprawdza ten sam gateway i OPA. Scenariusze domyślne dotyczą `live-demo`. Raport: `results/model-report.json`. Brak prawdziwych płatności, poczty i wykonania kodu; pobranie wag wymaga internetu, inferencja jest lokalna. Uruchomienie standardowego Compose nadal korzysta z symulatora.
+
+
+## Plik śladów OTel
+
+Symulator zapisuje `results/traces.otlp.json`: korzeń przebiegu i spany scenariuszy narzędziowych (również odmów). Bez argumentów, bearerów i treści odpowiedzi. Jest to obserwacja klienta symulatora, nie pełna instrumentacja usług. Importuj plik w AgentLearn przez Ryzyka → Ślady OTel z wczytanym projektem użytym do eksportu. Nie jest potrzebny kolektor.
