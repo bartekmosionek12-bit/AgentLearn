@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 
 export function ImportReport({report}){
-  return <div className="terraform-report"><span className="draft">szkic - do weryfikacji</span><p><b>Źródło: {report.kind==='plan'?'plan Terraforma — przed wdrożeniem':'stan Terraforma'}</b></p><p>Odwzorowane zasoby: {report.mapped.length} · Unmapped: {report.unmapped.length}</p>
+  return <div className="terraform-report"><span className="draft">szkic - do weryfikacji</span><p><b>Źródło: {report.source==='cai'?'stan Cloud Asset Inventory':report.kind==='plan'?'plan Terraforma — przed wdrożeniem':'stan Terraforma'}</b></p><p>Odwzorowane zasoby: {report.mapped.length} · Unmapped: {report.unmapped.length}</p>
     <p className="muted">To źródło grafu. Edycje w aplikacji nie zmieniają Terraforma ani GCP.</p>
     {report.unmapped.length>0&&<details open><summary>Unmapped — nieodwzorowane zasoby</summary><ul>{report.unmapped.map(a=><li key={a}><code>{a}</code></li>)}</ul></details>}
     <details><summary>Ograniczenia i ostrzeżenia ({report.warnings.length})</summary><ul>{report.warnings.map(w=><li key={w}>{w}</li>)}</ul></details>

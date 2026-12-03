@@ -22,3 +22,7 @@
 .pack-choice { display:flex; gap:8px; align-items:flex-start; margin:12px 0; font-size:13px; }
 .pack-choice input { width:auto; flex-shrink:0; }
 .analysis-tabs { flex-wrap:wrap; }
+
+.modal:has([data-testid="cai-panel"]){width:min(1120px,95vw);max-width:min(1120px,95vw)}
+[data-testid="cai-panel"]{padding:20px;overflow-wrap:anywhere}
+[data-testid="cai-panel"]>label{display:block;margin-bottom:14px}
