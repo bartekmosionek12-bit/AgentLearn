@@ -1,0 +1,59 @@
+{
+  "format_version": "1.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "google_service_account.am_agent",
+          "type": "google_service_account",
+          "mode": "managed",
+          "values": {
+            "account_id": "am-agent",
+            "email": "am-agent@am-training-demo.iam.gserviceaccount.com"
+          }
+        },
+        {
+          "address": "google_storage_bucket.TEST_data",
+          "type": "google_storage_bucket",
+          "mode": "managed",
+          "values": {
+            "name": "TEST_data",
+            "labels": {
+              "sensitivity": "internal"
+            }
+          }
+        },
+        {
+          "address": "google_storage_bucket.TEST_missing",
+          "type": "google_storage_bucket",
+          "mode": "managed",
+          "values": {
+            "name": "TEST_missing"
+          }
+        },
+        {
+          "address": "google_cloud_run_v2_service.am_agent",
+          "type": "google_cloud_run_v2_service",
+          "mode": "managed",
+          "values": {
+            "name": "am-agent",
+            "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+            "labels": {
+              "agent_role": "support"
+            },
+            "template": [
+              {
+                "service_account": "am-agent@am-training-demo.iam.gserviceaccount.com",
+                "vpc_access": [
+                  {
+                    "egress": "ALL_TRAFFIC"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

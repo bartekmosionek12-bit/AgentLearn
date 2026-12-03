@@ -276,6 +276,26 @@ async def otel_import(request: Request):
         raise HTTPException(422, "Nieprawidłowy OTLP JSON lub graf. Limit 500 spanów, 128 atrybutów/zdarzeń i 12 poziomów zagnieżdżenia; bez duplikatów i cykli.") from None
 
 
+@app.post("/cai/compare")
+async def cai_compare(request: Request):
+    from adr.cai import compare
+    from adr.models import Project
+    from adr.terraform import parse
+    from starlette.concurrency import run_in_threadpool
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Import CAI przekracza 1 MiB; podziel pliki.")
+    try:
+        body = parse(raw.decode("utf-8-sig"), MAX_BYTES)
+        if set(body) - {"project", "cai", "bindings", "trace"} or not isinstance(body.get("cai"), str):
+            raise ValueError("Invalid envelope")
+        return await run_in_threadpool(compare, Project.model_validate(body["project"]), body["cai"], body.get("bindings"), body.get("trace"))
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError, OverflowError):
+        raise HTTPException(422, "Nieprawidłowy CAI Asset, mapowanie, OTLP lub graf. Limit 200 zasobów, 100 węzłów i 300 krawędzi łącznie; bez niepełnych stron i sprzecznych duplikatów.") from None
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

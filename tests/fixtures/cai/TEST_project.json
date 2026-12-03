@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.1",
+  "id": "terraform-547a605ba332",
+  "name": "Terraform / plan",
+  "education": {
+    "description": "Import offline planu lub stanu terraform show -json. Graf jest projekcją zadeklarowanych zasobów, nie dowodem efektywnych uprawnień ani dostępności sieci.",
+    "sources": [
+      "https://developer.hashicorp.com/terraform/internals/json-format",
+      "https://cloud.google.com/iam/docs/roles-overview",
+      "https://cloud.google.com/run/docs/securing/ingress",
+      "https://cloud.google.com/run/docs/configuring/vpc-direct-vpc",
+      "https://cloud.google.com/run/docs/configuring/services/secrets"
+    ],
+    "review_status": "ai_draft"
+  },
+  "nodes": [
+    {
+      "id": "tf-4514016b416d205d4d3b",
+      "label": "am-agent",
+      "provenance": "tf_plan",
+      "tf_address": "google_service_account.am_agent",
+      "type": "identity",
+      "attributes": {
+        "principal": "am-agent@am-training-demo.iam.gserviceaccount.com",
+        "roles": []
+      }
+    },
+    {
+      "id": "tf-e31e7127b10e535dde4c",
+      "label": "TEST_data",
+      "provenance": "tf_plan",
+      "tf_address": "google_storage_bucket.TEST_data",
+      "type": "data_store",
+      "attributes": {
+        "kind": "files",
+        "sensitivity": "internal"
+      }
+    },
+    {
+      "id": "tf-f80fbd67c3c825adc6a9",
+      "label": "TEST_missing",
+      "provenance": "tf_plan",
+      "tf_address": "google_storage_bucket.TEST_missing",
+      "type": "data_store",
+      "attributes": {
+        "kind": "files",
+        "sensitivity": "internal"
+      }
+    },
+    {
+      "id": "tf-e1437178747fcf4c83ad",
+      "label": "am-agent / strefa",
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "type": "network_zone",
+      "attributes": {
+        "classification": "internal",
+        "default_traffic": "deny"
+      }
+    },
+    {
+      "id": "tf-e585db9a3546f25a5577",
+      "label": "am-agent",
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "type": "compute_unit",
+      "attributes": {
+        "kind": "container",
+        "zone": "tf-e1437178747fcf4c83ad",
+        "isolation": "container",
+        "admin_access": []
+      }
+    },
+    {
+      "id": "tf-8393163e48fc068baae4",
+      "label": "am-agent / agent",
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "type": "agent",
+      "attributes": {
+        "role": "support",
+        "autonomy": "autonomous",
+        "identity": "tf-4514016b416d205d4d3b",
+        "memory": "none",
+        "model": "remote"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "tf-d29f1ba455e09dfa42d0",
+      "type": "runs_on",
+      "source": "tf-8393163e48fc068baae4",
+      "target": "tf-e585db9a3546f25a5577",
+      "iam_roles": [],
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "tf_addresses": [
+        "google_cloud_run_v2_service.am_agent"
+      ],
+      "observed": null,
+      "trust": null,
+      "input_kind": null
+    },
+    {
+      "id": "tf-8a0fbb0bd238c43677df",
+      "type": "authenticates_via",
+      "source": "tf-e585db9a3546f25a5577",
+      "target": "tf-4514016b416d205d4d3b",
+      "iam_roles": [],
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "tf_addresses": [
+        "google_cloud_run_v2_service.am_agent"
+      ],
+      "observed": null,
+      "trust": null,
+      "input_kind": null
+    },
+    {
+      "id": "tf-646cc1ecc95dfe393ac3",
+      "type": "authenticates_via",
+      "source": "tf-8393163e48fc068baae4",
+      "target": "tf-4514016b416d205d4d3b",
+      "iam_roles": [],
+      "provenance": "tf_plan",
+      "tf_address": "google_cloud_run_v2_service.am_agent",
+      "tf_addresses": [
+        "google_cloud_run_v2_service.am_agent"
+      ],
+      "observed": null,
+      "trust": null,
+      "input_kind": null
+    }
+  ],
+  "controls": [],
+  "layout": {},
+  "import_metadata": {
+    "source": "terraform",
+    "kind": "plan",
+    "sha256": "547a605ba332405ad9cd82a66da259df5c4f306657e5abae7fc7ccf4e89d60b8",
+    "mapped": [
+      "google_cloud_run_v2_service.am_agent",
+      "google_service_account.am_agent",
+      "google_storage_bucket.TEST_data",
+      "google_storage_bucket.TEST_missing"
+    ],
+    "unmapped": [],
+    "warnings": [
+      "google_storage_bucket.TEST_missing: Wrażliwość danych nieznana; domyślnie internal — uzupełnij adnotację.",
+      "google_cloud_run_v2_service.am_agent: Autonomia autonomous, pamięć none i model remote to jawne wartości startowe edytora.",
+      "google_cloud_run_v2_service.am_agent: Egress przez VPC/nieznany: NAT, routing i firewall nie dowodzą dostępu do internetu."
+    ]
+  }
+}

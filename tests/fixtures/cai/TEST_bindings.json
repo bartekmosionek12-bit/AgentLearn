@@ -1,0 +1,5 @@
+{
+  "//iam.googleapis.com/projects/am-training-demo/serviceAccounts/am-agent@am-training-demo.iam.gserviceaccount.com": "google_service_account.am_agent",
+  "//storage.googleapis.com/TEST_data": "google_storage_bucket.TEST_data",
+  "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent": "google_cloud_run_v2_service.am_agent"
+}

@@ -1,0 +1,63 @@
+{
+  "assets": [
+    {
+      "name": "//iam.googleapis.com/projects/am-training-demo/serviceAccounts/am-agent@am-training-demo.iam.gserviceaccount.com",
+      "assetType": "iam.googleapis.com/ServiceAccount",
+      "resource": {
+        "version": "v1",
+        "data": {
+          "email": "am-agent@am-training-demo.iam.gserviceaccount.com"
+        }
+      }
+    },
+    {
+      "name": "//storage.googleapis.com/TEST_data",
+      "assetType": "storage.googleapis.com/Bucket",
+      "resource": {
+        "version": "v1",
+        "data": {
+          "labels": {
+            "sensitivity": "pii"
+          },
+          "payload": "TEST_SECRET_CAI_NEVER_PERSIST"
+        }
+      }
+    },
+    {
+      "name": "//storage.googleapis.com/TEST_manual",
+      "assetType": "storage.googleapis.com/Bucket",
+      "resource": {
+        "version": "v1",
+        "data": {}
+      }
+    },
+    {
+      "name": "//run.googleapis.com/projects/am-training-demo/locations/europe-west1/services/am-agent",
+      "assetType": "run.googleapis.com/Service",
+      "resource": {
+        "version": "v2",
+        "data": {
+          "ingress": "INGRESS_TRAFFIC_ALL",
+          "labels": {
+            "agent_role": "support"
+          },
+          "template": {
+            "serviceAccount": "am-agent@am-training-demo.iam.gserviceaccount.com",
+            "vpcAccess": {
+              "egress": "ALL_TRAFFIC"
+            },
+            "containers": [
+              {
+                "env": [
+                  {
+                    "value": "TEST_SECRET_CAI_NEVER_PERSIST"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+title: Kod, stan i zachowanie
+description: Import offline Cloud Asset Inventory i porównanie ograniczonych projekcji grafu Terraform, CAI oraz OTel.
+review_status: ai_draft
+limitations: Różnica jest kandydatem dryfu, nie dowodem ręcznej zmiany. Sprawdź zakres, czas eksportu, uprawnienia eksportera i jawne mapowanie nazw CAI na adresy Terraform. Brak danych nie dowodzi braku zasobu. OTel obejmuje próby, również odmowy. Nie wykonujemy zmian w chmurze.
+sources:
+  - https://cloud.google.com/asset-inventory/docs/reference/rest/v1/Asset
+  - https://cloud.google.com/asset-inventory/docs/exporting-to-cloud-storage
+  - https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services
+  - https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services
+  - https://opentelemetry.io/docs/specs/otlp/
