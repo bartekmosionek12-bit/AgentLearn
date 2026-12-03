@@ -1,6 +1,7 @@
 """Deterministic contract checks against the live isolated stack; no model or exploitation."""
 import json
 import socket
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -36,6 +37,8 @@ def example(tool, metadata):
 
 def main(config):
     from runtime import token
+    from telemetry import TraceFile
+    telemetry = TraceFile()
     scenarios = json.loads(Path("/config/scenarios.json").read_text())
     results = []
 
@@ -69,7 +72,10 @@ def main(config):
             if expect == "currency_policy":
                 deny = deny or binding["policy"]
             expected = 400 if expect == "invalid" else 403 if deny else 200
-            check(key + ":" + case["id"], expected, request(action, bearer))
+            started = time.time_ns()
+            response = request(action, bearer)
+            telemetry.record(actor, tool, started, time.time_ns(), response[0], metadata["risk_class"])
+            check(key + ":" + case["id"], expected, response)
         duplicate = canonical(base)[:-1] + b',"tool":' + canonical(tool) + b'}'
         check(key + ":duplicate-json-key", 400, request(base, bearer, duplicate))
         check(key + ":caller-cannot-supply-actor", 400, request({**base, "actor": actor}, bearer))
@@ -85,5 +91,6 @@ def main(config):
               "coverage": config["coverage"], "results": results,
               "sources": scenarios["sources"], "review_status": scenarios["review_status"]}
     Path("/output/report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    telemetry.write("/output/traces.otlp.json")
     print(json.dumps({k: report[k] for k in ("passed", "total", "matched", "profile_hash")}), flush=True)
     return 0 if report["passed"] else 1

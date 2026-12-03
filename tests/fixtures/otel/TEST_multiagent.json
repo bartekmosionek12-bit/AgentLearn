@@ -1,0 +1,301 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "am-orchestrator"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "TEST_instrumentation",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000001",
+              "name": "invoke_agent support",
+              "kind": 1,
+              "startTimeUnixNano": "1796032801000000000",
+              "endTimeUnixNano": "1796032820500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "am-files"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "TEST_instrumentation",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "invoke_agent am-files",
+              "kind": 1,
+              "startTimeUnixNano": "1796032802000000000",
+              "endTimeUnixNano": "1796032815500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "am-files"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000002",
+              "name": "MCP",
+              "kind": 1,
+              "startTimeUnixNano": "1796032803000000000",
+              "endTimeUnixNano": "1796032803500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "crm-mcp"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "am-files"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "am-search"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "TEST_instrumentation",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000002",
+              "name": "invoke_agent am-search",
+              "kind": 1,
+              "startTimeUnixNano": "1796032804000000000",
+              "endTimeUnixNano": "1796032812500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "am-search"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000005",
+              "parentSpanId": "0000000000000004",
+              "name": "A2A",
+              "kind": 1,
+              "startTimeUnixNano": "1796032805000000000",
+              "endTimeUnixNano": "1796032805500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "am-search"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "delegates_to"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000006",
+              "parentSpanId": "0000000000000002",
+              "name": "identity",
+              "kind": 1,
+              "startTimeUnixNano": "1796032806000000000",
+              "endTimeUnixNano": "1796032806500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "idp"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "am-files"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "authenticates_via"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000007",
+              "parentSpanId": "0000000000000002",
+              "name": "resource",
+              "kind": 1,
+              "startTimeUnixNano": "1796032807000000000",
+              "endTimeUnixNano": "1796032807500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "knowledge"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "am-files"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "reads"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000008",
+              "parentSpanId": "0000000000000002",
+              "name": "TEST_unknown",
+              "kind": 1,
+              "startTimeUnixNano": "1796032808000000000",
+              "endTimeUnixNano": "1796032808500000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "vendor.new.attribute",
+                  "value": {
+                    "stringValue": "TEST_preserved"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "TEST_unmodeled"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

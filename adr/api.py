@@ -256,6 +256,26 @@ async def pack_evaluate(request: Request):
         raise HTTPException(422, "Nieprawidłowy projekt, pack lub znormalizowany raport Checkov.") from None
 
 
+@app.post("/otel/import")
+async def otel_import(request: Request):
+    from adr.otel import import_otel
+    from adr.models import Project
+    from adr.terraform import parse
+    from starlette.concurrency import run_in_threadpool
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Import OTel przekracza 1 MiB; podziel plik.")
+    try:
+        body = parse(raw.decode("utf-8-sig"), MAX_BYTES)
+        if set(body) - {"project", "trace", "content_mode"} or not isinstance(body.get("trace"), str):
+            raise ValueError("Invalid envelope")
+        return await run_in_threadpool(import_otel, body["trace"], Project.model_validate(body["project"]), body.get("content_mode", "redacted"))
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError, OverflowError):
+        raise HTTPException(422, "Nieprawidłowy OTLP JSON lub graf. Limit 500 spanów, 128 atrybutów/zdarzeń i 12 poziomów zagnieżdżenia; bez duplikatów i cykli.") from None
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

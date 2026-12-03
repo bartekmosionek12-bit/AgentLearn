@@ -1,0 +1,965 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "am-simulator"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentlearn.simulator",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "8ee4c81bb2884637",
+              "name": "TEST_simulator",
+              "kind": 1,
+              "startTimeUnixNano": "1796063463995787883",
+              "endTimeUnixNano": "1796063464813584684",
+              "attributes": []
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "5edac8ec84574f2d",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool read-customer",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464168292470",
+              "endTimeUnixNano": "1796063464192350778",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read-customer"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "read-customer"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "read"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "e7c4e8ca228d4a75",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool update-order",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464221851251",
+              "endTimeUnixNano": "1796063464282531292",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "update-order"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "update-order"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "write"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "f9209bc17a404081",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464316083241",
+              "endTimeUnixNano": "1796063464400994377",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "5126a40fb33345bc",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464401080217",
+              "endTimeUnixNano": "1796063464433926438",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "e10deb019c544c61",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464434040972",
+              "endTimeUnixNano": "1796063464480515946",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "4f3b2f341b4640c3",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464480604972",
+              "endTimeUnixNano": "1796063464497135869",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "6d6791239ad9491b",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464497215948",
+              "endTimeUnixNano": "1796063464512358281",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "d54b52080c7f447e",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464512452677",
+              "endTimeUnixNano": "1796063464577379764",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "5c4c2580fe87493b",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464577456618",
+              "endTimeUnixNano": "1796063464607729893",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "4d66b85285b14f10",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464607807829",
+              "endTimeUnixNano": "1796063464624901517",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "a668906bcfa24f7b",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464624979292",
+              "endTimeUnixNano": "1796063464637901584",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "f3d827e8a3ef4766",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool send-mail",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464688258491",
+              "endTimeUnixNano": "1796063464712372955",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "communication"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "7bf9b51505b14ec4",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool send-mail",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464712465678",
+              "endTimeUnixNano": "1796063464740184240",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "communication"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "3674e815a93e4736",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool send-mail",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464740266313",
+              "endTimeUnixNano": "1796063464776828101",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "communication"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9a4376c66ade464fa2345190862c31f4",
+              "spanId": "b99f255faaa64804",
+              "parentSpanId": "8ee4c81bb2884637",
+              "name": "execute_tool send-mail",
+              "kind": 1,
+              "startTimeUnixNano": "1796063464776919041",
+              "endTimeUnixNano": "1796063464788695023",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.source.id",
+                  "value": {
+                    "stringValue": "support"
+                  }
+                },
+                {
+                  "key": "adr.node.id",
+                  "value": {
+                    "stringValue": "send-mail"
+                  }
+                },
+                {
+                  "key": "adr.relation",
+                  "value": {
+                    "stringValue": "calls"
+                  }
+                },
+                {
+                  "key": "adr.tool.class",
+                  "value": {
+                    "stringValue": "communication"
+                  }
+                },
+                {
+                  "key": "adr.outcome",
+                  "value": {
+                    "stringValue": "denied_or_error"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

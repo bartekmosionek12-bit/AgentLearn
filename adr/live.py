@@ -196,7 +196,7 @@ def bundle(project):
         ".gitignore": ".env\nresults/\nmodels/\n",
         "results/.gitkeep": "",
     }
-    for name in ("Dockerfile", "common.py", "runtime.py", "simulator.py", "model_runner.py", "download_model.py"):
+    for name in ("Dockerfile", "common.py", "runtime.py", "simulator.py", "model_runner.py", "download_model.py", "telemetry.py"):
         files["runtime/" + name] = (ROOT / "live_runtime" / name).read_text(encoding="utf-8")
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:

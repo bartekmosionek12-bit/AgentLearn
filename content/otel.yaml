@@ -1,0 +1,16 @@
+title: Obserwacje OpenTelemetry
+review_status: ai_draft
+description: Import offline OTLP JSON. Ślad jest niezaufanym dowodem deklarowanym przez instrumentację, nie atestacją wykonania.
+limitations: Obserwacja obejmuje próby, także błędy i odmowy. Brak obserwacji nie dowodzi nieużywania uprawnienia. Sekwencja niezaufane wejście → narzędzie to kandydat przejęcia sterowania, nie dowód związku przyczynowego. Redakcja wzorcowa nie gwarantuje usunięcia wszystkich danych wrażliwych; tryb bez treści pomija atrybuty i zdarzenia.
+findings:
+  context_gap: Luka w obserwowalności — brak rodzica, sprzeczny kontekst lub wiele korzeni; możliwy częściowy eksport albo sampling.
+  undeclared_use: Użycie niezadeklarowane — ślad wskazuje relację nieobecną w grafie, również gdy próba zakończyła się odmową.
+  unmapped: Unmapped — span lub jego wywołujący nie ma jednoznacznego odpowiednika w modelu.
+  control_takeover_candidate: Niezaufane wejście poprzedza narzędzie egress/write/destructive w powiązanym kontekście. Sprawdź R01/R02, guardrails, tool_policy, human_approval i egress_proxy; deklaracja kontrolki nie dowodzi blokady.
+  test_canary_flow: Ten sam fikcyjny kanarek TEST_CANARY_ w wyniku odczytu i argumentach późniejszego narzędzia. To dowód przepływu w śladzie, nie potwierdzenie dostarczenia danych na zewnątrz.
+sources:
+  - https://opentelemetry.io/docs/specs/otlp/
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md
+  - https://github.com/google/adk-python/blob/main/src/google/adk/telemetry/tracing.py
+  - https://www.w3.org/TR/trace-context/
