@@ -32,7 +32,10 @@ Uruchom aplikację lokalnie, np.:
 
 W panelu Ryzyka → Ślady OTel rozwiń Lokalny odbiornik OTLP JSON i uruchom sesję.
 Wyślij OTLP JSON do `http://127.0.0.1:8000/v1/traces`, z `Content-Type: application/json`
-i nagłówkiem `X-AgentLearn-Token` skopiowanym z panelu. Token nie jest elementem URL.
+i nagłówkiem `X-AgentLearn-Token` skopiowanym z panelu. Token nie jest elementem URL. Nagłówek `X-AgentLearn-Token` jest wymagany także
+przez `GET /otel/live` i `POST /otel/live/stop`. Brak, stary lub wygasły token zwraca
+403. Panel obsługuje te nagłówki automatycznie. Uruchomienie nowej sesji zastępuje
+poprzednią; opóźnione zatrzymanie ze starego panelu nie zatrzyma nowej sesji.
 To adapter JSON dla lokalnego laboratorium, nie pełna implementacja collectora:
 brak protobuf, gRPC, kompresji, wysyłania dalej i trwałej kolejki.
 

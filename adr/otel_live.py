@@ -36,10 +36,23 @@ class LiveReceiver:
         with self.lock:
             return {'active': self.active(), 'sequence': self.sequence, 'report': self.report}
 
+    def authorize(self, token):
+        if not self.active() or not token or not token.isascii() or not secrets.compare_digest(self.token, token):
+            raise PermissionError('Receiver disabled or invalid token')
+
+    def session_snapshot(self, token):
+        with self.lock:
+            self.authorize(token)
+            return self.snapshot()
+
+    def stop_session(self, token):
+        with self.lock:
+            self.authorize(token)
+            self.stop()
+
     def ingest(self, token, text):
         with self.lock:
-            if not self.active() or not token or not secrets.compare_digest(self.token, token):
-                raise PermissionError('Receiver disabled or invalid token')
+            self.authorize(token)
             # Serialize bounded batches; retain only the latest sanitized report.
             report = import_otel(text, self.project, 'none')
             self.report = report

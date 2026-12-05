@@ -70,13 +70,13 @@ def test_live_http_and_boundaries():
         assert c.post('/v1/traces', json=trace).status_code == 403
         headers = {'X-AgentLearn-Token': token}
         assert c.post('/v1/traces', json=trace, headers=headers).status_code == 200
-        assert c.get('/otel/live').json()['sequence'] == 1
+        assert c.get('/otel/live', headers=headers).json()['sequence'] == 1
         assert c.post('/v1/traces', content=b'x').status_code == 415
         assert c.post('/v1/traces', json={}, headers=headers).status_code == 422
         assert c.post('/v1/traces', json=trace, headers={**headers, 'Origin': 'https://example.invalid'}).status_code == 403
         assert c.post('/v1/traces', content=b'x'*(1024*1024+1), headers={**headers, 'Content-Type': 'application/json'}).status_code == 413
-        assert c.post('/otel/live/stop').status_code == 200
-        assert c.get('/otel/live').json()['report'] is None
+        assert c.post('/otel/live/stop', headers=headers).status_code == 200
+        assert c.get('/otel/live', headers=headers).status_code == 403
     finally:
         receiver.stop()
 
@@ -108,3 +108,20 @@ def test_network_real_terraform(tmp_path):
     (tmp_path / 'base.tf').write_text(base, encoding='utf-8')
     run = subprocess.run(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','512m','--tmpfs','/tmp:size=256m','--mount',f'type=bind,source={tmp_path},target=/input,readonly',image], capture_output=True,text=True,timeout=60)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_old_session_cannot_read_or_stop_replacement():
+    p = load(ROOT / 'tests/fixtures/otel/TEST_project.json')
+    c = TestClient(app)
+    try:
+        old = c.post('/otel/live/start', json=p.model_dump(mode='json')).json()['token']
+        new = c.post('/otel/live/start', json=p.model_dump(mode='json')).json()['token']
+        for token in ('', old):
+            headers = {'X-AgentLearn-Token': token}
+            assert c.get('/otel/live', headers=headers).status_code == 403
+            assert c.post('/otel/live/stop', headers=headers).status_code == 403
+        headers = {'X-AgentLearn-Token': new}
+        assert c.get('/otel/live', headers=headers).json()['active']
+        assert c.post('/otel/live/stop', headers=headers).status_code == 200
+    finally:
+        receiver.stop()

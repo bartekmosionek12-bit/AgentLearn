@@ -210,3 +210,10 @@ Eksport poprawek zawiera osobną propozycję VPC/firewall dla Cloud Run i instru
 niezależnie od pomocniczych znalezisk grafu. To przygotowanie do przeglądu, nie pełne
 pokrycie frameworków ani ocena zgodności. [Format i zakres](docs/PACKS.md),
 [raport etapu](reports/STAGE-14.md).
+
+
+## Weryfikacja runtime i sesji (Etap 15)
+
+Odczyt i zatrzymanie odbiornika OTel wymagają tokena aktywnej sesji. Opóźnione żądanie
+starego panelu nie zatrzymuje nowej sesji. Ponownie sprawdzono działające laboratorium
+z symulatorem oraz pełne przepływy UI. [Raport](reports/STAGE-15.md).

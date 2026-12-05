@@ -329,16 +329,22 @@ async def live_start(request: Request):
 
 
 @app.post("/otel/live/stop")
-def live_stop():
+def live_stop(request: Request):
     from adr.otel_live import receiver
-    receiver.stop()
+    try:
+        receiver.stop_session(request.headers.get("x-agentlearn-token", ""))
+    except PermissionError:
+        raise HTTPException(403, "Receiver disabled or invalid token") from None
     return {"active": False}
 
 
 @app.get("/otel/live")
-def live_snapshot():
+def live_snapshot(request: Request):
     from adr.otel_live import receiver
-    return receiver.snapshot()
+    try:
+        return receiver.session_snapshot(request.headers.get("x-agentlearn-token", ""))
+    except PermissionError:
+        raise HTTPException(403, "Receiver disabled or invalid token") from None
 
 
 @app.post("/v1/traces")
