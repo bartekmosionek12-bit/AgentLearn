@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import {LiveOtel} from './LiveOtel';
 
 const modelKey=p=>JSON.stringify({...p,layout:{},edges:p.edges.map(e=>({...e,observed:null}))});
 export function Otel({project,onHighlight,onObserve,onExportFixes}) {
@@ -18,7 +19,7 @@ export function Otel({project,onHighlight,onObserve,onExportFixes}) {
   }catch(e){setError(e.message);}finally{setBusy(false);}};
   return <section data-testid="otel-panel"><h3>Ślady OTel · plik offline</h3><span className="draft">szkic - do weryfikacji</span>
     <p>Redakcja jest zawsze włączona. Surowy plik nie jest zapisywany. Ślad opisuje również próby zakończone odmową, a nie tylko wykonane działania.</p>
-    <label>Zakres treści<select aria-label="Zakres treści OTel" value={mode} onChange={e=>{setMode(e.target.value);setResult(null);setPlaying(false);}}><option value="redacted">Atrybuty po redakcji</option><option value="none">Bez treści — struktura i nazwy</option></select></label>
+    <LiveOtel project={project} onReport={value=>{setResult({key,value});setStep(0);setPlaying(false);}}/><label>Zakres treści<select aria-label="Zakres treści OTel" value={mode} onChange={e=>{setMode(e.target.value);setResult(null);setPlaying(false);}}><option value="redacted">Atrybuty po redakcji</option><option value="none">Bez treści — struktura i nazwy</option></select></label>
     <label>Plik OTLP JSON<input aria-label="Plik OTLP JSON" type="file" accept=".json" disabled={busy} onChange={e=>{load(e.target.files[0]);e.target.value='';}}/></label>
     {busy&&<p>Przetwarzam…</p>}{error&&<p role="alert">{error}</p>}{result&&!report&&<p>Graf uległ zmianie. Zaimportuj ślad ponownie.</p>}
     {report&&<><p>{report.summary.spans} spanów · {report.summary.traces} śladów · unmapped: {report.summary.unmapped}</p><p>{report.education.limitations}</p>

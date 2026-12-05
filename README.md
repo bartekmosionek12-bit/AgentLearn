@@ -198,4 +198,6 @@ Model 1.1 wczytuje projekty 1.0 automatycznie i zachowuje pochodzenie zasobów. 
 
 Przycisk **CAI / dryf** importuje plik Asset JSON/JSONL i porównuje warstwy KOD (bieżący graf Terraforma), STAN (CAI) i ZACHOWANIE (opcjonalny OTLP). Jawne mapowanie pełnych nazw CAI na adresy Terraform zapobiega zgadywaniu tożsamości zasobów. Różnice są kandydatami dryfu wymagającymi przeglądu zakresu i czasu eksportów. [Instrukcja i limity](docs/CAI.md), [raport](reports/STAGE-10.md).
 
-Etapy 7–10 są zrealizowane w opisanym zakresie. Dalsze rozszerzenia wymagają osobnej akceptacji. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.
+## Rozszerzenia 11–13
+
+Eksport poprawek zawiera osobną propozycję VPC/firewall dla Cloud Run i instrukcję scalenia ingress/egress. Panel OTel uruchamia lokalny odbiornik JSON z tokenem na 15 minut. Pack OWASP LLM 2025 korzysta z istniejących reguł i ma osobną macierz pokrycia. [Uruchomienie i ograniczenia](docs/EXTENSIONS.md), [raport](reports/STAGE-11-13.md). Model Armor/PAM oraz pełne opracowanie NIST/ISO/EU pozostają poza tym zakresem.

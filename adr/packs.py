@@ -23,7 +23,7 @@ def packs():
             if row["id"] in ids or not row["sources"] or row["review_status"] not in {"ai_draft", "reviewed"}:
                 raise ValueError("Invalid pack control")
             ids.add(row["id"])
-            if pack["framework"] == "agentic" and (row["id"] not in cat["frameworks"]["agentic"]["ids"] or pack["version"] != cat["frameworks"]["agentic"]["edition"]):
+            if pack["framework"] in {"agentic", "llm"} and (row["id"] not in cat["frameworks"][pack["framework"]]["ids"] or pack["version"] != cat["frameworks"][pack["framework"]]["edition"]):
                 raise ValueError("Framework identifier is not in the verified catalog")
             if not set(row["rules"]) <= cat["risks"].keys() or not set(row["controls"]) <= cat["controls"].keys():
                 raise ValueError("Unknown rule/control in pack")
@@ -35,8 +35,8 @@ def packs():
 
 def evaluate(project, selected, checkov=None):
     available = packs()
-    if not selected or len(selected) > 5 or len(set(selected)) != len(selected) or not set(selected) <= available.keys():
-        raise ValueError("Select 1–5 distinct known packs")
+    if not selected or len(selected) > 8 or len(set(selected)) != len(selected) or not set(selected) <= available.keys():
+        raise ValueError("Select 1–8 distinct known packs")
     analysis, results = analyze(project), []
     for pack_id in selected:
         pack = available[pack_id]
@@ -57,14 +57,18 @@ def evaluate(project, selected, checkov=None):
                                     "instruction": catalog()["controls"][c]["description"]} for c in row["controls"]]})
         results.append({"id": pack_id, "name": pack["name"], "version": pack["version"], "controls": rows,
                         "summary": dict(Counter(r["status"] for r in rows)), "placeholder": pack.get("status") == "placeholder"})
-    matrix = []
-    for ident in catalog()["frameworks"]["agentic"]["ids"]:
-        cells = []
-        for pack in results:
-            rows = [row for row in pack["controls"] if row["id"] == ident or any(
-                ident + ":2026" in catalog()["risks"][r]["owasp"]["agentic"] for r in row["rules"])]
-            status = "manual" if not rows or any(r["status"] == "manual" for r in rows) else "unsatisfied" if any(r["status"] == "unsatisfied" for r in rows) else "satisfied"
-            cells.append({"pack": pack["id"], "status": status})
-        matrix.append({"id": ident, "packs": cells})
-    return {"packs": results, "matrix": matrix, "notice": NOTICE, "review_status": "ai_draft",
+    matrices = {}
+    for framework in ("agentic", "llm"):
+        matrix = []
+        edition = catalog()["frameworks"][framework]["edition"]
+        for ident in catalog()["frameworks"][framework]["ids"]:
+            cells = []
+            for pack in results:
+                rows = [row for row in pack["controls"] if row["id"] == ident or any(
+                    ident + ":" + edition in catalog()["risks"][r]["owasp"][framework] for r in row["rules"])]
+                status = "manual" if not rows or any(r["status"] == "manual" for r in rows) else "unsatisfied" if any(r["status"] == "unsatisfied" for r in rows) else "satisfied"
+                cells.append({"pack": pack["id"], "status": status})
+            matrix.append({"id": ident, "packs": cells})
+        matrices[framework] = matrix
+    return {"packs": results, "matrix": matrices["agentic"], "matrices": matrices, "notice": NOTICE, "review_status": "ai_draft",
             "checkov": project_report(checkov, project) if checkov else {"status": "missing", "checks": [], "message": "Brak raportu Checkov dla tego planu."}}
