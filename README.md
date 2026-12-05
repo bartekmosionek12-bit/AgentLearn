@@ -201,3 +201,12 @@ Przycisk **CAI / dryf** importuje plik Asset JSON/JSONL i porównuje warstwy KOD
 ## Rozszerzenia 11–13
 
 Eksport poprawek zawiera osobną propozycję VPC/firewall dla Cloud Run i instrukcję scalenia ingress/egress. Panel OTel uruchamia lokalny odbiornik JSON z tokenem na 15 minut. Pack OWASP LLM 2025 korzysta z istniejących reguł i ma osobną macierz pokrycia. [Uruchomienie i ograniczenia](docs/EXTENSIONS.md), [raport](reports/STAGE-11-13.md). Model Armor/PAM oraz pełne opracowanie NIST/ISO/EU pozostają poza tym zakresem.
+
+
+## Checklisty organizacyjne (Etap 14)
+
+**Ryzyka → Packi** zawiera także NIST AI RMF, ISO/IEC 42001 i EU AI Act: łącznie
+12 autorskich pozycji z wymaganymi dowodami i źródłami. Ich status pozostaje ręczny,
+niezależnie od pomocniczych znalezisk grafu. To przygotowanie do przeglądu, nie pełne
+pokrycie frameworków ani ocena zgodności. [Format i zakres](docs/PACKS.md),
+[raport etapu](reports/STAGE-14.md).

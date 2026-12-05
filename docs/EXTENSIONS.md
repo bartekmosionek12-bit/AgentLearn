@@ -56,6 +56,5 @@ działania zabezpieczeń. To autorskie mapowanie techniczne, nie certyfikacja.
 
 Wersja 2025 jest celowo przypięta do istniejącego katalogu, nie oznacza najnowszej edycji.
 [Archiwum źródłowe OWASP 2025](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025).
-Szkielety NIST AI RMF, ISO 42001 i EU AI Act nadal nie wykonują oceny: pełne opracowanie
-ich zakresu i dowodów wymaga osobnego etapu. Nie dodano pozornej zgodności na podstawie
-samego grafu.
+Etap 14 rozszerza NIST AI RMF, ISO 42001 i EU AI Act o autorskie checklisty
+ręcznego przeglądu, opisane w [PACKS](PACKS.md). Nie są pełną oceną zgodności.

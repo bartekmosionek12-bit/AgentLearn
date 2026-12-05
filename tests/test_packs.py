@@ -74,7 +74,7 @@ def test_every_pack_control_before_after(pack_id, control_id):
         assert before["status"] == after["status"] == "manual"
 
 
-def test_reduced_risk_empty_graph_and_placeholders_are_not_green():
+def test_reduced_risk_empty_graph_and_manual_reviews_are_not_green():
     p = unsafe()
     from adr.models import Attachment
     p.controls.append(Attachment(id="TEST_IAM", control="iam_least_privilege", target="iam"))
@@ -84,8 +84,11 @@ def test_reduced_risk_empty_graph_and_placeholders_are_not_green():
     assert all(c["status"] == "manual" for p in empty["packs"] for c in p["controls"])
     for ident in ("nist-ai-rmf", "iso-42001", "eu-ai-act"):
         pack = packs()[ident]
-        assert pack["status"] == "placeholder" and not pack["controls"] and not pack["manual_checklist"]
-        assert evaluate(safe(), [ident])["packs"][0]["placeholder"]
+        assert pack["status"] == "manual_review" and len(pack["controls"]) == 4
+        assert all(r["required_evidence"] and r["id"].startswith("AL-") for r in pack["controls"])
+        assert not evaluate(safe(), [ident])["packs"][0]["placeholder"]
+        for p in (safe(), unsafe(), load(ROOT / "templates/blank.yaml")):
+            assert all(r["status"] == "manual" for r in evaluate(p, [ident])["packs"][0]["controls"])
 
 
 def test_multiple_packs_matrix_uses_registered_owasp_ids():
@@ -159,3 +162,14 @@ def test_real_checkov_on_same_fixture():
     assert report.scan_status == "complete" and len(report.checks) == 20
     assert any(c.status == "failed" for c in report.checks)
     assert project_report(report, imported())["status"] == "complete"
+
+
+def test_manual_pack_evidence_never_becomes_owasp_coverage():
+    p = unsafe()
+    original = p.model_dump_json()
+    report = evaluate(p, ['nist-ai-rmf', 'iso-42001', 'eu-ai-act'])
+    assert p.model_dump_json() == original
+    assert any(row['findings'] for pack in report['packs'] for row in pack['controls'])
+    assert all(row['status'] == 'manual' for pack in report['packs'] for row in pack['controls'])
+    assert all(cell['status'] == 'manual' for matrix in report['matrices'].values() for row in matrix for cell in row['packs'])
+    assert all(pack['note'] and pack['verified_on'] == '2026-12-05' for pack in report['packs'])

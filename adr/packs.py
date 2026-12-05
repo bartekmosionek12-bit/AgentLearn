@@ -23,9 +23,14 @@ def packs():
             if row["id"] in ids or not row["sources"] or row["review_status"] not in {"ai_draft", "reviewed"}:
                 raise ValueError("Invalid pack control")
             ids.add(row["id"])
+            if pack.get("status") == "manual_review" and (
+                row["rules"] or not row["id"].startswith("AL-") or not row.get("required_evidence")
+                or not row.get("framework_reference") or not pack.get("verified_on") or not pack.get("note")
+            ):
+                raise ValueError("Manual review requires evidence, internal identifiers and no automatic verdict")
             if pack["framework"] in {"agentic", "llm"} and (row["id"] not in cat["frameworks"][pack["framework"]]["ids"] or pack["version"] != cat["frameworks"][pack["framework"]]["edition"]):
                 raise ValueError("Framework identifier is not in the verified catalog")
-            if not set(row["rules"]) <= cat["risks"].keys() or not set(row["controls"]) <= cat["controls"].keys():
+            if not set(row.get("related_rules", [])) <= cat["risks"].keys() or not set(row["rules"]) <= cat["risks"].keys() or not set(row["controls"]) <= cat["controls"].keys():
                 raise ValueError("Unknown rule/control in pack")
             if row["enforcement_level"] not in {"infrastructure", "application", "organizational"}:
                 raise ValueError("Invalid enforcement level")
@@ -42,7 +47,7 @@ def evaluate(project, selected, checkov=None):
         pack = available[pack_id]
         rows = []
         for row in pack["controls"]:
-            findings = [f for f in analysis["findings"] if f["rule_id"] in row["rules"]]
+            findings = [f for f in analysis["findings"] if f["rule_id"] in row["rules"] + row.get("related_rules", [])]
             applicable = any(n.type in row["applies_to"] for n in project.nodes)
             status = "manual" if not row["rules"] or not applicable else "unsatisfied" if any(
                 f["status"] != "mitigated" for f in findings) else "satisfied"
@@ -55,7 +60,8 @@ def evaluate(project, selected, checkov=None):
                          "Istnieją aktywne ryzyka; obniżenie nie oznacza ich neutralizacji.",
                          "fixes": [{"control": c, "enforcement_level": catalog()["controls"][c]["enforcement_level"],
                                     "instruction": catalog()["controls"][c]["description"]} for c in row["controls"]]})
-        results.append({"id": pack_id, "name": pack["name"], "version": pack["version"], "controls": rows,
+        results.append({"id": pack_id, "name": pack["name"], "version": pack["version"], "controls": rows, "note": pack.get("note", ""),
+                        "verified_on": pack.get("verified_on"), "status": pack.get("status", "technical"),
                         "summary": dict(Counter(r["status"] for r in rows)), "placeholder": pack.get("status") == "placeholder"})
     matrices = {}
     for framework in ("agentic", "llm"):

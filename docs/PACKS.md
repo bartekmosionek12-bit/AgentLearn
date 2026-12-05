@@ -6,7 +6,7 @@ W edytorze wybierz **Ryzyka → Packi**, zaznacz baseline i/lub OWASP Agentic 20
 
 `satisfied` oznacza brak aktywnego dopasowania reguł w zadeklarowanym zakresie modelu. Nie dowodzi egzekwowania zabezpieczeń. `unsatisfied` obejmuje również ryzyko tylko obniżone. `manual` oznacza brak automatycznej reguły lub zasobów w zakresie. ASI08–ASI10 pozostają ręczne. Macierz OWASP × packi korzysta ze wspólnych reguł: dwie komórki nie stanowią dwóch niezależnych dowodów.
 
-Baseline obejmuje najmniejsze uprawnienia IAM, lethal trifecta, separację tożsamości, sekrety w vault i audyt. Pack Agentic zawiera wyłącznie ASI01–ASI10 z `content/frameworks.yaml`. Nie dodano packa LLM, identyfikatorów ATLAS ani treści norm prawnych. NIST AI RMF, ISO 42001 i EU AI Act są pustymi, wyłączonymi w UI szkieletami.
+Baseline obejmuje najmniejsze uprawnienia IAM, lethal trifecta, separację tożsamości, sekrety w vault i audyt. Pack Agentic zawiera wyłącznie ASI01–ASI10 z `content/frameworks.yaml`. Pack LLM używa przypiętej edycji 2025 i identyfikatorów LLM01–LLM10. ATLAS pozostaje poza zakresem. NIST AI RMF, ISO 42001 i EU AI Act oferują autorskie checklisty przeglądu ręcznego opisane poniżej.
 
 ## Format YAML
 
@@ -53,3 +53,33 @@ Powiązanie wymaga identycznego SHA-256 tekstu JSON po dekodowaniu UTF-8/BOM; fo
 Upload raportu jest niezaufaną deklaracją, bez weryfikacji podpisu. Hash wiąże dane z planem, nie potwierdza autentyczności skanu. Kontrole `CKV_GCP_*` nie oznaczają pełnego pokrycia CIS Google Cloud. Nie przepisujemy ani nie tworzymy własnych kontroli CIS. Checkov 3.2.495 przypięty digestem zgłasza wewnętrznie wersję 3.2.494; obie informacje zachowujemy.
 
 Źródła: [skanowanie planów](https://www.checkov.io/7.Scan%20Examples/Terraform%20Plan%20Scanning.html), [CLI](https://www.checkov.io/2.Basics/CLI%20Command%20Reference.html), rejestr `content/frameworks.yaml` i źródła poszczególnych packów.
+
+
+## Checklisty organizacyjne (etap 14)
+
+Wybierz NIST AI RMF, ISO/IEC 42001 lub EU AI Act i naciśnij **Zastosuj packi**.
+Każdy pack zawiera cztery pytania przeglądu, wymagane dowody i źródło sprawdzone
+2026-12-05. Rozwiń pozycję, aby zobaczyć listę dowodów i pomocnicze znaleziska grafu.
+Nie ma automatycznego zaliczenia ani zapisu odpowiedzi: dowody zbiera i ocenia osoba
+odpowiedzialna poza aplikacją. To materiał przygotowawczy, nie pełne odwzorowanie normy.
+
+- NIST: GOVERN, MAP, MEASURE, MANAGE w edycji AI RMF 1.0; autorska pomoc do przeglądu,
+  nie oficjalna checklista NIST ani zastępstwo ciągłego zarządzania ryzykiem.
+- ISO: zakres, cele, ryzyka, doskonalenie na podstawie publicznego opisu ISO/IEC 42001:2023.
+  Nie pozyskano pełnego tekstu normy i nie deklarujemy pokrycia klauzul.
+- EU: rola i zastosowanie, zakres obowiązków, przejrzystość oraz dowody i nadzór.
+  Nie kwalifikujemy zastosowania ani nie wyliczamy terminów obowiązywania przepisów.
+  Oficjalny przegląd Komisji jest materiałem orientacyjnym; aktualny tekst i zmiany
+  wymagają odrębnego sprawdzenia dla konkretnego systemu.
+
+Format: `status: manual_review`, identyfikatory `AL-*` należące do AgentLearn,
+`framework_reference` jako temat odniesienia, `required_evidence` jako lista dowodów.
+`rules` pozostaje puste, a opcjonalne `related_rules` pobiera istniejące znaleziska
+wyłącznie pomocniczo. Takie pozycje zawsze mają status `manual`, także dla pustego
+lub technicznie zabezpieczonego grafu; nie zwiększają pokrycia macierzy OWASP.
+Metadane packa obejmują `note`, `verified_on`, wersję i źródła. API działa offline;
+odnośniki są otwierane dopiero na życzenie użytkownika.
+
+Źródła: [NIST AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/),
+[publiczny opis ISO](https://www.iso.org/standard/42001),
+[przegląd Komisji Europejskiej](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai).

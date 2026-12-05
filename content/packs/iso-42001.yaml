@@ -1,14 +1,78 @@
 id: iso-42001
-name: ISO/IEC 42001
-version: TODO
-framework: placeholder
-source: https://www.iso.org/standard/81230.html
+name: ISO/IEC 42001 — przegląd przygotowawczy
+version: 2023 — opis publiczny
+framework: iso-42001
+status: manual_review
+source: https://www.iso.org/standard/42001
 sources:
-- https://www.iso.org/standard/81230.html
+- https://www.iso.org/standard/42001
 review_status: ai_draft
-status: placeholder
-note: Szkielet bez treści frameworka. Część techniczna i ręczna lista kontrolna wymagają
-  osobnej zgody.
-technical_controls: []
-manual_checklist: []
-controls: []
+verified_on: '2026-12-05'
+note: Autorska lista pytań do przeglądu, nie pełne odwzorowanie frameworka. Identyfikatory
+  AL-* należą do AgentLearn. Wyniki grafu są wyłącznie materiałem pomocniczym. Oparto
+  na publicznym opisie; bez pełnego tekstu normy i oceny klauzul.
+controls:
+- id: AL-ISO-42001-SCOPE
+  description: Zakres zarządzania AI
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Określ objęte systemy, procesy i role organizacji.
+  required_evidence:
+  - Zakres systemu zarządzania AI
+  - Lista odpowiedzialnych
+  sources:
+  - https://www.iso.org/standard/42001
+  review_status: ai_draft
+- id: AL-ISO-42001-OBJECTIVES
+  description: Polityka i cele
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Udokumentuj cele odpowiedzialnego rozwoju i użycia AI.
+  required_evidence:
+  - Polityka AI
+  - Cele i sposób ich przeglądu
+  sources:
+  - https://www.iso.org/standard/42001
+  review_status: ai_draft
+- id: AL-ISO-42001-RISK
+  description: Ryzyka i działania
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules:
+  - R01
+  - R03
+  - R12
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Zbierz ocenę ryzyka oraz plan jego ograniczania.
+  required_evidence:
+  - Ocena ryzyka
+  - Decyzje i plan działań
+  sources:
+  - https://www.iso.org/standard/42001
+  review_status: ai_draft
+- id: AL-ISO-42001-IMPROVE
+  description: Utrzymanie i doskonalenie
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules:
+  - R10
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Przejrzyj wyniki, zmiany i działania usprawniające.
+  required_evidence:
+  - Wyniki przeglądu
+  - Lista zmian i działań doskonalących
+  sources:
+  - https://www.iso.org/standard/42001
+  review_status: ai_draft
