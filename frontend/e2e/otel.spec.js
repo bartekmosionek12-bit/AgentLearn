@@ -5,11 +5,13 @@ const fixture=name=>path.resolve('../tests/fixtures/otel/'+name);
 async function open(page){
   await page.goto('/');
   await page.getByTestId('import-file').setInputFiles(fixture('TEST_project.json'));
+  await expect(page.locator('.project-title')).toContainText('TEST_otel multiagent');
   await page.getByRole('button',{name:/^Ryzyka/}).click();
   await page.getByRole('button',{name:'Ślady OTel',exact:true}).click();
   return page.getByTestId('otel-panel');
 }
 test('OTLP import redacts contents, shows takeover evidence, replays and saves counts only',async({page,request})=>{
+  page.on('dialog',d=>d.accept());
   const panel=await open(page);
   await panel.getByLabel('Plik OTLP JSON').setInputFiles(fixture('TEST_poisoned_readme.json'));
   await expect(panel).toContainText('3 spanów');

@@ -1,0 +1,51 @@
+name: Offline Terraform export validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'adr/**'
+      - 'tests/**'
+      - 'content/**'
+      - 'templates/**'
+      - 'uv.lock'
+      - 'pyproject.toml'
+      - 'requirements-test.lock'
+      - '.github/workflows/terraform-validation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: terraform-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install locked test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --require-hashes -r requirements-test.lock
+      - name: Prepare pinned provider and validator
+        run: |
+          curl --fail --location --retry 3 --output tests/terraform-validator/provider.zip \
+            https://releases.hashicorp.com/terraform-provider-google/7.12.0/terraform-provider-google_7.12.0_linux_amd64.zip
+          echo '50ccce39d403ba477943e6652ccb6913092d9dcce1d55533b00b66062888db3d  tests/terraform-validator/provider.zip' | sha256sum --check
+          docker build --tag adr-terraform-validator:1.14.0-google7.12.0 tests/terraform-validator
+      - name: Validate generated exports without cloud access
+        env:
+          ADR_TF_VALIDATE: '1'
+        run: >-
+          .venv/bin/python -m pytest -q
+          tests/test_security_fixes.py tests/test_terraform_fixes.py tests/test_extensions.py
+          --junitxml=data/terraform-validation.xml
+      - name: Preserve validation result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: terraform-validation
+          path: data/terraform-validation.xml
+          retention-days: 7
+          if-no-files-found: warn

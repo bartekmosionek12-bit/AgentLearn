@@ -1,14 +1,79 @@
 id: nist-ai-rmf
-name: NIST AI RMF
-version: TODO
-framework: placeholder
-source: https://www.nist.gov/itl/ai-risk-management-framework
+name: NIST AI RMF — przegląd ręczny
+version: 1.0 (2023)
+framework: nist-ai-rmf
+status: manual_review
+source: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 sources:
-- https://www.nist.gov/itl/ai-risk-management-framework
+- https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 review_status: ai_draft
-status: placeholder
-note: Szkielet bez treści frameworka. Część techniczna i ręczna lista kontrolna wymagają
-  osobnej zgody.
-technical_controls: []
-manual_checklist: []
-controls: []
+verified_on: '2026-12-05'
+note: Autorska lista pytań do przeglądu, nie pełne odwzorowanie frameworka. Identyfikatory
+  AL-* należą do AgentLearn. Wyniki grafu są wyłącznie materiałem pomocniczym.
+controls:
+- id: AL-NIST-AI-RMF-GOVERN
+  description: Odpowiedzialność za ryzyko
+  framework_reference: GOVERN
+  rules: []
+  related_rules:
+  - R10
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Wskaż właściciela decyzji, zasady przeglądu i sposób eskalacji.
+  required_evidence:
+  - Właściciel i zakres odpowiedzialności
+  - Polityka ryzyka i termin przeglądu
+  sources:
+  - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  review_status: ai_draft
+- id: AL-NIST-AI-RMF-MAP
+  description: Kontekst użycia
+  framework_reference: MAP
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Opisz cel, użytkowników, ograniczenia i możliwe szkody.
+  required_evidence:
+  - Opis zastosowania i osób dotkniętych
+  - Założenia oraz ograniczenia modelu
+  sources:
+  - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  review_status: ai_draft
+- id: AL-NIST-AI-RMF-MEASURE
+  description: Pomiar ryzyka
+  framework_reference: MEASURE
+  rules: []
+  related_rules:
+  - R01
+  - R02
+  - R03
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Zbierz wyniki testów i opisz luki w pomiarze.
+  required_evidence:
+  - Plan testów oraz wyniki
+  - Luki i niepewność pomiaru
+  sources:
+  - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  review_status: ai_draft
+- id: AL-NIST-AI-RMF-MANAGE
+  description: Postępowanie z ryzykiem
+  framework_reference: MANAGE
+  rules: []
+  related_rules:
+  - R12
+  - R13
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Ustal działania, priorytety, odpowiedzialnych i ponowną ocenę.
+  required_evidence:
+  - Rejestr ryzyk i decyzji
+  - Plan działań i monitorowania
+  sources:
+  - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  review_status: ai_draft

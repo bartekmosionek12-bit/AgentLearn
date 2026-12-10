@@ -296,6 +296,87 @@ async def cai_compare(request: Request):
         raise HTTPException(422, "Nieprawidłowy CAI Asset, mapowanie, OTLP lub graf. Limit 200 zasobów, 100 węzłów i 300 krawędzi łącznie; bez niepełnych stron i sprzecznych duplikatów.") from None
 
 
+async def bounded_json(request):
+    from adr.terraform import parse
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > MAX_BYTES:
+            raise HTTPException(413, "Request exceeds 1 MiB")
+    try:
+        return parse(raw.decode("utf-8-sig"), MAX_BYTES)
+    except (ValueError, RecursionError):
+        raise HTTPException(422, "Invalid JSON") from None
+
+
+@app.post("/terraform/network-fixes")
+async def network_fixes(request: Request):
+    from adr.models import Project
+    from adr.network_fixes import NetworkOptions, generate_network
+    body = await bounded_json(request)
+    try:
+        if set(body) != {"project", "options"}:
+            raise ValueError("Invalid envelope")
+        return generate_network(Project.model_validate(body["project"]), NetworkOptions.model_validate(body["options"]))
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(422, "Invalid Cloud Run target or network options") from None
+
+
+@app.post("/otel/live/start")
+async def live_start(request: Request):
+    from adr.otel_live import receiver
+    return receiver.start(await project_body(request))
+
+
+@app.post("/terraform/security-fixes")
+async def security_fixes(request: Request):
+    from adr.models import Project
+    from adr.security_fixes import SecurityOptions, generate_security
+    body = await bounded_json(request)
+    try:
+        if set(body) != {"project", "options"}:
+            raise ValueError("Invalid envelope")
+        return generate_security(Project.model_validate(body["project"]), SecurityOptions.model_validate(body["options"]))
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(422, "Invalid security export target or options") from None
+
+
+@app.post("/otel/live/stop")
+def live_stop(request: Request):
+    from adr.otel_live import receiver
+    try:
+        receiver.stop_session(request.headers.get("x-agentlearn-token", ""))
+    except PermissionError:
+        raise HTTPException(403, "Receiver disabled or invalid token") from None
+    return {"active": False}
+
+
+@app.get("/otel/live")
+def live_snapshot(request: Request):
+    from adr.otel_live import receiver
+    try:
+        return receiver.session_snapshot(request.headers.get("x-agentlearn-token", ""))
+    except PermissionError:
+        raise HTTPException(403, "Receiver disabled or invalid token") from None
+
+
+@app.post("/v1/traces")
+async def live_ingest(request: Request):
+    import json
+    from adr.otel_live import receiver
+    from starlette.concurrency import run_in_threadpool
+    if request.headers.get("content-type", "").split(";")[0] != "application/json" or request.headers.get("content-encoding", "identity") != "identity":
+        raise HTTPException(415, "Only uncompressed OTLP JSON supported")
+    body = await bounded_json(request)
+    try:
+        await run_in_threadpool(receiver.ingest, request.headers.get("x-agentlearn-token", ""), json.dumps(body))
+    except PermissionError:
+        raise HTTPException(403, "Receiver disabled or invalid token") from None
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError, OverflowError):
+        raise HTTPException(422, "Invalid OTLP batch") from None
+    return {}
+
+
 FRONTEND = ROOT / "frontend" / "dist"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets", check_dir=False), name="assets")
 

@@ -1,14 +1,79 @@
 id: eu-ai-act
-name: EU AI Act
-version: TODO
-framework: placeholder
-source: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+name: EU AI Act — kwalifikacja i dowody
+version: przegląd źródła 2026-12-05
+framework: eu-ai-act
+status: manual_review
+source: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 sources:
-- https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+- https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 review_status: ai_draft
-status: placeholder
-note: Szkielet bez treści frameworka. Część techniczna i ręczna lista kontrolna wymagają
-  osobnej zgody.
-technical_controls: []
-manual_checklist: []
-controls: []
+verified_on: '2026-12-05'
+note: Autorska lista pytań do przeglądu, nie pełne odwzorowanie frameworka. Identyfikatory
+  AL-* należą do AgentLearn. Wyniki grafu są wyłącznie materiałem pomocniczym. Nie
+  kwalifikuje systemu prawnie ani nie wylicza terminów; sprawdź aktualny tekst i zmiany
+  przepisów.
+controls:
+- id: AL-EU-AI-ACT-SCOPE
+  description: Rola i zastosowanie
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Ustal rolę organizacji, przeznaczenie systemu i właściwy zakres regulacji.
+  required_evidence:
+  - Opis roli i zastosowania
+  - Uzasadnienie kwalifikacji
+  sources:
+  - https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  review_status: ai_draft
+- id: AL-EU-AI-ACT-APPLICABILITY
+  description: Obowiązki i terminy
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Sprawdź zakazy, kategorię ryzyka, wyjątki i aktualne terminy dla danego zastosowania.
+  required_evidence:
+  - Aktualna podstawa prawna
+  - Udokumentowana ocena zakresu obowiązków
+  sources:
+  - https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  review_status: ai_draft
+- id: AL-EU-AI-ACT-TRANSPARENCY
+  description: Przejrzystość
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules: []
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Oceń wymagane informacje dla użytkowników i oznaczanie treści.
+  required_evidence:
+  - Przegląd komunikatów i oznaczeń
+  - Uzasadnienie zastosowania obowiązków
+  sources:
+  - https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  review_status: ai_draft
+- id: AL-EU-AI-ACT-EVIDENCE
+  description: Dowody i nadzór
+  framework_reference: Temat autorskiego przeglądu; nie identyfikator klauzuli
+  rules: []
+  related_rules:
+  - R10
+  - R01
+  - R12
+  controls: []
+  applies_to: []
+  enforcement_level: organizational
+  fix: Dla ustalonego zakresu zbierz dokumentację, testy, nadzór człowieka i proces
+    monitorowania.
+  required_evidence:
+  - Dokumentacja i wyniki testów
+  - Procedura nadzoru oraz incydentów
+  sources:
+  - https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  review_status: ai_draft

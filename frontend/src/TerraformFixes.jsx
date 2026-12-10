@@ -1,4 +1,6 @@
 import React,{useEffect,useState} from 'react';
+import {NetworkExport} from './NetworkExport';
+import {SecurityExport} from './SecurityExport';
 
 async function post(url,body) {
   const encoded=JSON.stringify(body);
@@ -22,7 +24,7 @@ export function TerraformFixes({project}) {
   }catch(e){setError(e.message);}finally{setBusy(false);}};
   return <div className="education" data-testid="terraform-fixes">
     <span className="draft">szkic - do weryfikacji</span>
-    <p>Zakres etapu 7: tylko IAM. Niczego nie wdrażamy. Pobierasz osobny plik do przeglądu; istniejące pliki Terraform pozostają pod Twoją kontrolą.</p>
+    <p>Eksport IAM i osobna propozycja sieci. Niczego nie wdrażamy. Pobierasz osobny plik do przeglądu; istniejące pliki Terraform pozostają pod Twoją kontrolą.</p>
     {error&&<p role="alert">{error}</p>}
     {!preview&&!error&&<p>Przygotowuję podgląd…</p>}
     {preview&&<>
@@ -35,8 +37,8 @@ export function TerraformFixes({project}) {
       {preview.manual_changes.map((m,i)=><div className="control-card" key={i}><strong>{m.target}</strong><p>{m.instruction}</p><p style={{overflowWrap:'anywhere'}}>{m.tf_addresses.join(', ')||'Brak adresu Terraform — wskaż zasób ręcznie.'}</p></div>)}
       <h3>Do wdrożenia w kodzie aplikacji / w procesie</h3>
       {preview.other_controls.filter(c=>c.enforcement_level!=='infrastructure').map(c=><div className="control-card" key={c.control+c.target}><strong>{c.title} · {c.enforcement_level}</strong><p>{c.instruction}</p></div>)}
-      <p>Pozostałe kontrolki infrastruktury wymagają osobnego przeglądu; ten eksport nie generuje konfiguracji sieci, ingress/egress ani mechanizmów runtime.</p>
-      <h3>Weryfikacja przed / po</h3><p>Po ręcznej zmianie kodu wykonaj terraform plan i terraform show -json. Wczytaj nowy plan oraz te same adnotacje co wcześniej. Porównanie nie zastępuje projektu w edytorze.</p>
+      <p>Pozostałe kontrolki infrastruktury wymagają osobnego przeglądu; propozycję sieci przygotujesz poniżej.</p>
+      <NetworkExport project={project}/><SecurityExport project={project}/><h3>Weryfikacja przed / po</h3><p>Po ręcznej zmianie kodu wykonaj terraform plan i terraform show -json. Wczytaj nowy plan oraz te same adnotacje co wcześniej. Porównanie nie zastępuje projektu w edytorze.</p>
       <label>Plan po zmianie JSON<input type="file" accept=".json" onChange={e=>{setAfter(e.target.files[0]);setComparison(null);}}/></label>
       <label>Adnotacje do planu po zmianie<input type="file" accept=".yaml,.yml" onChange={e=>{setAnnotations(e.target.files[0]);setComparison(null);}}/></label>
       <button disabled={!after||busy} onClick={compare}>{busy?'Porównuję…':'Porównaj przed / po'}</button>

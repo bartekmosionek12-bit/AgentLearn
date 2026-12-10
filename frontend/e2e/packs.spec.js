@@ -16,7 +16,7 @@ test('multiple packs show technical controls, graph paths, IAM fixes and manual 
   await openPacks(page,request);
   const panel=page.getByTestId('packs-panel');
   await panel.getByRole('checkbox',{name:/OWASP Top 10/}).check();
-  await expect(panel.getByRole('checkbox',{name:/NIST/})).toBeDisabled();
+  await expect(panel.getByRole('checkbox',{name:/NIST/})).toBeEnabled();
   await panel.getByRole('button',{name:'Zastosuj packi'}).click();
   const iam=page.getByTestId('pack-baseline-BASE-IAM');
   await expect(iam).toContainText('Niespełnione');
@@ -54,4 +54,24 @@ test('Checkov matches exact plan, maps findings and rejects mismatched evidence'
   await panel.getByRole('button',{name:'Zastosuj packi'}).click();
   await expect(panel).toContainText('Raport nie dotyczy tego samego planu');
   await expect(panel.getByTestId('checkov-row')).toHaveCount(0);
+});
+
+
+test('organizational packs remain manual and show evidence requirements',async({page,request})=>{
+  await openPacks(page,request);
+  const panel=page.getByTestId('packs-panel');
+  for(const name of [/NIST/,/ISO\/IEC/,/EU AI Act/])await panel.getByRole('checkbox',{name}).check();
+  await panel.getByRole('button',{name:'Zastosuj packi'}).click();
+  for(const id of ['nist-ai-rmf','iso-42001','eu-ai-act']){
+    const rows=panel.locator(`[data-testid^="pack-${id}-"]`);
+    await expect(rows).toHaveCount(4);
+    for(const row of await rows.all())await expect(row.locator('summary')).toContainText('Ręczne');
+  }
+  const row=panel.getByTestId('pack-nist-ai-rmf-AL-NIST-AI-RMF-GOVERN');
+  await row.locator('summary').click();
+  await expect(row).toContainText('Dowody do ręcznego zebrania');
+  await expect(row).toContainText('Właściciel i zakres odpowiedzialności');
+  await expect(panel).toContainText('bez pełnego tekstu normy');
+  await row.scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.resolve('../reports/screenshots/stage-14-manual-packs.jpg'),type:'jpeg'});
 });

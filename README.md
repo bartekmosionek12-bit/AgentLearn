@@ -198,4 +198,30 @@ Model 1.1 wczytuje projekty 1.0 automatycznie i zachowuje pochodzenie zasobów. 
 
 Przycisk **CAI / dryf** importuje plik Asset JSON/JSONL i porównuje warstwy KOD (bieżący graf Terraforma), STAN (CAI) i ZACHOWANIE (opcjonalny OTLP). Jawne mapowanie pełnych nazw CAI na adresy Terraform zapobiega zgadywaniu tożsamości zasobów. Różnice są kandydatami dryfu wymagającymi przeglądu zakresu i czasu eksportów. [Instrukcja i limity](docs/CAI.md), [raport](reports/STAGE-10.md).
 
-Etapy 7–10 są zrealizowane w opisanym zakresie. Dalsze rozszerzenia wymagają osobnej akceptacji. Odbiór OTel na żywo oraz rozszerzenie eksportu o sieć/Model Armor/PAM pozostają odłożone.
+## Rozszerzenia 11–13
+
+Eksport poprawek zawiera osobną propozycję VPC/firewall dla Cloud Run i instrukcję scalenia ingress/egress. Panel OTel uruchamia lokalny odbiornik JSON z tokenem na 15 minut. Pack OWASP LLM 2025 korzysta z istniejących reguł i ma osobną macierz pokrycia. [Uruchomienie i ograniczenia](docs/EXTENSIONS.md), [raport](reports/STAGE-11-13.md). Model Armor/PAM oraz pełne opracowanie NIST/ISO/EU pozostają poza tym zakresem.
+
+
+## Checklisty organizacyjne (Etap 14)
+
+**Ryzyka → Packi** zawiera także NIST AI RMF, ISO/IEC 42001 i EU AI Act: łącznie
+12 autorskich pozycji z wymaganymi dowodami i źródłami. Ich status pozostaje ręczny,
+niezależnie od pomocniczych znalezisk grafu. To przygotowanie do przeglądu, nie pełne
+pokrycie frameworków ani ocena zgodności. [Format i zakres](docs/PACKS.md),
+[raport etapu](reports/STAGE-14.md).
+
+
+## Weryfikacja runtime i sesji (Etap 15)
+
+Odczyt i zatrzymanie odbiornika OTel wymagają tokena aktywnej sesji. Opóźnione żądanie
+starego panelu nie zatrzymuje nowej sesji. Ponownie sprawdzono działające laboratorium
+z symulatorem oraz pełne przepływy UI. [Raport](reports/STAGE-15.md).
+
+
+## Model Armor i PAM (Etap 16)
+
+W oknie **Eksportuj poprawki** dostępne są osobne propozycje Model Armor i czasowego
+PAM dla operatora, z instrukcjami integracji. Eksport nie wdraża zasobów i nie oznacza
+kontrolek jako działające. Pełne `terraform validate` pozostaje do powtórzenia z powodu
+lokalnego błędu TLS providera. [Instrukcja](docs/SECURITY-EXPORT.md), [raport](reports/STAGE-16.md).

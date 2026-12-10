@@ -1,0 +1,177 @@
+id: owasp-llm-2025
+name: OWASP LLM — przypięta edycja 2025
+version: '2025'
+framework: llm
+sources:
+- https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+review_status: ai_draft
+controls:
+- id: LLM01
+  description: 'LLM01: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules:
+  - R01
+  controls:
+  - egress_proxy
+  - guardrails
+  - human_approval
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM02
+  description: 'LLM02: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules:
+  - R01
+  - R03
+  controls:
+  - egress_proxy
+  - guardrails
+  - human_approval
+  - secret_broker
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM03
+  description: 'LLM03: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules:
+  - R04
+  controls:
+  - supply_chain
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM04
+  description: 'LLM04: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules:
+  - R07
+  controls:
+  - memory_provenance
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM05
+  description: 'LLM05: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules: []
+  controls: []
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM06
+  description: 'LLM06: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules:
+  - R02
+  - R05
+  - R06
+  - R08
+  - R09
+  - R10
+  - R11
+  controls:
+  - agent_identity
+  - audit
+  - delegation_scope
+  - human_approval
+  - limits
+  - sandbox
+  - segmentation
+  - tool_policy
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM07
+  description: 'LLM07: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules: []
+  controls: []
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM08
+  description: 'LLM08: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules: []
+  controls: []
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM09
+  description: 'LLM09: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules: []
+  controls: []
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft
+- id: LLM10
+  description: 'LLM10: pokrycie przez istniejące reguły modelu (edycja 2025)'
+  rules: []
+  controls: []
+  applies_to:
+  - agent
+  - mcp_server
+  - tool
+  enforcement_level: application
+  fix: Przejrzyj ścieżki ryzyka i katalog zabezpieczeń. Brak dopasowania nie dowodzi
+    bezpieczeństwa aplikacji.
+  sources:
+  - https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2025
+  review_status: ai_draft

@@ -70,7 +70,7 @@ Bez `ADR_TF_VALIDATE=1` trzy testy kontenerowe są jawnie pomijane; pełna weryf
 
 ## Na później
 
-Sieć/ingress/egress, Model Armor i PAM (JIT): niezaimplementowane. Przed rozpoczęciem trzeba sprawdzić w aktualnej dokumentacji Google provider dostępność i semantykę zasobów. Policy packs, OTel oraz CAI/dryf to odrębne etapy 8–10 wymagające kolejnych akceptacji.
+Sieć/ingress/egress: [rozszerzenia 11–13](EXTENSIONS.md). Propozycje Model Armor i PAM: [etap 16](SECURITY-EXPORT.md), z jawnym ograniczeniem pełnej walidacji providera. Policy packs, OTel i CAI są opisane w osobnych instrukcjach.
 
 Źródła: https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/storage_bucket_iam, https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/cloud_run_v2_service_iam, https://registry.terraform.io/providers/hashicorp/google/7.12.0/docs/resources/secret_manager_secret_iam, https://developer.hashicorp.com/terraform/cli/commands/validate, https://developer.hashicorp.com/terraform/cli/config/config-file#provider-installation.
 
