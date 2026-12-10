@@ -328,6 +328,19 @@ async def live_start(request: Request):
     return receiver.start(await project_body(request))
 
 
+@app.post("/terraform/security-fixes")
+async def security_fixes(request: Request):
+    from adr.models import Project
+    from adr.security_fixes import SecurityOptions, generate_security
+    body = await bounded_json(request)
+    try:
+        if set(body) != {"project", "options"}:
+            raise ValueError("Invalid envelope")
+        return generate_security(Project.model_validate(body["project"]), SecurityOptions.model_validate(body["options"]))
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(422, "Invalid security export target or options") from None
+
+
 @app.post("/otel/live/stop")
 def live_stop(request: Request):
     from adr.otel_live import receiver

@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {NetworkExport} from './NetworkExport';
+import {SecurityExport} from './SecurityExport';
 
 async function post(url,body) {
   const encoded=JSON.stringify(body);
@@ -37,7 +38,7 @@ export function TerraformFixes({project}) {
       <h3>Do wdrożenia w kodzie aplikacji / w procesie</h3>
       {preview.other_controls.filter(c=>c.enforcement_level!=='infrastructure').map(c=><div className="control-card" key={c.control+c.target}><strong>{c.title} · {c.enforcement_level}</strong><p>{c.instruction}</p></div>)}
       <p>Pozostałe kontrolki infrastruktury wymagają osobnego przeglądu; propozycję sieci przygotujesz poniżej.</p>
-      <NetworkExport project={project}/><h3>Weryfikacja przed / po</h3><p>Po ręcznej zmianie kodu wykonaj terraform plan i terraform show -json. Wczytaj nowy plan oraz te same adnotacje co wcześniej. Porównanie nie zastępuje projektu w edytorze.</p>
+      <NetworkExport project={project}/><SecurityExport project={project}/><h3>Weryfikacja przed / po</h3><p>Po ręcznej zmianie kodu wykonaj terraform plan i terraform show -json. Wczytaj nowy plan oraz te same adnotacje co wcześniej. Porównanie nie zastępuje projektu w edytorze.</p>
       <label>Plan po zmianie JSON<input type="file" accept=".json" onChange={e=>{setAfter(e.target.files[0]);setComparison(null);}}/></label>
       <label>Adnotacje do planu po zmianie<input type="file" accept=".yaml,.yml" onChange={e=>{setAnnotations(e.target.files[0]);setComparison(null);}}/></label>
       <button disabled={!after||busy} onClick={compare}>{busy?'Porównuję…':'Porównaj przed / po'}</button>

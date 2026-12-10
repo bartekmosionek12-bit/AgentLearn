@@ -217,3 +217,11 @@ pokrycie frameworków ani ocena zgodności. [Format i zakres](docs/PACKS.md),
 Odczyt i zatrzymanie odbiornika OTel wymagają tokena aktywnej sesji. Opóźnione żądanie
 starego panelu nie zatrzymuje nowej sesji. Ponownie sprawdzono działające laboratorium
 z symulatorem oraz pełne przepływy UI. [Raport](reports/STAGE-15.md).
+
+
+## Model Armor i PAM (Etap 16)
+
+W oknie **Eksportuj poprawki** dostępne są osobne propozycje Model Armor i czasowego
+PAM dla operatora, z instrukcjami integracji. Eksport nie wdraża zasobów i nie oznacza
+kontrolek jako działające. Pełne `terraform validate` pozostaje do powtórzenia z powodu
+lokalnego błędu TLS providera. [Instrukcja](docs/SECURITY-EXPORT.md), [raport](reports/STAGE-16.md).
