@@ -50,3 +50,12 @@ przez `validate` zablokował lokalny błąd TLS. **Pełna walidacja nadal wymaga
 w działającym środowisku Terraform.** [Wyniki i odtworzenie testów](../reports/STAGE-16.md).
 
 Kontrolki grafu pozostają niezmienione; API zwraca `enforced: false`.
+
+
+### Diagnostyka walidatora Windows
+
+Przyczyną lokalnego błędu TLS okazała się podmiana certyfikatu providera przez AVG
+Web/Mail Shield. Nie obchodzimy weryfikacji mTLS. Przygotowano osobny workflow
+`Offline Terraform export validation` w `.github/workflows/terraform-validation.yml`
+dla runnera Linux; wymaga opublikowania gałęzi i uruchomienia w GitHub Actions.
+Jego wynik nie został jeszcze uzyskany. [Diagnostyka i zakres](../reports/STAGE-17.md).
